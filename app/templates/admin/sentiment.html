@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sentimen Ulasan — Admin {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/admin/admin.css" />
+  </head>
+  <body data-page="admin-sentiment">
+    {% include "partials/admin_nav.html" %}
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">MACHINE LEARNING · SENTIMENT</p>
+          <h1>Analisis Sentimen Ulasan</h1>
+          <p class="muted">Ringkasan ulasan positif, netral, dan negatif per produk.</p>
+        </div>
+      </div>
+
+      <div id="sentiment-list"></div>
+      <div id="message" role="status"></div>
+    </main>
+    <footer>SOLE MATE · Administrator Console</footer>
+    <script src="/static/shared/api.js"></script>
+    <script src="/static/admin/admin.js"></script>
+  </body>
+</html>

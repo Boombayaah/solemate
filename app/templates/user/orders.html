@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pesanan Saya — {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/user/user.css" />
+  </head>
+  <body data-page="user-orders">
+    {% include "partials/user_nav.html" %}
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">RIWAYAT TRANSAKSI</p>
+          <h1>Pesanan Saya</h1>
+          <p class="muted">Pantau status verifikasi pembayaran dan nomor resi pengiriman.</p>
+        </div>
+        <a class="btn" href="/products">Belanja Lagi</a>
+      </div>
+
+      <div id="orders-list"></div>
+      <div id="message" role="status"></div>
+    </main>
+    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
+    <script src="/static/shared/api.js"></script>
+    <script src="/static/user/user.js"></script>
+  </body>
+</html>

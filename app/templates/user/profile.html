@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Profil Saya — {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/user/user.css" />
+  </head>
+  <body data-page="user-profile">
+    {% include "partials/user_nav.html" %}
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">PENGATURAN AKUN</p>
+          <h1>Profil Saya</h1>
+          <p class="muted">Perbarui data pribadi yang digunakan untuk rekomendasi sepatu.</p>
+        </div>
+      </div>
+
+      <section class="panel" style="max-width: 600px;">
+        <form id="profile-form">
+          <label for="profile-name">Nama Lengkap</label>
+          <input id="profile-name" name="name" minlength="2" maxlength="120" required />
+
+          <div class="grid-2">
+            <div>
+              <label for="profile-email">Email</label>
+              <input id="profile-email" name="email" type="email" disabled />
+            </div>
+            <div>
+              <label for="profile-role">Role</label>
+              <input id="profile-role" name="role" disabled />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="profile-age">Umur</label>
+              <input id="profile-age" name="age" type="number" min="15" max="100" required />
+            </div>
+            <div>
+              <label for="profile-gender">Gender</label>
+              <select id="profile-gender" name="gender">
+                <option value="woman">Perempuan</option>
+                <option value="man">Laki-laki</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="profile-city">Kota</label>
+          <select id="profile-city" name="city">
+            <option value="Jakarta">Jakarta</option>
+            <option value="Bandung">Bandung</option>
+            <option value="Surabaya">Surabaya</option>
+            <option value="Medan">Medan</option>
+            <option value="Yogyakarta">Yogyakarta</option>
+            <option value="Semarang">Semarang</option>
+          </select>
+
+          <button type="submit" style="margin-top: 8px;">Simpan Perubahan</button>
+        </form>
+      </section>
+
+      <div id="message" role="status"></div>
+    </main>
+    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
+    <script src="/static/shared/api.js"></script>
+    <script src="/static/user/user.js"></script>
+  </body>
+</html>

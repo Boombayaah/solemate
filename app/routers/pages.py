@@ -1,0 +1,182 @@
+from pathlib import Path
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.templating import Jinja2Templates
+from app.models.user import User
+from authorization.auth import COOKIE_NAME, get_optional_user
+from authorization.settings import settings
+
+BASE = Path(__file__).resolve().parents[1]
+templates = Jinja2Templates(directory=str(BASE / 'templates'))
+
+router = APIRouter(tags=['pages'])
+
+
+def _render(request: Request, template: str, user: User | None = None, status_code: int = 200, **extra):
+    return templates.TemplateResponse(
+        request=request,
+        name=template,
+        context={'request': request, 'app_name': settings.app_name, 'user': user, **extra},
+        status_code=status_code,
+    )
+
+
+def _require_authenticated_page(user: User | None) -> User | RedirectResponse:
+    if user is None:
+        return RedirectResponse(url='/login', status_code=302)
+    return user
+
+
+def _require_admin_page(request: Request, user: User | None) -> User | HTMLResponse | RedirectResponse:
+    if user is None:
+        return RedirectResponse(url='/login', status_code=302)
+    if user.role != 'admin':
+        return _render(request, 'partials/403.html', user=user, status_code=403)
+    return user
+
+
+@router.get('/', response_class=HTMLResponse)
+def home(user: User | None = Depends(get_optional_user)):
+    if user is None:
+        return RedirectResponse(url='/login', status_code=302)
+    target = '/admin/dashboard' if user.role == 'admin' else '/dashboard'
+    return RedirectResponse(url=target, status_code=302)
+
+
+@router.get('/login', response_class=HTMLResponse)
+def login_page(request: Request, user: User | None = Depends(get_optional_user)):
+    if user is not None:
+        target = '/admin/dashboard' if user.role == 'admin' else '/dashboard'
+        return RedirectResponse(url=target, status_code=302)
+    return _render(request, 'auth/login.html')
+
+
+@router.get('/signup', response_class=HTMLResponse)
+def signup_page(request: Request, user: User | None = Depends(get_optional_user)):
+    if user is not None:
+        target = '/admin/dashboard' if user.role == 'admin' else '/dashboard'
+        return RedirectResponse(url=target, status_code=302)
+    return _render(request, 'auth/signup.html')
+
+
+@router.get('/logout')
+def logout_page():
+    resp = RedirectResponse(url='/login', status_code=302)
+    resp.delete_cookie(key=COOKIE_NAME, path='/')
+    return resp
+
+
+# --- User Pages ---
+
+@router.get('/dashboard', response_class=HTMLResponse)
+def user_dashboard(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_authenticated_page(user)
+    if isinstance(guard, RedirectResponse):
+        return guard
+    return _render(request, 'user/dashboard.html', user=guard, active_nav='dashboard')
+
+
+@router.get('/products', response_class=HTMLResponse)
+def user_products(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_authenticated_page(user)
+    if isinstance(guard, RedirectResponse):
+        return guard
+    return _render(request, 'user/products.html', user=guard, active_nav='products')
+
+
+@router.get('/products/{product_id}', response_class=HTMLResponse)
+def user_product_detail(request: Request, product_id: int, user: User | None = Depends(get_optional_user)):
+    guard = _require_authenticated_page(user)
+    if isinstance(guard, RedirectResponse):
+        return guard
+    return _render(request, 'user/product-detail.html', user=guard, active_nav='products', product_id=product_id)
+
+
+@router.get('/cart', response_class=HTMLResponse)
+def user_cart(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_authenticated_page(user)
+    if isinstance(guard, RedirectResponse):
+        return guard
+    return _render(request, 'user/cart.html', user=guard, active_nav='cart')
+
+
+@router.get('/checkout', response_class=HTMLResponse)
+def user_checkout(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_authenticated_page(user)
+    if isinstance(guard, RedirectResponse):
+        return guard
+    return _render(request, 'user/checkout.html', user=guard, active_nav='cart')
+
+
+@router.get('/orders', response_class=HTMLResponse)
+def user_orders(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_authenticated_page(user)
+    if isinstance(guard, RedirectResponse):
+        return guard
+    return _render(request, 'user/orders.html', user=guard, active_nav='orders')
+
+
+@router.get('/profile', response_class=HTMLResponse)
+def user_profile(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_authenticated_page(user)
+    if isinstance(guard, RedirectResponse):
+        return guard
+    return _render(request, 'user/profile.html', user=guard, active_nav='profile')
+
+
+# --- Administrator Pages ---
+
+@router.get('/admin/dashboard', response_class=HTMLResponse)
+def admin_dashboard(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_admin_page(request, user)
+    if not isinstance(guard, User):
+        return guard
+    return _render(request, 'admin/dashboard.html', user=guard, active_nav='dashboard')
+
+
+@router.get('/admin/products', response_class=HTMLResponse)
+def admin_products_page(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_admin_page(request, user)
+    if not isinstance(guard, User):
+        return guard
+    return _render(request, 'admin/products.html', user=guard, active_nav='products')
+
+
+@router.get('/admin/orders', response_class=HTMLResponse)
+def admin_orders_page(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_admin_page(request, user)
+    if not isinstance(guard, User):
+        return guard
+    return _render(request, 'admin/orders.html', user=guard, active_nav='orders')
+
+
+@router.get('/admin/shipping', response_class=HTMLResponse)
+def admin_shipping_page(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_admin_page(request, user)
+    if not isinstance(guard, User):
+        return guard
+    return _render(request, 'admin/shipping.html', user=guard, active_nav='shipping')
+
+
+@router.get('/admin/reports', response_class=HTMLResponse)
+def admin_reports_page(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_admin_page(request, user)
+    if not isinstance(guard, User):
+        return guard
+    return _render(request, 'admin/reports.html', user=guard, active_nav='reports')
+
+
+@router.get('/admin/customers', response_class=HTMLResponse)
+def admin_customers_page(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_admin_page(request, user)
+    if not isinstance(guard, User):
+        return guard
+    return _render(request, 'admin/customers.html', user=guard, active_nav='customers')
+
+
+@router.get('/admin/sentiment', response_class=HTMLResponse)
+def admin_sentiment_page(request: Request, user: User | None = Depends(get_optional_user)):
+    guard = _require_admin_page(request, user)
+    if not isinstance(guard, User):
+        return guard
+    return _render(request, 'admin/sentiment.html', user=guard, active_nav='sentiment')

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Dashboard — {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/admin/admin.css" />
+  </head>
+  <body data-page="admin-dashboard">
+    {% include "partials/admin_nav.html" %}
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">PANEL ADMINISTRATOR</p>
+          <h1>Ringkasan Operasional</h1>
+        </div>
+        <a class="btn" href="/admin/orders">Kelola Pesanan</a>
+      </div>
+
+      <section id="admin-stats" class="grid-4"></section>
+
+      <section class="panel" style="margin-top: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2 style="margin: 0;">Transaksi Terbaru</h2>
+          <a class="btn btn-secondary btn-sm" href="/admin/orders">Lihat Semua</a>
+        </div>
+        <div id="admin-recent-orders" style="margin-top: 12px;"></div>
+      </section>
+
+      <div id="message" role="status"></div>
+    </main>
+    <footer>SOLE MATE · Administrator Console</footer>
+    <script src="/static/shared/api.js"></script>
+    <script src="/static/admin/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<header class="topbar">
+  <div>
+    <a class="brand" href="/admin/dashboard">SOLE<span>MATE</span></a>
+    <span class="brand-sub">Admin</span>
+  </div>
+  <nav class="nav-links">
+    <a class="{{ 'active' if active_nav == 'dashboard' else '' }}" href="/admin/dashboard">Dashboard</a>
+    <a class="{{ 'active' if active_nav == 'products' else '' }}" href="/admin/products">Produk</a>
+    <a class="{{ 'active' if active_nav == 'orders' else '' }}" href="/admin/orders">Pesanan</a>
+    <a class="{{ 'active' if active_nav == 'shipping' else '' }}" href="/admin/shipping">Pengiriman</a>
+    <a class="{{ 'active' if active_nav == 'reports' else '' }}" href="/admin/reports">Laporan</a>
+    <a class="{{ 'active' if active_nav == 'customers' else '' }}" href="/admin/customers">Cluster</a>
+    <a class="{{ 'active' if active_nav == 'sentiment' else '' }}" href="/admin/sentiment">Sentimen</a>
+  </nav>
+  <div class="nav-user">
+    <span>{{ user.name if user else '' }}</span>
+    <button id="logout-btn" type="button" class="secondary btn-sm">Keluar</button>
+  </div>
+</header>

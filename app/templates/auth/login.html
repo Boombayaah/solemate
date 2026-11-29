@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Masuk — {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/auth/auth.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/login">SOLE<span>MATE</span></a>
+      <nav class="nav-links">
+        <a class="active" href="/login">Masuk</a>
+        <a href="/signup">Daftar</a>
+      </nav>
+    </header>
+    <main>
+      <section class="auth-shell">
+        <div class="auth-hero">
+          <p class="eyebrow">MOVE YOUR WAY</p>
+          <h1>Temukan sepatu<br /><em>yang tepat</em> untukmu.</h1>
+          <p class="muted">
+            Masuk untuk mengakses katalog sepatu sport dan casual, rekomendasi personal,
+            keranjang belanja, dan status pesanan Anda.
+          </p>
+        </div>
+        <article class="auth-card">
+          <h2>Masuk ke Akun</h2>
+          <p class="muted">Gunakan email dan password yang terdaftar.</p>
+          <form id="login-form">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" placeholder="nama@email.com" required />
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" placeholder="Masukkan password" required />
+            <button type="submit" style="width: 100%; margin-top: 8px;">Masuk</button>
+          </form>
+          <p class="auth-switch">
+            Belum punya akun? <a href="/signup">Daftar di sini</a>
+          </p>
+        </article>
+      </section>
+      <div id="message" role="status"></div>
+    </main>
+    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
+    <script src="/static/shared/api.js"></script>
+    <script src="/static/auth/auth.js"></script>
+  </body>
+</html>

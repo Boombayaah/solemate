@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Laporan Penjualan — Admin {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/admin/admin.css" />
+  </head>
+  <body data-page="admin-reports">
+    {% include "partials/admin_nav.html" %}
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">EKSPOR LAPORAN</p>
+          <h1>Laporan Penjualan PDF</h1>
+          <p class="muted">Unduh rekap transaksi toko dalam format PDF.</p>
+        </div>
+        <button id="download-pdf" type="button">Unduh Laporan PDF</button>
+      </div>
+
+      <section class="panel">
+        <h2>Ringkasan Metrik</h2>
+        <div id="report-summary"></div>
+      </section>
+
+      <div id="message" role="status"></div>
+    </main>
+    <footer>SOLE MATE · Administrator Console</footer>
+    <script src="/static/shared/api.js"></script>
+    <script src="/static/admin/admin.js"></script>
+  </body>
+</html>

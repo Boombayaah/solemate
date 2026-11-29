@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pengiriman — Admin {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/admin/admin.css" />
+  </head>
+  <body data-page="admin-shipping">
+    {% include "partials/admin_nav.html" %}
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">LOGISTIK &amp; RESI MANUAL</p>
+          <h1>Manajemen Pengiriman</h1>
+          <p class="muted">Masukkan nomor resi dan perbarui progres pengiriman pesanan.</p>
+        </div>
+      </div>
+
+      <div id="shipping-list"></div>
+      <div id="message" role="status"></div>
+    </main>
+    <footer>SOLE MATE · Administrator Console</footer>
+    <script src="/static/shared/api.js"></script>
+    <script src="/static/admin/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+@import url("/static/shared/base.css");
+
+.inline-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.inline-controls select,
+.inline-controls input {
+  width: auto;
+  min-width: 140px;
+  margin: 0;
+  padding: 7px 10px;
+}
+
+.cluster-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.sentiment-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}

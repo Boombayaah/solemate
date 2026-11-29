@@ -1,0 +1,17 @@
+<header class="topbar">
+  <a class="brand" href="/dashboard">SOLE<span>MATE</span></a>
+  <nav class="nav-links">
+    <a class="{{ 'active' if active_nav == 'dashboard' else '' }}" href="/dashboard">Dashboard</a>
+    <a class="{{ 'active' if active_nav == 'products' else '' }}" href="/products">Produk</a>
+    <a class="{{ 'active' if active_nav == 'cart' else '' }}" href="/cart">Keranjang <span id="cart-count"></span></a>
+    <a class="{{ 'active' if active_nav == 'orders' else '' }}" href="/orders">Pesanan</a>
+    <a class="{{ 'active' if active_nav == 'profile' else '' }}" href="/profile">Profil</a>
+    {% if user and user.role == 'admin' %}
+    <a href="/admin/dashboard">Admin Panel</a>
+    {% endif %}
+  </nav>
+  <div class="nav-user">
+    <span>{{ user.name if user else '' }}</span>
+    <button id="logout-btn" type="button" class="secondary btn-sm">Keluar</button>
+  </div>
+</header>

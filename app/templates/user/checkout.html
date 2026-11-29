@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout — {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/user/user.css" />
+  </head>
+  <body data-page="user-checkout">
+    {% include "partials/user_nav.html" %}
+    <main>
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">PEMBAYARAN TRANSFER BANK</p>
+          <h1>Checkout Pesanan</h1>
+        </div>
+        <a class="btn btn-secondary" href="/cart">Kembali ke Keranjang</a>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h2>Ringkasan Belanja</h2>
+          <div id="checkout-summary"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Alamat Pengiriman</h2>
+          <form id="checkout-form">
+            <label for="shipping-address">Alamat Lengkap</label>
+            <textarea id="shipping-address" name="shipping_address" minlength="10" maxlength="500" placeholder="Jl. Contoh No. 123, Kota, Kode Pos" required></textarea>
+            <button type="submit">Buat Pesanan · Transfer Bank</button>
+          </form>
+          <pre id="payment-instructions" class="bank-box hidden"></pre>
+        </section>
+      </div>
+
+      <div id="message" role="status"></div>
+    </main>
+    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
+    <script src="/static/shared/api.js"></script>
+    <script src="/static/user/user.js"></script>
+  </body>
+</html>

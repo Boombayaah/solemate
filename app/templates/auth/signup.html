@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Daftar Akun — {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/auth/auth.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/login">SOLE<span>MATE</span></a>
+      <nav class="nav-links">
+        <a href="/login">Masuk</a>
+        <a class="active" href="/signup">Daftar</a>
+      </nav>
+    </header>
+    <main>
+      <section class="auth-shell">
+        <div class="auth-hero">
+          <p class="eyebrow">BERGABUNG DENGAN SOLEMATE</p>
+          <h1>Mulai langkahmu<br /><em>hari ini</em>.</h1>
+          <p class="muted">
+            Profil usia, gender, dan kota membantu sistem memberikan rekomendasi kategori
+            sepatu sport atau casual yang sesuai untuk Anda.
+          </p>
+        </div>
+        <article class="auth-card">
+          <h2>Buat Akun Baru</h2>
+          <p class="muted">Akun baru otomatis terdaftar sebagai pelanggan.</p>
+          <form id="signup-form">
+            <label for="signup-name">Nama Lengkap</label>
+            <input id="signup-name" name="name" placeholder="Nama lengkap" required minlength="2" maxlength="120" />
+            <label for="signup-email">Email</label>
+            <input id="signup-email" name="email" type="email" placeholder="nama@email.com" required />
+            <label for="signup-password">Password (minimal 10 karakter)</label>
+            <input id="signup-password" name="password" type="password" placeholder="Minimal 10 karakter" required minlength="10" maxlength="128" />
+            <div class="grid-2">
+              <div>
+                <label for="signup-age">Umur</label>
+                <input id="signup-age" name="age" type="number" min="15" max="100" value="25" required />
+              </div>
+              <div>
+                <label for="signup-gender">Gender</label>
+                <select id="signup-gender" name="gender">
+                  <option value="woman">Perempuan</option>
+                  <option value="man">Laki-laki</option>
+                </select>
+              </div>
+            </div>
+            <label for="signup-city">Kota</label>
+            <select id="signup-city" name="city">
+              <option value="Jakarta">Jakarta</option>
+              <option value="Bandung">Bandung</option>
+              <option value="Surabaya">Surabaya</option>
+              <option value="Medan">Medan</option>
+              <option value="Yogyakarta">Yogyakarta</option>
+              <option value="Semarang">Semarang</option>
+            </select>
+            <button type="submit" style="width: 100%; margin-top: 8px;">Buat Akun</button>
+          </form>
+          <p class="auth-switch">
+            Sudah punya akun? <a href="/login">Masuk di sini</a>
+          </p>
+        </article>
+      </section>
+      <div id="message" role="status"></div>
+    </main>
+    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
+    <script src="/static/shared/api.js"></script>
+    <script src="/static/auth/auth.js"></script>
+  </body>
+</html>

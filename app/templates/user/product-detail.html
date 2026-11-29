@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Detail Produk — {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/user/user.css" />
+  </head>
+  <body data-page="user-product-detail" data-product-id="{{ product_id }}">
+    {% include "partials/user_nav.html" %}
+    <main>
+      <div style="margin-bottom: 16px;">
+        <a class="btn btn-secondary btn-sm" href="/products">&larr; Kembali ke Produk</a>
+      </div>
+
+      <section class="panel">
+        <div id="product-detail" class="detail-layout">
+          <p class="muted">Memuat detail produk...</p>
+        </div>
+      </section>
+
+      <div class="grid-2" style="margin-top: 24px;">
+        <section class="panel">
+          <h2>Ulasan Pelanggan</h2>
+          <p id="sentiment-summary" class="muted"></p>
+          <div id="reviews-list" style="margin-top: 12px;"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Tulis Ulasan</h2>
+          <form id="review-form">
+            <label for="rating">Rating (1–5)</label>
+            <select id="rating" name="rating">
+              <option value="5">5 - Sangat Bagus</option>
+              <option value="4">4 - Bagus</option>
+              <option value="3">3 - Cukup</option>
+              <option value="2">2 - Kurang</option>
+              <option value="1">1 - Buruk</option>
+            </select>
+            <label for="comment">Komentar (teks biasa)</label>
+            <textarea id="comment" name="comment" minlength="3" maxlength="1000" placeholder="Bagikan pengalaman Anda dengan sepatu ini..." required></textarea>
+            <button type="submit">Kirim Ulasan</button>
+          </form>
+        </section>
+      </div>
+
+      <div id="message" role="status"></div>
+    </main>
+    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
+    <script src="/static/shared/api.js"></script>
+    <script src="/static/user/user.js"></script>
+  </body>
+</html>
