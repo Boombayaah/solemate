@@ -7,18 +7,50 @@ from app.models.user import User
 from app.models.product import Product
 from app.models.review import Review
 
-def sales_report(db:Session)->bytes:
-    buf=BytesIO(); c=canvas.Canvas(buf,pagesize=A4); width,height=A4; y=height-45
-    c.setFont('Helvetica-Bold',16); c.drawString(40,y,'SoleMate — Laporan Transaksi'); y-=28
-    c.setFont('Helvetica',9); c.drawString(40,y,f'Total pesanan: {db.query(Order).count()}'); y-=18
-    c.drawString(40,y,f'Total produk aktif: {db.query(Product).filter_by(is_active=True).count()}'); y-=28
-    c.setFont('Helvetica-Bold',9); c.drawString(40,y,'Kode'); c.drawString(145,y,'Tanggal'); c.drawString(245,y,'Status'); c.drawString(360,y,'Total (IDR)'); y-=15
-    c.setFont('Helvetica',8)
-    for o in db.query(Order).order_by(Order.created_at.desc()).limit(500):
-        if y<45: c.showPage(); y=height-45; c.setFont('Helvetica',8)
-        c.drawString(40,y,o.order_code[:18]); c.drawString(145,y,str(o.created_at)[:16]); c.drawString(245,y,o.status); c.drawRightString(450,y,f'{o.total:,}'); y-=13
-    c.save(); return buf.getvalue()
 
-def product_sentiment_summary(db:Session, product_id:int):
-    reviews=db.query(Review).filter_by(product_id=product_id).all()
-    return {'total':len(reviews),'positive':sum(r.sentiment=='positive' for r in reviews),'negative':sum(r.sentiment=='negative' for r in reviews),'neutral':sum(r.sentiment=='neutral' for r in reviews)}
+def sales_report(db: Session) -> bytes:
+    buf = BytesIO()
+    c = canvas.Canvas(buf, pagesize=A4)
+    width, height = A4
+    y = height - 45
+    c.setFont("Helvetica-Bold", 16)
+    c.drawString(40, y, "SoleMate — Laporan Transaksi")
+    y -= 28
+    c.setFont("Helvetica", 9)
+    c.drawString(40, y, f"Total pesanan: {db.query(Order).count()}")
+    y -= 18
+    c.drawString(
+        40,
+        y,
+        f"Total produk aktif: {db.query(Product).filter_by(is_active=True).count()}",
+    )
+    y -= 28
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(40, y, "Kode")
+    c.drawString(145, y, "Tanggal")
+    c.drawString(245, y, "Status")
+    c.drawString(360, y, "Total (IDR)")
+    y -= 15
+    c.setFont("Helvetica", 8)
+    for o in db.query(Order).order_by(Order.created_at.desc()).limit(500):
+        if y < 45:
+            c.showPage()
+            y = height - 45
+            c.setFont("Helvetica", 8)
+        c.drawString(40, y, o.order_code[:18])
+        c.drawString(145, y, str(o.created_at)[:16])
+        c.drawString(245, y, o.status)
+        c.drawRightString(450, y, f"{o.total:,}")
+        y -= 13
+    c.save()
+    return buf.getvalue()
+
+
+def product_sentiment_summary(db: Session, product_id: int):
+    reviews = db.query(Review).filter_by(product_id=product_id).all()
+    return {
+        "total": len(reviews),
+        "positive": sum(r.sentiment == "positive" for r in reviews),
+        "negative": sum(r.sentiment == "negative" for r in reviews),
+        "neutral": sum(r.sentiment == "neutral" for r in reviews),
+    }

@@ -9,14 +9,14 @@ from authorization.settings import settings
 from session.database_session import get_db
 from app.models.user import User
 
-COOKIE_NAME = 'solemate_access_token'
-pwd_context = CryptContext(schemes=['bcrypt'], deprecated='auto')
+COOKIE_NAME = "solemate_access_token"
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def hash_password(password: str) -> str:
     if len(password) < 10:
-        raise ValueError('Password minimal 10 karakter')
+        raise ValueError("Password minimal 10 karakter")
     return pwd_context.hash(password)
 
 
@@ -25,12 +25,24 @@ def verify_password(plain: str, hashed: str) -> bool:
 
 
 def create_access_token(subject: str, role: str) -> str:
-    exp = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)
-    return jwt.encode({'sub': subject, 'role': role, 'exp': exp}, settings.secret_key, algorithm='HS256')
+    exp = datetime.now(timezone.utc) + timedelta(
+        minutes=settings.access_token_expire_minutes
+    )
+    return jwt.encode(
+        {"sub": subject, "role": role, "exp": exp},
+        settings.secret_key,
+        algorithm="HS256",
+    )
 
 
-def _extract_token(request: Request, credentials: HTTPAuthorizationCredentials | None) -> str | None:
-    if credentials and credentials.scheme.lower() == 'bearer' and credentials.credentials:
+def _extract_token(
+    request: Request, credentials: HTTPAuthorizationCredentials | None
+) -> str | None:
+    if (
+        credentials
+        and credentials.scheme.lower() == "bearer"
+        and credentials.credentials
+    ):
         return credentials.credentials
     return request.cookies.get(COOKIE_NAME)
 
@@ -39,9 +51,9 @@ def _resolve_user_from_token(token: str | None, db: Session) -> User | None:
     if not token:
         return None
     try:
-        payload = jwt.decode(token, settings.secret_key, algorithms=['HS256'])
-        uid = int(payload.get('sub'))
-    except (InvalidTokenError, TypeError, ValueError):
+        payload = jwt.decode(token, settings.secret_key, algorithms=["HS256"])
+        uid = int(payload.get("sub"))
+    except InvalidTokenError, TypeError, ValueError:
         return None
     user = db.get(User, uid)
     if not user or not user.is_active:
@@ -68,13 +80,15 @@ def get_current_user(
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail='Token tidak valid atau kedaluwarsa',
-            headers={'WWW-Authenticate': 'Bearer'},
+            detail="Token tidak valid atau kedaluwarsa",
+            headers={"WWW-Authenticate": "Bearer"},
         )
     return user
 
 
 def require_admin(user: User = Depends(get_current_user)) -> User:
-    if user.role != 'admin':
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail='Khusus administrator')
+    if user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Khusus administrator"
+        )
     return user
