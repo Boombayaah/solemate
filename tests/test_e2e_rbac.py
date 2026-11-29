@@ -30,7 +30,7 @@ class TestSoleMateRBACAndFlows(unittest.TestCase):
         env["DEBUG"] = "false"
         env["ENVIRONMENT"] = "development"
         env["SECRET_KEY"] = "test-secret-key-for-rbac-verification-only"
-        env["DATABASE_URL"] = f"sqlite:///{cls.db_path.as_posix()}"
+        env["DATABASE_URL"] = f"sqlite:///{cls.db_path.as_posix()}" # TODO: Sesuaikan dengan database yang benar
 
         cls.proc = subprocess.Popen(
             [

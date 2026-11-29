@@ -4,14 +4,14 @@ services:
     environment:
       POSTGRES_DB: solemate
       POSTGRES_USER: solemate
-      POSTGRES_PASSWORD: change-this-password
+      POSTGRES_PASSWORD: change-this-password # TODO: Ubah password di sini
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck: {test: ["CMD-SHELL", "pg_isready -U solemate"], interval: 5s, timeout: 5s, retries: 10}
   web:
     build: .
     env_file: .secrets/.env
     environment:
-      DATABASE_URL: postgresql+psycopg://solemate:change-this-password@db:5432/solemate
+      DATABASE_URL: postgresql+psycopg://solemate:change-this-password@db:5432/solemate # TODO: Ubah password di sini
       ENVIRONMENT: production
       DEBUG: "false"
     ports: ["8000:8000"]
