@@ -1,0 +1,58 @@
+# SoleMate — Aplikasi Penjualan Sepatu + Machine Learning
+
+Aplikasi FastAPI untuk toko sepatu sport dan casual. Termasuk autentikasi JWT, role user/admin, katalog, keranjang, checkout transfer bank, pengelolaan pesanan/pengiriman, laporan PDF, customer clustering, rekomendasi kategori, dan analisis sentimen ulasan Bahasa Indonesia.
+
+## 1. Persyaratan
+- Python 3.10+
+- PostgreSQL 14+
+- pip
+
+## 2. Instalasi lokal
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .secrets/.env.example .secrets/.env
+# Sesuaikan DATABASE_URL, SECRET_KEY, dan rekening pada .secrets/.env
+uvicorn app.main:app --reload
+```
+Buka `http://127.0.0.1:8000`. Dokumentasi API: `/docs`.
+
+Aplikasi membuat tabel otomatis saat startup. Untuk deployment yang dikelola, gunakan migrasi Alembic (konfigurasi awal tersedia) dan jalankan `database/INIT_POSTGRE.sql` bila ingin membuat database secara manual.
+
+## 3. Akun awal
+Tidak ada password default atau backdoor. Daftarkan akun biasa melalui halaman Register. Buat administrator pertama secara eksplisit:
+```bash
+python scripts/create_admin.py --email admin@tokosepatu.id --password 'GantiPasswordKuat!'
+```
+
+## 4. Training model
+```bash
+python -m ai_model.training.generate_datasets --customers 1000000 --reviews 12000
+python -m ai_model.training.train_all
+```
+Artefak disimpan ke `ai_model/artifacts/`. Untuk eksperimen terpisah, buka notebook di `ai_model/training/`.
+
+Model:
+- Clustering: `StandardScaler + KMeans(n_clusters=3)` dengan fitur `age`, `price_per_unit`, `units_sold`.
+- Classification: `RandomForestClassifier` dengan fitur umur, gender, kota, harga/unit, jumlah unit; output kategori sport/casual.
+- Sentimen: TF-IDF word/char n-gram + Logistic Regression, dengan normalisasi dan tokenisasi Sastrawi. Data latih sintetis Bahasa Indonesia; evaluasi metrik dicetak saat training.
+
+Model sentimen dilatih pada dataset sintetis dan harus dievaluasi ulang menggunakan ulasan nyata yang telah dianotasi sebelum digunakan untuk keputusan bisnis. Prediksi sentimen bersifat indikatif.
+
+## 5. Production notes
+- Ganti `SECRET_KEY`, `DATABASE_URL`, dan kredensial bank; jangan commit `.secrets/.env`.
+- Gunakan HTTPS di reverse proxy, secure cookies bila memakai sesi cookie, backup PostgreSQL, rate limiting/WAF, monitoring, dan secret manager.
+- Jalankan dengan worker sesuai kapasitas, misalnya `uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4`.
+- Pembayaran transfer bank pada scaffold ini diverifikasi manual administrator. Tidak ada integrasi payment gateway dan aplikasi tidak menganggap pembayaran lunas sebelum admin memverifikasi.
+- Pengiriman dicatat admin secara manual; belum terhubung ke API kurir.
+- Ubah `DEBUG=false` pada production.
+
+## 6. Struktur penting
+- `app/`: FastAPI, ORM, schema, router, service, template dan static.
+- `authorization/`: konfigurasi dan JWT/password hashing.
+- `session/`: database session dan helper user.
+- `ai_model/training/`: generator dataset, training pipeline, notebook.
+- `ai_model/inference/`: pemanggilan artefak untuk inferensi.
+- `database/`: SQL PostgreSQL.

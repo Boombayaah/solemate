@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+.secrets/.env
+ai_model/artifacts/*
+!ai_model/artifacts/.gitkeep
+.pytest_cache/

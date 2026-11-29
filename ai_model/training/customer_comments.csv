@@ -1,0 +1,1201 @@
+review_id,product_id,rating,comment,sentiment
+1,13,1,Jahitan kurang rapi,negative
+2,16,1,Sepatu terasa berat saat digunakan,negative
+3,16,2,Bahan kurang bagus dan mudah rusak,negative
+4,6,5,Ringan dipakai untuk aktivitas harian,positive
+5,17,2,Sol keras dan tidak nyaman,negative
+6,27,4,Sepatu nyaman dipakai seharian,positive
+7,5,2,Jahitan kurang rapi,negative
+8,14,4,Ringan dipakai untuk aktivitas harian,positive
+9,11,1,Sol keras dan tidak nyaman,negative
+10,23,5,"Harga sesuai kualitas, sangat puas",positive
+11,13,2,Pengiriman sangat lambat,negative
+12,24,4,Kualitas bahan bagus dan kuat,positive
+13,10,5,Kualitas bahan bagus dan kuat,positive
+14,5,1,Jahitan kurang rapi,negative
+15,24,1,Jahitan kurang rapi,negative
+16,27,1,Pengiriman sangat lambat,negative
+17,25,1,Bahan kurang bagus dan mudah rusak,negative
+18,24,5,"Harga sesuai kualitas, sangat puas",positive
+19,17,2,Sol keras dan tidak nyaman,negative
+20,8,1,Ukuran tidak sesuai dan terasa sempit,negative
+21,26,1,Warna berbeda dari foto produk,negative
+22,17,2,Warna berbeda dari foto produk,negative
+23,19,1,Ukuran tidak sesuai dan terasa sempit,negative
+24,9,5,Sol empuk dan nyaman untuk berjalan,positive
+25,25,3,Produk sudah diterima sesuai pesanan,neutral
+26,14,5,"Harga sesuai kualitas, sangat puas",positive
+27,30,2,Harga terlalu mahal untuk kualitas ini,negative
+28,10,4,Kualitas bahan bagus dan kuat,positive
+29,24,4,"Harga sesuai kualitas, sangat puas",positive
+30,28,5,Model keren dan ukurannya pas,positive
+31,15,4,Sol empuk dan nyaman untuk berjalan,positive
+32,21,4,"Harga sesuai kualitas, sangat puas",positive
+33,11,5,Sepatu nyaman dipakai seharian,positive
+34,15,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+35,8,5,Jahitan rapi dan tidak mengecewakan,positive
+36,23,1,Pengiriman sangat lambat,negative
+37,4,4,Sol empuk dan nyaman untuk berjalan,positive
+38,25,5,Model keren dan ukurannya pas,positive
+39,1,4,Jahitan rapi dan tidak mengecewakan,positive
+40,10,1,Harga terlalu mahal untuk kualitas ini,negative
+41,19,2,Ukuran tidak sesuai dan terasa sempit,negative
+42,6,5,Sol empuk dan nyaman untuk berjalan,positive
+43,21,5,Sepatu nyaman dipakai seharian,positive
+44,9,1,Sepatu terasa berat saat digunakan,negative
+45,19,1,Warna berbeda dari foto produk,negative
+46,13,4,Sol empuk dan nyaman untuk berjalan,positive
+47,9,1,Sol keras dan tidak nyaman,negative
+48,5,4,Model keren dan ukurannya pas,positive
+49,29,5,"Pengiriman cepat, produk sesuai foto",positive
+50,9,5,Sepatu nyaman dipakai seharian,positive
+51,17,2,Bahan kurang bagus dan mudah rusak,negative
+52,20,1,Harga terlalu mahal untuk kualitas ini,negative
+53,22,4,"Harga sesuai kualitas, sangat puas",positive
+54,19,1,Sepatu terasa berat saat digunakan,negative
+55,5,4,Model keren dan ukurannya pas,positive
+56,14,4,Jahitan rapi dan tidak mengecewakan,positive
+57,20,4,"Pengiriman cepat, produk sesuai foto",positive
+58,30,5,Ringan dipakai untuk aktivitas harian,positive
+59,9,5,Sol empuk dan nyaman untuk berjalan,positive
+60,3,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+61,4,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+62,11,4,"Harga sesuai kualitas, sangat puas",positive
+63,23,5,"Harga sesuai kualitas, sangat puas",positive
+64,29,4,Kualitas bahan bagus dan kuat,positive
+65,27,4,Kualitas bahan bagus dan kuat,positive
+66,22,4,Jahitan rapi dan tidak mengecewakan,positive
+67,30,4,Jahitan rapi dan tidak mengecewakan,positive
+68,14,3,Produk sudah diterima sesuai pesanan,neutral
+69,9,4,Kualitas bahan bagus dan kuat,positive
+70,9,1,Warna berbeda dari foto produk,negative
+71,13,2,Bahan kurang bagus dan mudah rusak,negative
+72,3,2,Harga terlalu mahal untuk kualitas ini,negative
+73,18,4,Ringan dipakai untuk aktivitas harian,positive
+74,4,5,Sol empuk dan nyaman untuk berjalan,positive
+75,16,2,Pengiriman sangat lambat,negative
+76,18,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+77,22,1,Bahan kurang bagus dan mudah rusak,negative
+78,5,4,Model keren dan ukurannya pas,positive
+79,13,3,Warna hitam dengan ukuran empat puluh,neutral
+80,20,1,Ukuran tidak sesuai dan terasa sempit,negative
+81,14,2,Bahan kurang bagus dan mudah rusak,negative
+82,28,5,Jahitan rapi dan tidak mengecewakan,positive
+83,4,1,Pengiriman sangat lambat,negative
+84,29,4,Jahitan rapi dan tidak mengecewakan,positive
+85,9,5,Kualitas bahan bagus dan kuat,positive
+86,29,2,Ukuran tidak sesuai dan terasa sempit,negative
+87,11,4,Kualitas bahan bagus dan kuat,positive
+88,28,1,Bahan kurang bagus dan mudah rusak,negative
+89,5,3,Warna hitam dengan ukuran empat puluh,neutral
+90,17,4,Sepatu nyaman dipakai seharian,positive
+91,25,4,Sepatu nyaman dipakai seharian,positive
+92,25,2,Sol keras dan tidak nyaman,negative
+93,23,5,Ringan dipakai untuk aktivitas harian,positive
+94,15,3,Produk sudah diterima sesuai pesanan,neutral
+95,20,4,Model keren dan ukurannya pas,positive
+96,1,4,"Pengiriman cepat, produk sesuai foto",positive
+97,3,5,Jahitan rapi dan tidak mengecewakan,positive
+98,21,4,Sepatu nyaman dipakai seharian,positive
+99,8,2,Sepatu terasa berat saat digunakan,negative
+100,19,2,Harga terlalu mahal untuk kualitas ini,negative
+101,25,1,Warna berbeda dari foto produk,negative
+102,26,5,Sol empuk dan nyaman untuk berjalan,positive
+103,8,5,"Pengiriman cepat, produk sesuai foto",positive
+104,5,4,Sol empuk dan nyaman untuk berjalan,positive
+105,16,4,"Pengiriman cepat, produk sesuai foto",positive
+106,6,4,"Harga sesuai kualitas, sangat puas",positive
+107,21,5,Ringan dipakai untuk aktivitas harian,positive
+108,14,5,Model keren dan ukurannya pas,positive
+109,7,2,Jahitan kurang rapi,negative
+110,3,5,"Pengiriman cepat, produk sesuai foto",positive
+111,18,1,Harga terlalu mahal untuk kualitas ini,negative
+112,29,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+113,18,5,Sepatu nyaman dipakai seharian,positive
+114,29,3,Barang datang dalam kemasan standar,neutral
+115,14,2,Jahitan kurang rapi,negative
+116,3,2,Pengiriman sangat lambat,negative
+117,16,1,Warna berbeda dari foto produk,negative
+118,1,4,Model keren dan ukurannya pas,positive
+119,22,5,Jahitan rapi dan tidak mengecewakan,positive
+120,8,1,Warna berbeda dari foto produk,negative
+121,24,3,Produk sudah diterima sesuai pesanan,neutral
+122,22,4,Sol empuk dan nyaman untuk berjalan,positive
+123,22,2,Pengiriman sangat lambat,negative
+124,20,3,Warna hitam dengan ukuran empat puluh,neutral
+125,10,5,Kualitas bahan bagus dan kuat,positive
+126,17,4,Sol empuk dan nyaman untuk berjalan,positive
+127,6,4,Model keren dan ukurannya pas,positive
+128,19,3,Warna hitam dengan ukuran empat puluh,neutral
+129,1,5,"Harga sesuai kualitas, sangat puas",positive
+130,9,3,Barang datang dalam kemasan standar,neutral
+131,15,1,Warna berbeda dari foto produk,negative
+132,3,1,Sol keras dan tidak nyaman,negative
+133,30,1,Sol keras dan tidak nyaman,negative
+134,16,4,Ringan dipakai untuk aktivitas harian,positive
+135,12,1,Sepatu terasa berat saat digunakan,negative
+136,24,3,Barang datang dalam kemasan standar,neutral
+137,1,5,"Harga sesuai kualitas, sangat puas",positive
+138,21,1,Sepatu terasa berat saat digunakan,negative
+139,14,4,Kualitas bahan bagus dan kuat,positive
+140,1,1,Sepatu terasa berat saat digunakan,negative
+141,1,1,Ukuran tidak sesuai dan terasa sempit,negative
+142,30,5,Jahitan rapi dan tidak mengecewakan,positive
+143,8,4,Sepatu nyaman dipakai seharian,positive
+144,4,2,Jahitan kurang rapi,negative
+145,14,2,Ukuran tidak sesuai dan terasa sempit,negative
+146,21,4,Model keren dan ukurannya pas,positive
+147,3,2,Jahitan kurang rapi,negative
+148,2,5,Kualitas bahan bagus dan kuat,positive
+149,16,4,Ringan dipakai untuk aktivitas harian,positive
+150,3,1,Warna berbeda dari foto produk,negative
+151,14,4,"Harga sesuai kualitas, sangat puas",positive
+152,24,4,Kualitas bahan bagus dan kuat,positive
+153,17,3,Barang datang dalam kemasan standar,neutral
+154,14,2,Bahan kurang bagus dan mudah rusak,negative
+155,13,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+156,14,2,Sepatu terasa berat saat digunakan,negative
+157,21,4,Sol empuk dan nyaman untuk berjalan,positive
+158,30,4,Kualitas bahan bagus dan kuat,positive
+159,19,4,Sol empuk dan nyaman untuk berjalan,positive
+160,30,2,Sol keras dan tidak nyaman,negative
+161,29,5,Model keren dan ukurannya pas,positive
+162,9,5,Sol empuk dan nyaman untuk berjalan,positive
+163,3,4,Model keren dan ukurannya pas,positive
+164,17,2,Harga terlalu mahal untuk kualitas ini,negative
+165,8,1,Jahitan kurang rapi,negative
+166,16,4,"Harga sesuai kualitas, sangat puas",positive
+167,25,5,"Harga sesuai kualitas, sangat puas",positive
+168,26,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+169,8,4,"Pengiriman cepat, produk sesuai foto",positive
+170,2,1,Ukuran tidak sesuai dan terasa sempit,negative
+171,25,5,Sepatu nyaman dipakai seharian,positive
+172,15,5,Kualitas bahan bagus dan kuat,positive
+173,28,4,Sepatu nyaman dipakai seharian,positive
+174,13,2,Pengiriman sangat lambat,negative
+175,21,4,Sepatu nyaman dipakai seharian,positive
+176,3,5,Ringan dipakai untuk aktivitas harian,positive
+177,24,1,Harga terlalu mahal untuk kualitas ini,negative
+178,28,1,Harga terlalu mahal untuk kualitas ini,negative
+179,23,5,Model keren dan ukurannya pas,positive
+180,13,5,Jahitan rapi dan tidak mengecewakan,positive
+181,7,3,Barang datang dalam kemasan standar,neutral
+182,16,3,Warna hitam dengan ukuran empat puluh,neutral
+183,26,4,Jahitan rapi dan tidak mengecewakan,positive
+184,28,4,Kualitas bahan bagus dan kuat,positive
+185,29,4,Sepatu nyaman dipakai seharian,positive
+186,6,4,Sol empuk dan nyaman untuk berjalan,positive
+187,1,1,Ukuran tidak sesuai dan terasa sempit,negative
+188,26,5,"Harga sesuai kualitas, sangat puas",positive
+189,24,2,Jahitan kurang rapi,negative
+190,23,5,Model keren dan ukurannya pas,positive
+191,10,5,Sol empuk dan nyaman untuk berjalan,positive
+192,12,2,Warna berbeda dari foto produk,negative
+193,4,3,Barang datang dalam kemasan standar,neutral
+194,26,5,Model keren dan ukurannya pas,positive
+195,30,4,Ringan dipakai untuk aktivitas harian,positive
+196,1,1,Pengiriman sangat lambat,negative
+197,19,4,Ringan dipakai untuk aktivitas harian,positive
+198,5,4,Model keren dan ukurannya pas,positive
+199,6,4,"Harga sesuai kualitas, sangat puas",positive
+200,25,2,Warna berbeda dari foto produk,negative
+201,20,5,Ringan dipakai untuk aktivitas harian,positive
+202,19,2,Jahitan kurang rapi,negative
+203,16,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+204,29,5,"Harga sesuai kualitas, sangat puas",positive
+205,5,3,Warna hitam dengan ukuran empat puluh,neutral
+206,20,2,Pengiriman sangat lambat,negative
+207,16,4,Jahitan rapi dan tidak mengecewakan,positive
+208,26,5,Sol empuk dan nyaman untuk berjalan,positive
+209,3,3,Barang datang dalam kemasan standar,neutral
+210,17,4,Jahitan rapi dan tidak mengecewakan,positive
+211,8,3,Produk sudah diterima sesuai pesanan,neutral
+212,12,5,Sepatu nyaman dipakai seharian,positive
+213,20,2,Jahitan kurang rapi,negative
+214,12,3,Barang datang dalam kemasan standar,neutral
+215,4,5,Model keren dan ukurannya pas,positive
+216,29,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+217,23,1,Sol keras dan tidak nyaman,negative
+218,8,3,Produk sudah diterima sesuai pesanan,neutral
+219,24,3,Barang datang dalam kemasan standar,neutral
+220,14,5,Sol empuk dan nyaman untuk berjalan,positive
+221,26,5,Kualitas bahan bagus dan kuat,positive
+222,14,5,"Harga sesuai kualitas, sangat puas",positive
+223,20,2,Pengiriman sangat lambat,negative
+224,4,5,Model keren dan ukurannya pas,positive
+225,23,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+226,7,4,Sol empuk dan nyaman untuk berjalan,positive
+227,3,4,Sepatu nyaman dipakai seharian,positive
+228,10,5,Sol empuk dan nyaman untuk berjalan,positive
+229,14,1,Sol keras dan tidak nyaman,negative
+230,16,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+231,12,4,Kualitas bahan bagus dan kuat,positive
+232,10,5,Model keren dan ukurannya pas,positive
+233,19,2,Harga terlalu mahal untuk kualitas ini,negative
+234,9,5,"Pengiriman cepat, produk sesuai foto",positive
+235,1,4,"Pengiriman cepat, produk sesuai foto",positive
+236,18,2,Jahitan kurang rapi,negative
+237,29,5,Ringan dipakai untuk aktivitas harian,positive
+238,21,2,Sepatu terasa berat saat digunakan,negative
+239,6,1,Warna berbeda dari foto produk,negative
+240,10,4,Ringan dipakai untuk aktivitas harian,positive
+241,5,5,Sepatu nyaman dipakai seharian,positive
+242,9,3,Produk sudah diterima sesuai pesanan,neutral
+243,30,5,Sol empuk dan nyaman untuk berjalan,positive
+244,2,5,Sepatu nyaman dipakai seharian,positive
+245,24,5,Sepatu nyaman dipakai seharian,positive
+246,30,1,Pengiriman sangat lambat,negative
+247,5,4,Sepatu nyaman dipakai seharian,positive
+248,5,4,Sepatu nyaman dipakai seharian,positive
+249,1,4,"Pengiriman cepat, produk sesuai foto",positive
+250,15,5,Jahitan rapi dan tidak mengecewakan,positive
+251,18,4,Kualitas bahan bagus dan kuat,positive
+252,11,5,Kualitas bahan bagus dan kuat,positive
+253,15,4,Sepatu nyaman dipakai seharian,positive
+254,6,5,Kualitas bahan bagus dan kuat,positive
+255,1,4,Ringan dipakai untuk aktivitas harian,positive
+256,25,5,Sepatu nyaman dipakai seharian,positive
+257,15,5,Kualitas bahan bagus dan kuat,positive
+258,21,2,Jahitan kurang rapi,negative
+259,16,4,Model keren dan ukurannya pas,positive
+260,30,5,Jahitan rapi dan tidak mengecewakan,positive
+261,17,4,Sol empuk dan nyaman untuk berjalan,positive
+262,3,2,Pengiriman sangat lambat,negative
+263,17,1,Jahitan kurang rapi,negative
+264,16,1,Sol keras dan tidak nyaman,negative
+265,26,5,Sepatu nyaman dipakai seharian,positive
+266,22,4,Kualitas bahan bagus dan kuat,positive
+267,10,2,Harga terlalu mahal untuk kualitas ini,negative
+268,5,4,Model keren dan ukurannya pas,positive
+269,21,5,"Harga sesuai kualitas, sangat puas",positive
+270,4,5,Ringan dipakai untuk aktivitas harian,positive
+271,17,5,Ringan dipakai untuk aktivitas harian,positive
+272,18,1,Sepatu terasa berat saat digunakan,negative
+273,5,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+274,14,5,Model keren dan ukurannya pas,positive
+275,30,4,Jahitan rapi dan tidak mengecewakan,positive
+276,5,4,Kualitas bahan bagus dan kuat,positive
+277,19,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+278,23,1,Harga terlalu mahal untuk kualitas ini,negative
+279,9,2,Jahitan kurang rapi,negative
+280,28,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+281,11,4,Model keren dan ukurannya pas,positive
+282,24,5,Ringan dipakai untuk aktivitas harian,positive
+283,15,4,Kualitas bahan bagus dan kuat,positive
+284,21,3,Produk sudah diterima sesuai pesanan,neutral
+285,8,3,Produk sudah diterima sesuai pesanan,neutral
+286,20,5,Ringan dipakai untuk aktivitas harian,positive
+287,3,4,"Harga sesuai kualitas, sangat puas",positive
+288,29,2,Warna berbeda dari foto produk,negative
+289,21,5,Jahitan rapi dan tidak mengecewakan,positive
+290,1,1,Bahan kurang bagus dan mudah rusak,negative
+291,7,1,Sepatu terasa berat saat digunakan,negative
+292,28,5,Ringan dipakai untuk aktivitas harian,positive
+293,11,5,Model keren dan ukurannya pas,positive
+294,1,1,Warna berbeda dari foto produk,negative
+295,3,3,Produk sudah diterima sesuai pesanan,neutral
+296,24,4,Kualitas bahan bagus dan kuat,positive
+297,2,4,"Pengiriman cepat, produk sesuai foto",positive
+298,6,3,Produk sudah diterima sesuai pesanan,neutral
+299,11,2,Pengiriman sangat lambat,negative
+300,15,5,Model keren dan ukurannya pas,positive
+301,4,4,Sepatu nyaman dipakai seharian,positive
+302,8,4,"Harga sesuai kualitas, sangat puas",positive
+303,8,5,"Pengiriman cepat, produk sesuai foto",positive
+304,10,4,Ringan dipakai untuk aktivitas harian,positive
+305,19,3,Barang datang dalam kemasan standar,neutral
+306,13,3,Produk sudah diterima sesuai pesanan,neutral
+307,13,4,Sepatu nyaman dipakai seharian,positive
+308,13,2,Warna berbeda dari foto produk,negative
+309,14,4,Kualitas bahan bagus dan kuat,positive
+310,16,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+311,26,5,Sol empuk dan nyaman untuk berjalan,positive
+312,2,2,Bahan kurang bagus dan mudah rusak,negative
+313,7,3,Barang datang dalam kemasan standar,neutral
+314,6,4,Jahitan rapi dan tidak mengecewakan,positive
+315,2,5,Sol empuk dan nyaman untuk berjalan,positive
+316,5,5,Jahitan rapi dan tidak mengecewakan,positive
+317,17,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+318,9,4,Kualitas bahan bagus dan kuat,positive
+319,1,3,Barang datang dalam kemasan standar,neutral
+320,14,4,Model keren dan ukurannya pas,positive
+321,11,5,Kualitas bahan bagus dan kuat,positive
+322,3,4,Sol empuk dan nyaman untuk berjalan,positive
+323,12,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+324,27,4,Sepatu nyaman dipakai seharian,positive
+325,1,4,"Pengiriman cepat, produk sesuai foto",positive
+326,30,1,Sol keras dan tidak nyaman,negative
+327,26,5,Ringan dipakai untuk aktivitas harian,positive
+328,12,2,Sol keras dan tidak nyaman,negative
+329,21,5,"Pengiriman cepat, produk sesuai foto",positive
+330,2,5,Jahitan rapi dan tidak mengecewakan,positive
+331,20,2,Jahitan kurang rapi,negative
+332,16,4,Sol empuk dan nyaman untuk berjalan,positive
+333,17,1,Sepatu terasa berat saat digunakan,negative
+334,12,5,Sol empuk dan nyaman untuk berjalan,positive
+335,24,4,"Harga sesuai kualitas, sangat puas",positive
+336,20,4,"Pengiriman cepat, produk sesuai foto",positive
+337,10,1,Harga terlalu mahal untuk kualitas ini,negative
+338,19,1,Sepatu terasa berat saat digunakan,negative
+339,3,5,"Harga sesuai kualitas, sangat puas",positive
+340,30,1,Sol keras dan tidak nyaman,negative
+341,9,3,Barang datang dalam kemasan standar,neutral
+342,6,5,"Pengiriman cepat, produk sesuai foto",positive
+343,23,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+344,5,5,"Harga sesuai kualitas, sangat puas",positive
+345,10,5,Sol empuk dan nyaman untuk berjalan,positive
+346,21,1,Sol keras dan tidak nyaman,negative
+347,25,4,Sepatu nyaman dipakai seharian,positive
+348,22,2,Harga terlalu mahal untuk kualitas ini,negative
+349,25,5,Kualitas bahan bagus dan kuat,positive
+350,23,2,Bahan kurang bagus dan mudah rusak,negative
+351,27,1,Pengiriman sangat lambat,negative
+352,9,4,"Harga sesuai kualitas, sangat puas",positive
+353,29,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+354,18,2,Warna berbeda dari foto produk,negative
+355,2,4,"Pengiriman cepat, produk sesuai foto",positive
+356,14,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+357,22,5,Ringan dipakai untuk aktivitas harian,positive
+358,6,1,Sepatu terasa berat saat digunakan,negative
+359,26,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+360,25,4,"Pengiriman cepat, produk sesuai foto",positive
+361,29,4,Ringan dipakai untuk aktivitas harian,positive
+362,1,2,Harga terlalu mahal untuk kualitas ini,negative
+363,4,2,Sol keras dan tidak nyaman,negative
+364,19,5,"Harga sesuai kualitas, sangat puas",positive
+365,14,4,Model keren dan ukurannya pas,positive
+366,20,4,Jahitan rapi dan tidak mengecewakan,positive
+367,11,3,Produk sudah diterima sesuai pesanan,neutral
+368,5,4,Jahitan rapi dan tidak mengecewakan,positive
+369,19,5,Sepatu nyaman dipakai seharian,positive
+370,9,4,Kualitas bahan bagus dan kuat,positive
+371,13,4,Model keren dan ukurannya pas,positive
+372,19,3,Produk sudah diterima sesuai pesanan,neutral
+373,8,5,"Pengiriman cepat, produk sesuai foto",positive
+374,14,3,Produk sudah diterima sesuai pesanan,neutral
+375,5,1,Sol keras dan tidak nyaman,negative
+376,9,2,Harga terlalu mahal untuk kualitas ini,negative
+377,1,2,Sepatu terasa berat saat digunakan,negative
+378,21,4,"Harga sesuai kualitas, sangat puas",positive
+379,9,3,Warna hitam dengan ukuran empat puluh,neutral
+380,12,4,"Harga sesuai kualitas, sangat puas",positive
+381,21,4,Jahitan rapi dan tidak mengecewakan,positive
+382,12,1,Pengiriman sangat lambat,negative
+383,6,2,Sol keras dan tidak nyaman,negative
+384,18,3,Barang datang dalam kemasan standar,neutral
+385,10,4,Model keren dan ukurannya pas,positive
+386,7,5,Sepatu nyaman dipakai seharian,positive
+387,3,5,Sepatu nyaman dipakai seharian,positive
+388,11,2,Bahan kurang bagus dan mudah rusak,negative
+389,9,4,Jahitan rapi dan tidak mengecewakan,positive
+390,2,4,Sepatu nyaman dipakai seharian,positive
+391,18,5,"Pengiriman cepat, produk sesuai foto",positive
+392,17,2,Jahitan kurang rapi,negative
+393,13,4,Kualitas bahan bagus dan kuat,positive
+394,29,5,Sepatu nyaman dipakai seharian,positive
+395,5,4,Kualitas bahan bagus dan kuat,positive
+396,21,1,Sepatu terasa berat saat digunakan,negative
+397,6,5,Sol empuk dan nyaman untuk berjalan,positive
+398,29,4,Ringan dipakai untuk aktivitas harian,positive
+399,19,3,Produk sudah diterima sesuai pesanan,neutral
+400,8,1,Harga terlalu mahal untuk kualitas ini,negative
+401,12,2,Jahitan kurang rapi,negative
+402,16,1,Ukuran tidak sesuai dan terasa sempit,negative
+403,19,1,Pengiriman sangat lambat,negative
+404,4,4,Jahitan rapi dan tidak mengecewakan,positive
+405,23,1,Pengiriman sangat lambat,negative
+406,14,4,Model keren dan ukurannya pas,positive
+407,11,1,Ukuran tidak sesuai dan terasa sempit,negative
+408,24,5,"Harga sesuai kualitas, sangat puas",positive
+409,3,5,Sol empuk dan nyaman untuk berjalan,positive
+410,15,5,Sepatu nyaman dipakai seharian,positive
+411,14,4,Kualitas bahan bagus dan kuat,positive
+412,27,1,Ukuran tidak sesuai dan terasa sempit,negative
+413,16,4,Kualitas bahan bagus dan kuat,positive
+414,6,5,"Pengiriman cepat, produk sesuai foto",positive
+415,16,4,"Pengiriman cepat, produk sesuai foto",positive
+416,13,5,Kualitas bahan bagus dan kuat,positive
+417,21,3,Produk sudah diterima sesuai pesanan,neutral
+418,14,4,Model keren dan ukurannya pas,positive
+419,29,4,Jahitan rapi dan tidak mengecewakan,positive
+420,5,2,Sepatu terasa berat saat digunakan,negative
+421,2,4,"Pengiriman cepat, produk sesuai foto",positive
+422,28,3,Barang datang dalam kemasan standar,neutral
+423,10,5,Sol empuk dan nyaman untuk berjalan,positive
+424,29,4,Sol empuk dan nyaman untuk berjalan,positive
+425,15,5,Kualitas bahan bagus dan kuat,positive
+426,30,4,Sepatu nyaman dipakai seharian,positive
+427,18,3,Warna hitam dengan ukuran empat puluh,neutral
+428,25,4,"Harga sesuai kualitas, sangat puas",positive
+429,22,3,Warna hitam dengan ukuran empat puluh,neutral
+430,30,4,Model keren dan ukurannya pas,positive
+431,11,4,Model keren dan ukurannya pas,positive
+432,3,5,Sol empuk dan nyaman untuk berjalan,positive
+433,16,4,"Harga sesuai kualitas, sangat puas",positive
+434,24,5,Model keren dan ukurannya pas,positive
+435,16,1,Jahitan kurang rapi,negative
+436,4,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+437,26,5,Sol empuk dan nyaman untuk berjalan,positive
+438,30,3,Produk sudah diterima sesuai pesanan,neutral
+439,28,5,Model keren dan ukurannya pas,positive
+440,5,4,Jahitan rapi dan tidak mengecewakan,positive
+441,14,4,Sepatu nyaman dipakai seharian,positive
+442,27,1,Sepatu terasa berat saat digunakan,negative
+443,2,5,"Pengiriman cepat, produk sesuai foto",positive
+444,5,4,Sol empuk dan nyaman untuk berjalan,positive
+445,3,4,Ringan dipakai untuk aktivitas harian,positive
+446,28,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+447,4,3,Produk sudah diterima sesuai pesanan,neutral
+448,8,1,Warna berbeda dari foto produk,negative
+449,28,3,Warna hitam dengan ukuran empat puluh,neutral
+450,4,4,Sepatu nyaman dipakai seharian,positive
+451,3,2,Pengiriman sangat lambat,negative
+452,2,5,Sepatu nyaman dipakai seharian,positive
+453,14,5,"Harga sesuai kualitas, sangat puas",positive
+454,4,5,Sol empuk dan nyaman untuk berjalan,positive
+455,18,1,Sol keras dan tidak nyaman,negative
+456,14,5,Kualitas bahan bagus dan kuat,positive
+457,6,4,Sepatu nyaman dipakai seharian,positive
+458,7,3,Barang datang dalam kemasan standar,neutral
+459,18,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+460,11,3,Warna hitam dengan ukuran empat puluh,neutral
+461,7,4,Model keren dan ukurannya pas,positive
+462,20,3,Produk sudah diterima sesuai pesanan,neutral
+463,16,1,Sepatu terasa berat saat digunakan,negative
+464,23,4,Jahitan rapi dan tidak mengecewakan,positive
+465,1,4,Jahitan rapi dan tidak mengecewakan,positive
+466,3,5,Ringan dipakai untuk aktivitas harian,positive
+467,24,1,Sol keras dan tidak nyaman,negative
+468,9,4,"Pengiriman cepat, produk sesuai foto",positive
+469,6,5,Ringan dipakai untuk aktivitas harian,positive
+470,4,5,"Harga sesuai kualitas, sangat puas",positive
+471,19,2,Jahitan kurang rapi,negative
+472,28,3,Barang datang dalam kemasan standar,neutral
+473,29,4,Ringan dipakai untuk aktivitas harian,positive
+474,23,3,Warna hitam dengan ukuran empat puluh,neutral
+475,9,5,"Pengiriman cepat, produk sesuai foto",positive
+476,22,4,Sepatu nyaman dipakai seharian,positive
+477,6,1,Sepatu terasa berat saat digunakan,negative
+478,10,1,Bahan kurang bagus dan mudah rusak,negative
+479,25,4,Kualitas bahan bagus dan kuat,positive
+480,27,5,Ringan dipakai untuk aktivitas harian,positive
+481,11,5,Kualitas bahan bagus dan kuat,positive
+482,5,4,Model keren dan ukurannya pas,positive
+483,20,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+484,26,5,Model keren dan ukurannya pas,positive
+485,4,3,Warna hitam dengan ukuran empat puluh,neutral
+486,13,4,Sol empuk dan nyaman untuk berjalan,positive
+487,10,3,Barang datang dalam kemasan standar,neutral
+488,19,4,"Pengiriman cepat, produk sesuai foto",positive
+489,5,2,Sol keras dan tidak nyaman,negative
+490,28,5,Kualitas bahan bagus dan kuat,positive
+491,25,3,Produk sudah diterima sesuai pesanan,neutral
+492,1,5,Model keren dan ukurannya pas,positive
+493,3,4,Sol empuk dan nyaman untuk berjalan,positive
+494,30,5,Sepatu nyaman dipakai seharian,positive
+495,22,1,Harga terlalu mahal untuk kualitas ini,negative
+496,1,5,Sol empuk dan nyaman untuk berjalan,positive
+497,22,3,Produk sudah diterima sesuai pesanan,neutral
+498,23,2,Jahitan kurang rapi,negative
+499,6,4,Jahitan rapi dan tidak mengecewakan,positive
+500,14,1,Harga terlalu mahal untuk kualitas ini,negative
+501,22,2,Pengiriman sangat lambat,negative
+502,12,5,Model keren dan ukurannya pas,positive
+503,16,1,Bahan kurang bagus dan mudah rusak,negative
+504,12,1,Bahan kurang bagus dan mudah rusak,negative
+505,7,2,Sepatu terasa berat saat digunakan,negative
+506,3,5,Ringan dipakai untuk aktivitas harian,positive
+507,12,4,"Pengiriman cepat, produk sesuai foto",positive
+508,22,4,Jahitan rapi dan tidak mengecewakan,positive
+509,23,1,Pengiriman sangat lambat,negative
+510,12,5,"Pengiriman cepat, produk sesuai foto",positive
+511,22,4,Model keren dan ukurannya pas,positive
+512,13,1,Sol keras dan tidak nyaman,negative
+513,4,2,Jahitan kurang rapi,negative
+514,9,4,Kualitas bahan bagus dan kuat,positive
+515,7,4,Sol empuk dan nyaman untuk berjalan,positive
+516,28,5,Jahitan rapi dan tidak mengecewakan,positive
+517,11,4,Kualitas bahan bagus dan kuat,positive
+518,26,5,"Pengiriman cepat, produk sesuai foto",positive
+519,2,5,Ringan dipakai untuk aktivitas harian,positive
+520,1,5,Jahitan rapi dan tidak mengecewakan,positive
+521,14,3,Barang datang dalam kemasan standar,neutral
+522,11,3,Warna hitam dengan ukuran empat puluh,neutral
+523,18,5,Sol empuk dan nyaman untuk berjalan,positive
+524,14,4,Model keren dan ukurannya pas,positive
+525,30,2,Ukuran tidak sesuai dan terasa sempit,negative
+526,3,4,Jahitan rapi dan tidak mengecewakan,positive
+527,4,3,Barang datang dalam kemasan standar,neutral
+528,23,4,"Pengiriman cepat, produk sesuai foto",positive
+529,13,2,Pengiriman sangat lambat,negative
+530,7,1,Bahan kurang bagus dan mudah rusak,negative
+531,19,5,Ringan dipakai untuk aktivitas harian,positive
+532,1,4,"Harga sesuai kualitas, sangat puas",positive
+533,7,5,Jahitan rapi dan tidak mengecewakan,positive
+534,24,5,Kualitas bahan bagus dan kuat,positive
+535,13,2,Bahan kurang bagus dan mudah rusak,negative
+536,17,4,"Pengiriman cepat, produk sesuai foto",positive
+537,21,5,"Pengiriman cepat, produk sesuai foto",positive
+538,18,2,Sol keras dan tidak nyaman,negative
+539,21,1,Ukuran tidak sesuai dan terasa sempit,negative
+540,27,2,Ukuran tidak sesuai dan terasa sempit,negative
+541,22,5,Jahitan rapi dan tidak mengecewakan,positive
+542,11,4,"Harga sesuai kualitas, sangat puas",positive
+543,6,4,Kualitas bahan bagus dan kuat,positive
+544,23,4,Jahitan rapi dan tidak mengecewakan,positive
+545,5,2,Sepatu terasa berat saat digunakan,negative
+546,8,5,Ringan dipakai untuk aktivitas harian,positive
+547,3,5,Jahitan rapi dan tidak mengecewakan,positive
+548,4,4,Kualitas bahan bagus dan kuat,positive
+549,8,4,"Pengiriman cepat, produk sesuai foto",positive
+550,17,2,Jahitan kurang rapi,negative
+551,4,5,"Pengiriman cepat, produk sesuai foto",positive
+552,16,4,Sol empuk dan nyaman untuk berjalan,positive
+553,19,4,Sol empuk dan nyaman untuk berjalan,positive
+554,24,4,"Harga sesuai kualitas, sangat puas",positive
+555,12,1,Sepatu terasa berat saat digunakan,negative
+556,3,3,Produk sudah diterima sesuai pesanan,neutral
+557,17,5,"Pengiriman cepat, produk sesuai foto",positive
+558,19,2,Bahan kurang bagus dan mudah rusak,negative
+559,4,2,Harga terlalu mahal untuk kualitas ini,negative
+560,6,4,Model keren dan ukurannya pas,positive
+561,5,2,Harga terlalu mahal untuk kualitas ini,negative
+562,30,4,Kualitas bahan bagus dan kuat,positive
+563,16,5,Model keren dan ukurannya pas,positive
+564,29,5,Ringan dipakai untuk aktivitas harian,positive
+565,9,5,"Harga sesuai kualitas, sangat puas",positive
+566,11,5,Jahitan rapi dan tidak mengecewakan,positive
+567,25,3,Barang datang dalam kemasan standar,neutral
+568,11,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+569,7,4,Sepatu nyaman dipakai seharian,positive
+570,3,5,"Pengiriman cepat, produk sesuai foto",positive
+571,19,1,Sepatu terasa berat saat digunakan,negative
+572,8,3,Barang datang dalam kemasan standar,neutral
+573,9,4,"Harga sesuai kualitas, sangat puas",positive
+574,14,1,Bahan kurang bagus dan mudah rusak,negative
+575,19,2,Sol keras dan tidak nyaman,negative
+576,25,4,Jahitan rapi dan tidak mengecewakan,positive
+577,13,5,Ringan dipakai untuk aktivitas harian,positive
+578,17,4,"Pengiriman cepat, produk sesuai foto",positive
+579,23,3,Barang datang dalam kemasan standar,neutral
+580,13,5,Jahitan rapi dan tidak mengecewakan,positive
+581,13,5,Sepatu nyaman dipakai seharian,positive
+582,4,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+583,4,2,Sol keras dan tidak nyaman,negative
+584,10,4,Kualitas bahan bagus dan kuat,positive
+585,2,3,Warna hitam dengan ukuran empat puluh,neutral
+586,8,1,Sepatu terasa berat saat digunakan,negative
+587,25,3,Warna hitam dengan ukuran empat puluh,neutral
+588,4,4,Sepatu nyaman dipakai seharian,positive
+589,2,4,Ringan dipakai untuk aktivitas harian,positive
+590,16,4,Jahitan rapi dan tidak mengecewakan,positive
+591,2,2,Harga terlalu mahal untuk kualitas ini,negative
+592,14,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+593,22,1,Pengiriman sangat lambat,negative
+594,13,4,Jahitan rapi dan tidak mengecewakan,positive
+595,23,4,Kualitas bahan bagus dan kuat,positive
+596,29,1,Harga terlalu mahal untuk kualitas ini,negative
+597,27,3,Barang datang dalam kemasan standar,neutral
+598,14,5,"Harga sesuai kualitas, sangat puas",positive
+599,30,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+600,9,4,Model keren dan ukurannya pas,positive
+601,28,2,Bahan kurang bagus dan mudah rusak,negative
+602,17,2,Harga terlalu mahal untuk kualitas ini,negative
+603,2,5,Sol empuk dan nyaman untuk berjalan,positive
+604,10,5,Sol empuk dan nyaman untuk berjalan,positive
+605,26,1,Jahitan kurang rapi,negative
+606,29,4,Sol empuk dan nyaman untuk berjalan,positive
+607,22,4,Ringan dipakai untuk aktivitas harian,positive
+608,20,5,Model keren dan ukurannya pas,positive
+609,13,1,Warna berbeda dari foto produk,negative
+610,11,5,Sol empuk dan nyaman untuk berjalan,positive
+611,16,5,Sol empuk dan nyaman untuk berjalan,positive
+612,5,4,Sepatu nyaman dipakai seharian,positive
+613,11,5,Jahitan rapi dan tidak mengecewakan,positive
+614,7,1,Warna berbeda dari foto produk,negative
+615,30,4,Kualitas bahan bagus dan kuat,positive
+616,12,1,Harga terlalu mahal untuk kualitas ini,negative
+617,5,4,Kualitas bahan bagus dan kuat,positive
+618,5,3,Barang datang dalam kemasan standar,neutral
+619,25,2,Bahan kurang bagus dan mudah rusak,negative
+620,21,4,"Pengiriman cepat, produk sesuai foto",positive
+621,1,2,Sepatu terasa berat saat digunakan,negative
+622,22,4,Jahitan rapi dan tidak mengecewakan,positive
+623,12,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+624,29,1,Sol keras dan tidak nyaman,negative
+625,28,3,Barang datang dalam kemasan standar,neutral
+626,2,1,Pengiriman sangat lambat,negative
+627,6,4,Model keren dan ukurannya pas,positive
+628,21,1,Harga terlalu mahal untuk kualitas ini,negative
+629,16,4,Kualitas bahan bagus dan kuat,positive
+630,30,5,Sol empuk dan nyaman untuk berjalan,positive
+631,30,4,Model keren dan ukurannya pas,positive
+632,4,5,Kualitas bahan bagus dan kuat,positive
+633,21,1,Ukuran tidak sesuai dan terasa sempit,negative
+634,25,5,Sepatu nyaman dipakai seharian,positive
+635,16,1,Warna berbeda dari foto produk,negative
+636,12,5,Sepatu nyaman dipakai seharian,positive
+637,4,2,Ukuran tidak sesuai dan terasa sempit,negative
+638,11,5,Model keren dan ukurannya pas,positive
+639,25,5,"Harga sesuai kualitas, sangat puas",positive
+640,29,2,Sepatu terasa berat saat digunakan,negative
+641,28,5,Sol empuk dan nyaman untuk berjalan,positive
+642,23,5,Sepatu nyaman dipakai seharian,positive
+643,11,4,Sepatu nyaman dipakai seharian,positive
+644,8,5,Model keren dan ukurannya pas,positive
+645,7,2,Harga terlalu mahal untuk kualitas ini,negative
+646,19,5,Model keren dan ukurannya pas,positive
+647,26,4,Kualitas bahan bagus dan kuat,positive
+648,3,4,Kualitas bahan bagus dan kuat,positive
+649,14,2,Bahan kurang bagus dan mudah rusak,negative
+650,10,3,Barang datang dalam kemasan standar,neutral
+651,27,3,Barang datang dalam kemasan standar,neutral
+652,7,3,Barang datang dalam kemasan standar,neutral
+653,3,1,Jahitan kurang rapi,negative
+654,15,2,Sol keras dan tidak nyaman,negative
+655,20,1,Harga terlalu mahal untuk kualitas ini,negative
+656,6,5,Jahitan rapi dan tidak mengecewakan,positive
+657,17,5,"Pengiriman cepat, produk sesuai foto",positive
+658,1,3,Warna hitam dengan ukuran empat puluh,neutral
+659,22,4,Sol empuk dan nyaman untuk berjalan,positive
+660,3,3,Produk sudah diterima sesuai pesanan,neutral
+661,6,3,Barang datang dalam kemasan standar,neutral
+662,15,5,Ringan dipakai untuk aktivitas harian,positive
+663,20,4,Ringan dipakai untuk aktivitas harian,positive
+664,21,4,"Harga sesuai kualitas, sangat puas",positive
+665,13,4,Sol empuk dan nyaman untuk berjalan,positive
+666,16,1,Pengiriman sangat lambat,negative
+667,10,2,Jahitan kurang rapi,negative
+668,8,5,"Harga sesuai kualitas, sangat puas",positive
+669,21,4,Sol empuk dan nyaman untuk berjalan,positive
+670,6,4,"Harga sesuai kualitas, sangat puas",positive
+671,14,5,Kualitas bahan bagus dan kuat,positive
+672,17,5,Model keren dan ukurannya pas,positive
+673,21,4,Model keren dan ukurannya pas,positive
+674,23,4,Sepatu nyaman dipakai seharian,positive
+675,11,4,Sol empuk dan nyaman untuk berjalan,positive
+676,1,5,Sol empuk dan nyaman untuk berjalan,positive
+677,5,4,Sepatu nyaman dipakai seharian,positive
+678,26,5,Sol empuk dan nyaman untuk berjalan,positive
+679,26,4,Ringan dipakai untuk aktivitas harian,positive
+680,8,5,Jahitan rapi dan tidak mengecewakan,positive
+681,16,5,"Harga sesuai kualitas, sangat puas",positive
+682,23,3,Produk sudah diterima sesuai pesanan,neutral
+683,17,5,Kualitas bahan bagus dan kuat,positive
+684,6,4,Sepatu nyaman dipakai seharian,positive
+685,16,4,"Pengiriman cepat, produk sesuai foto",positive
+686,9,4,Sol empuk dan nyaman untuk berjalan,positive
+687,22,4,Ringan dipakai untuk aktivitas harian,positive
+688,2,5,Sepatu nyaman dipakai seharian,positive
+689,22,4,Model keren dan ukurannya pas,positive
+690,27,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+691,4,3,Warna hitam dengan ukuran empat puluh,neutral
+692,10,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+693,22,3,Warna hitam dengan ukuran empat puluh,neutral
+694,17,4,Kualitas bahan bagus dan kuat,positive
+695,16,1,Harga terlalu mahal untuk kualitas ini,negative
+696,13,5,"Pengiriman cepat, produk sesuai foto",positive
+697,20,1,Pengiriman sangat lambat,negative
+698,8,3,Produk sudah diterima sesuai pesanan,neutral
+699,23,3,Produk sudah diterima sesuai pesanan,neutral
+700,29,5,Kualitas bahan bagus dan kuat,positive
+701,9,1,Jahitan kurang rapi,negative
+702,5,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+703,15,2,Pengiriman sangat lambat,negative
+704,25,4,Model keren dan ukurannya pas,positive
+705,11,4,Sepatu nyaman dipakai seharian,positive
+706,8,3,Produk sudah diterima sesuai pesanan,neutral
+707,11,5,"Pengiriman cepat, produk sesuai foto",positive
+708,9,4,Kualitas bahan bagus dan kuat,positive
+709,30,4,"Pengiriman cepat, produk sesuai foto",positive
+710,19,4,Sepatu nyaman dipakai seharian,positive
+711,18,4,Ringan dipakai untuk aktivitas harian,positive
+712,24,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+713,3,4,Jahitan rapi dan tidak mengecewakan,positive
+714,6,2,Sol keras dan tidak nyaman,negative
+715,23,2,Pengiriman sangat lambat,negative
+716,28,3,Barang datang dalam kemasan standar,neutral
+717,9,1,Harga terlalu mahal untuk kualitas ini,negative
+718,23,5,Jahitan rapi dan tidak mengecewakan,positive
+719,11,2,Ukuran tidak sesuai dan terasa sempit,negative
+720,26,5,Sepatu nyaman dipakai seharian,positive
+721,30,4,Sol empuk dan nyaman untuk berjalan,positive
+722,6,4,"Pengiriman cepat, produk sesuai foto",positive
+723,23,3,Warna hitam dengan ukuran empat puluh,neutral
+724,15,4,"Pengiriman cepat, produk sesuai foto",positive
+725,24,4,"Pengiriman cepat, produk sesuai foto",positive
+726,15,1,Jahitan kurang rapi,negative
+727,1,5,Jahitan rapi dan tidak mengecewakan,positive
+728,5,3,Produk sudah diterima sesuai pesanan,neutral
+729,7,5,Jahitan rapi dan tidak mengecewakan,positive
+730,5,1,Sepatu terasa berat saat digunakan,negative
+731,12,4,"Harga sesuai kualitas, sangat puas",positive
+732,6,4,Jahitan rapi dan tidak mengecewakan,positive
+733,9,5,"Pengiriman cepat, produk sesuai foto",positive
+734,12,1,Sepatu terasa berat saat digunakan,negative
+735,8,3,Warna hitam dengan ukuran empat puluh,neutral
+736,15,2,Sol keras dan tidak nyaman,negative
+737,22,5,Ringan dipakai untuk aktivitas harian,positive
+738,8,4,Sol empuk dan nyaman untuk berjalan,positive
+739,27,3,Produk sudah diterima sesuai pesanan,neutral
+740,11,3,Warna hitam dengan ukuran empat puluh,neutral
+741,23,5,Sol empuk dan nyaman untuk berjalan,positive
+742,26,5,"Pengiriman cepat, produk sesuai foto",positive
+743,18,1,Ukuran tidak sesuai dan terasa sempit,negative
+744,18,1,Harga terlalu mahal untuk kualitas ini,negative
+745,27,5,"Harga sesuai kualitas, sangat puas",positive
+746,26,3,Warna hitam dengan ukuran empat puluh,neutral
+747,15,5,"Pengiriman cepat, produk sesuai foto",positive
+748,17,4,"Pengiriman cepat, produk sesuai foto",positive
+749,21,4,"Pengiriman cepat, produk sesuai foto",positive
+750,8,1,Pengiriman sangat lambat,negative
+751,1,5,Sol empuk dan nyaman untuk berjalan,positive
+752,9,2,Warna berbeda dari foto produk,negative
+753,11,3,Produk sudah diterima sesuai pesanan,neutral
+754,17,5,Ringan dipakai untuk aktivitas harian,positive
+755,14,4,Model keren dan ukurannya pas,positive
+756,1,5,Model keren dan ukurannya pas,positive
+757,18,2,Harga terlalu mahal untuk kualitas ini,negative
+758,18,2,Jahitan kurang rapi,negative
+759,3,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+760,23,4,"Harga sesuai kualitas, sangat puas",positive
+761,27,4,"Pengiriman cepat, produk sesuai foto",positive
+762,21,1,Ukuran tidak sesuai dan terasa sempit,negative
+763,3,3,Produk sudah diterima sesuai pesanan,neutral
+764,5,4,"Harga sesuai kualitas, sangat puas",positive
+765,19,1,Pengiriman sangat lambat,negative
+766,19,4,Sepatu nyaman dipakai seharian,positive
+767,30,5,Ringan dipakai untuk aktivitas harian,positive
+768,8,1,Sol keras dan tidak nyaman,negative
+769,24,4,Model keren dan ukurannya pas,positive
+770,19,4,Ringan dipakai untuk aktivitas harian,positive
+771,12,3,Warna hitam dengan ukuran empat puluh,neutral
+772,5,5,"Pengiriman cepat, produk sesuai foto",positive
+773,25,4,Sol empuk dan nyaman untuk berjalan,positive
+774,29,3,Produk sudah diterima sesuai pesanan,neutral
+775,9,5,"Pengiriman cepat, produk sesuai foto",positive
+776,4,3,Produk sudah diterima sesuai pesanan,neutral
+777,25,1,Warna berbeda dari foto produk,negative
+778,10,4,Kualitas bahan bagus dan kuat,positive
+779,7,4,Jahitan rapi dan tidak mengecewakan,positive
+780,20,5,Sepatu nyaman dipakai seharian,positive
+781,16,5,"Harga sesuai kualitas, sangat puas",positive
+782,1,4,Sepatu nyaman dipakai seharian,positive
+783,3,3,Produk sudah diterima sesuai pesanan,neutral
+784,17,5,Jahitan rapi dan tidak mengecewakan,positive
+785,24,4,Sol empuk dan nyaman untuk berjalan,positive
+786,1,1,Warna berbeda dari foto produk,negative
+787,18,3,Barang datang dalam kemasan standar,neutral
+788,3,4,Ringan dipakai untuk aktivitas harian,positive
+789,23,2,Pengiriman sangat lambat,negative
+790,11,4,Model keren dan ukurannya pas,positive
+791,21,4,"Pengiriman cepat, produk sesuai foto",positive
+792,2,5,Kualitas bahan bagus dan kuat,positive
+793,18,3,Produk sudah diterima sesuai pesanan,neutral
+794,3,2,Bahan kurang bagus dan mudah rusak,negative
+795,4,5,Sepatu nyaman dipakai seharian,positive
+796,9,2,Ukuran tidak sesuai dan terasa sempit,negative
+797,26,1,Warna berbeda dari foto produk,negative
+798,17,1,Ukuran tidak sesuai dan terasa sempit,negative
+799,30,2,Pengiriman sangat lambat,negative
+800,12,5,Model keren dan ukurannya pas,positive
+801,21,2,Jahitan kurang rapi,negative
+802,7,3,Produk sudah diterima sesuai pesanan,neutral
+803,27,1,Pengiriman sangat lambat,negative
+804,28,3,Barang datang dalam kemasan standar,neutral
+805,28,4,Sol empuk dan nyaman untuk berjalan,positive
+806,30,4,Model keren dan ukurannya pas,positive
+807,23,5,Sepatu nyaman dipakai seharian,positive
+808,26,5,Sepatu nyaman dipakai seharian,positive
+809,4,3,Produk sudah diterima sesuai pesanan,neutral
+810,8,2,Jahitan kurang rapi,negative
+811,27,2,Warna berbeda dari foto produk,negative
+812,6,5,Ringan dipakai untuk aktivitas harian,positive
+813,13,2,Sol keras dan tidak nyaman,negative
+814,15,2,Bahan kurang bagus dan mudah rusak,negative
+815,11,5,Sol empuk dan nyaman untuk berjalan,positive
+816,15,1,Sol keras dan tidak nyaman,negative
+817,11,2,Harga terlalu mahal untuk kualitas ini,negative
+818,9,2,Jahitan kurang rapi,negative
+819,1,2,Warna berbeda dari foto produk,negative
+820,26,4,Model keren dan ukurannya pas,positive
+821,10,3,Produk sudah diterima sesuai pesanan,neutral
+822,1,1,Harga terlalu mahal untuk kualitas ini,negative
+823,29,2,Warna berbeda dari foto produk,negative
+824,26,5,Jahitan rapi dan tidak mengecewakan,positive
+825,8,2,Pengiriman sangat lambat,negative
+826,12,5,Kualitas bahan bagus dan kuat,positive
+827,12,5,Model keren dan ukurannya pas,positive
+828,7,5,"Pengiriman cepat, produk sesuai foto",positive
+829,26,1,Jahitan kurang rapi,negative
+830,28,1,Warna berbeda dari foto produk,negative
+831,6,3,Produk sudah diterima sesuai pesanan,neutral
+832,20,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+833,23,1,Jahitan kurang rapi,negative
+834,19,4,"Harga sesuai kualitas, sangat puas",positive
+835,22,3,Warna hitam dengan ukuran empat puluh,neutral
+836,20,5,Ringan dipakai untuk aktivitas harian,positive
+837,27,5,Sol empuk dan nyaman untuk berjalan,positive
+838,8,5,Sepatu nyaman dipakai seharian,positive
+839,11,4,Kualitas bahan bagus dan kuat,positive
+840,30,5,Kualitas bahan bagus dan kuat,positive
+841,25,4,"Pengiriman cepat, produk sesuai foto",positive
+842,14,2,Bahan kurang bagus dan mudah rusak,negative
+843,29,3,Barang datang dalam kemasan standar,neutral
+844,19,2,Harga terlalu mahal untuk kualitas ini,negative
+845,2,1,Sepatu terasa berat saat digunakan,negative
+846,5,2,Sol keras dan tidak nyaman,negative
+847,10,5,Model keren dan ukurannya pas,positive
+848,25,5,Kualitas bahan bagus dan kuat,positive
+849,2,5,Ringan dipakai untuk aktivitas harian,positive
+850,29,5,"Pengiriman cepat, produk sesuai foto",positive
+851,4,4,"Harga sesuai kualitas, sangat puas",positive
+852,17,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+853,8,4,Sol empuk dan nyaman untuk berjalan,positive
+854,19,5,"Harga sesuai kualitas, sangat puas",positive
+855,21,2,Warna berbeda dari foto produk,negative
+856,22,4,Sepatu nyaman dipakai seharian,positive
+857,12,2,Ukuran tidak sesuai dan terasa sempit,negative
+858,15,2,Jahitan kurang rapi,negative
+859,8,4,"Harga sesuai kualitas, sangat puas",positive
+860,5,3,Barang datang dalam kemasan standar,neutral
+861,11,4,Sepatu nyaman dipakai seharian,positive
+862,19,4,Sol empuk dan nyaman untuk berjalan,positive
+863,7,4,Sol empuk dan nyaman untuk berjalan,positive
+864,20,5,Ringan dipakai untuk aktivitas harian,positive
+865,25,1,Pengiriman sangat lambat,negative
+866,12,3,Warna hitam dengan ukuran empat puluh,neutral
+867,14,3,Warna hitam dengan ukuran empat puluh,neutral
+868,22,1,Jahitan kurang rapi,negative
+869,14,4,Model keren dan ukurannya pas,positive
+870,2,5,"Pengiriman cepat, produk sesuai foto",positive
+871,16,3,Warna hitam dengan ukuran empat puluh,neutral
+872,5,1,Sol keras dan tidak nyaman,negative
+873,17,4,Jahitan rapi dan tidak mengecewakan,positive
+874,28,3,Barang datang dalam kemasan standar,neutral
+875,28,5,Model keren dan ukurannya pas,positive
+876,11,5,"Pengiriman cepat, produk sesuai foto",positive
+877,30,5,Sepatu nyaman dipakai seharian,positive
+878,17,5,"Harga sesuai kualitas, sangat puas",positive
+879,8,4,Sol empuk dan nyaman untuk berjalan,positive
+880,12,4,Kualitas bahan bagus dan kuat,positive
+881,30,2,Warna berbeda dari foto produk,negative
+882,25,3,Barang datang dalam kemasan standar,neutral
+883,1,2,Harga terlalu mahal untuk kualitas ini,negative
+884,6,2,Sol keras dan tidak nyaman,negative
+885,3,2,Sol keras dan tidak nyaman,negative
+886,13,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+887,10,5,Jahitan rapi dan tidak mengecewakan,positive
+888,17,5,Kualitas bahan bagus dan kuat,positive
+889,12,5,Ringan dipakai untuk aktivitas harian,positive
+890,12,5,Sol empuk dan nyaman untuk berjalan,positive
+891,9,1,Sol keras dan tidak nyaman,negative
+892,7,4,Model keren dan ukurannya pas,positive
+893,21,5,"Harga sesuai kualitas, sangat puas",positive
+894,18,5,Jahitan rapi dan tidak mengecewakan,positive
+895,20,4,"Pengiriman cepat, produk sesuai foto",positive
+896,23,1,Harga terlalu mahal untuk kualitas ini,negative
+897,5,4,Ringan dipakai untuk aktivitas harian,positive
+898,8,4,Ringan dipakai untuk aktivitas harian,positive
+899,25,3,Barang datang dalam kemasan standar,neutral
+900,29,5,Jahitan rapi dan tidak mengecewakan,positive
+901,1,2,Sol keras dan tidak nyaman,negative
+902,1,2,Sol keras dan tidak nyaman,negative
+903,11,3,Produk sudah diterima sesuai pesanan,neutral
+904,3,2,Bahan kurang bagus dan mudah rusak,negative
+905,1,5,Jahitan rapi dan tidak mengecewakan,positive
+906,16,4,Ringan dipakai untuk aktivitas harian,positive
+907,16,4,Model keren dan ukurannya pas,positive
+908,21,1,Sol keras dan tidak nyaman,negative
+909,26,4,Jahitan rapi dan tidak mengecewakan,positive
+910,16,4,Ringan dipakai untuk aktivitas harian,positive
+911,6,5,Model keren dan ukurannya pas,positive
+912,18,5,Sol empuk dan nyaman untuk berjalan,positive
+913,8,4,"Harga sesuai kualitas, sangat puas",positive
+914,10,1,Jahitan kurang rapi,negative
+915,26,4,"Pengiriman cepat, produk sesuai foto",positive
+916,24,1,Bahan kurang bagus dan mudah rusak,negative
+917,29,5,Kualitas bahan bagus dan kuat,positive
+918,4,2,Ukuran tidak sesuai dan terasa sempit,negative
+919,28,3,Barang datang dalam kemasan standar,neutral
+920,18,2,Warna berbeda dari foto produk,negative
+921,19,2,Ukuran tidak sesuai dan terasa sempit,negative
+922,18,4,Ringan dipakai untuk aktivitas harian,positive
+923,2,4,Jahitan rapi dan tidak mengecewakan,positive
+924,9,3,Barang datang dalam kemasan standar,neutral
+925,7,3,Barang datang dalam kemasan standar,neutral
+926,17,5,Model keren dan ukurannya pas,positive
+927,15,5,Sepatu nyaman dipakai seharian,positive
+928,7,4,"Pengiriman cepat, produk sesuai foto",positive
+929,8,5,"Harga sesuai kualitas, sangat puas",positive
+930,14,5,Sol empuk dan nyaman untuk berjalan,positive
+931,14,1,Harga terlalu mahal untuk kualitas ini,negative
+932,3,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+933,17,1,Harga terlalu mahal untuk kualitas ini,negative
+934,1,2,Sol keras dan tidak nyaman,negative
+935,19,4,Sepatu nyaman dipakai seharian,positive
+936,18,5,"Harga sesuai kualitas, sangat puas",positive
+937,1,5,Sepatu nyaman dipakai seharian,positive
+938,13,3,Produk sudah diterima sesuai pesanan,neutral
+939,16,4,"Pengiriman cepat, produk sesuai foto",positive
+940,4,1,Sepatu terasa berat saat digunakan,negative
+941,19,5,Sepatu nyaman dipakai seharian,positive
+942,28,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+943,25,4,Jahitan rapi dan tidak mengecewakan,positive
+944,26,1,Sol keras dan tidak nyaman,negative
+945,23,4,"Harga sesuai kualitas, sangat puas",positive
+946,15,2,Pengiriman sangat lambat,negative
+947,6,5,Jahitan rapi dan tidak mengecewakan,positive
+948,23,5,Kualitas bahan bagus dan kuat,positive
+949,27,4,Kualitas bahan bagus dan kuat,positive
+950,22,4,Sol empuk dan nyaman untuk berjalan,positive
+951,10,4,Jahitan rapi dan tidak mengecewakan,positive
+952,9,5,Ringan dipakai untuk aktivitas harian,positive
+953,6,1,Harga terlalu mahal untuk kualitas ini,negative
+954,21,5,Model keren dan ukurannya pas,positive
+955,13,5,Sol empuk dan nyaman untuk berjalan,positive
+956,20,5,Model keren dan ukurannya pas,positive
+957,23,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+958,13,4,Kualitas bahan bagus dan kuat,positive
+959,4,5,"Pengiriman cepat, produk sesuai foto",positive
+960,17,4,Sepatu nyaman dipakai seharian,positive
+961,10,4,Model keren dan ukurannya pas,positive
+962,10,4,Kualitas bahan bagus dan kuat,positive
+963,12,4,Sepatu nyaman dipakai seharian,positive
+964,27,4,Ringan dipakai untuk aktivitas harian,positive
+965,17,2,Sepatu terasa berat saat digunakan,negative
+966,13,4,Kualitas bahan bagus dan kuat,positive
+967,4,1,Sol keras dan tidak nyaman,negative
+968,13,3,Barang datang dalam kemasan standar,neutral
+969,9,5,Ringan dipakai untuk aktivitas harian,positive
+970,12,4,Model keren dan ukurannya pas,positive
+971,16,1,Warna berbeda dari foto produk,negative
+972,10,1,Bahan kurang bagus dan mudah rusak,negative
+973,27,4,Sepatu nyaman dipakai seharian,positive
+974,17,2,Ukuran tidak sesuai dan terasa sempit,negative
+975,19,4,Sepatu nyaman dipakai seharian,positive
+976,13,2,Warna berbeda dari foto produk,negative
+977,16,4,Model keren dan ukurannya pas,positive
+978,22,5,Ringan dipakai untuk aktivitas harian,positive
+979,23,1,Pengiriman sangat lambat,negative
+980,20,5,Sepatu nyaman dipakai seharian,positive
+981,4,3,Barang datang dalam kemasan standar,neutral
+982,23,5,Sol empuk dan nyaman untuk berjalan,positive
+983,1,5,Ringan dipakai untuk aktivitas harian,positive
+984,3,3,Barang datang dalam kemasan standar,neutral
+985,24,4,Model keren dan ukurannya pas,positive
+986,16,5,Sepatu nyaman dipakai seharian,positive
+987,5,5,Jahitan rapi dan tidak mengecewakan,positive
+988,23,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+989,11,5,"Pengiriman cepat, produk sesuai foto",positive
+990,30,4,Kualitas bahan bagus dan kuat,positive
+991,8,4,Kualitas bahan bagus dan kuat,positive
+992,13,3,Barang datang dalam kemasan standar,neutral
+993,7,2,Harga terlalu mahal untuk kualitas ini,negative
+994,25,3,Warna hitam dengan ukuran empat puluh,neutral
+995,6,5,Sepatu nyaman dipakai seharian,positive
+996,29,4,Model keren dan ukurannya pas,positive
+997,19,4,Jahitan rapi dan tidak mengecewakan,positive
+998,28,1,Warna berbeda dari foto produk,negative
+999,25,1,Harga terlalu mahal untuk kualitas ini,negative
+1000,23,5,Sepatu nyaman dipakai seharian,positive
+1001,15,2,Bahan kurang bagus dan mudah rusak,negative
+1002,12,1,Jahitan kurang rapi,negative
+1003,10,1,Ukuran tidak sesuai dan terasa sempit,negative
+1004,10,1,Sepatu terasa berat saat digunakan,negative
+1005,16,2,Pengiriman sangat lambat,negative
+1006,8,2,Ukuran tidak sesuai dan terasa sempit,negative
+1007,12,4,Sol empuk dan nyaman untuk berjalan,positive
+1008,4,1,Warna berbeda dari foto produk,negative
+1009,12,4,"Pengiriman cepat, produk sesuai foto",positive
+1010,20,3,Warna hitam dengan ukuran empat puluh,neutral
+1011,12,1,Pengiriman sangat lambat,negative
+1012,4,4,"Harga sesuai kualitas, sangat puas",positive
+1013,10,1,Bahan kurang bagus dan mudah rusak,negative
+1014,8,1,Sepatu terasa berat saat digunakan,negative
+1015,12,1,Harga terlalu mahal untuk kualitas ini,negative
+1016,10,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1017,7,3,Barang datang dalam kemasan standar,neutral
+1018,1,5,Jahitan rapi dan tidak mengecewakan,positive
+1019,14,1,Warna berbeda dari foto produk,negative
+1020,16,5,"Pengiriman cepat, produk sesuai foto",positive
+1021,5,1,Bahan kurang bagus dan mudah rusak,negative
+1022,3,3,Warna hitam dengan ukuran empat puluh,neutral
+1023,5,5,"Harga sesuai kualitas, sangat puas",positive
+1024,16,4,Ringan dipakai untuk aktivitas harian,positive
+1025,3,2,Jahitan kurang rapi,negative
+1026,1,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1027,8,1,Bahan kurang bagus dan mudah rusak,negative
+1028,10,4,Jahitan rapi dan tidak mengecewakan,positive
+1029,28,1,Bahan kurang bagus dan mudah rusak,negative
+1030,24,5,Ringan dipakai untuk aktivitas harian,positive
+1031,6,3,Barang datang dalam kemasan standar,neutral
+1032,28,3,Produk sudah diterima sesuai pesanan,neutral
+1033,19,4,"Pengiriman cepat, produk sesuai foto",positive
+1034,7,5,Kualitas bahan bagus dan kuat,positive
+1035,9,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1036,22,1,Harga terlalu mahal untuk kualitas ini,negative
+1037,9,4,"Pengiriman cepat, produk sesuai foto",positive
+1038,18,4,"Harga sesuai kualitas, sangat puas",positive
+1039,5,4,Kualitas bahan bagus dan kuat,positive
+1040,30,1,Pengiriman sangat lambat,negative
+1041,25,5,"Pengiriman cepat, produk sesuai foto",positive
+1042,21,4,Kualitas bahan bagus dan kuat,positive
+1043,19,4,"Harga sesuai kualitas, sangat puas",positive
+1044,8,3,Barang datang dalam kemasan standar,neutral
+1045,9,5,"Harga sesuai kualitas, sangat puas",positive
+1046,17,2,Ukuran tidak sesuai dan terasa sempit,negative
+1047,1,1,Pengiriman sangat lambat,negative
+1048,3,4,Sepatu nyaman dipakai seharian,positive
+1049,2,2,Harga terlalu mahal untuk kualitas ini,negative
+1050,9,2,Bahan kurang bagus dan mudah rusak,negative
+1051,10,4,"Pengiriman cepat, produk sesuai foto",positive
+1052,15,4,"Pengiriman cepat, produk sesuai foto",positive
+1053,24,5,Ringan dipakai untuk aktivitas harian,positive
+1054,4,5,Ringan dipakai untuk aktivitas harian,positive
+1055,3,4,Model keren dan ukurannya pas,positive
+1056,2,1,Bahan kurang bagus dan mudah rusak,negative
+1057,9,5,Ringan dipakai untuk aktivitas harian,positive
+1058,17,2,Sepatu terasa berat saat digunakan,negative
+1059,4,1,Jahitan kurang rapi,negative
+1060,2,5,Model keren dan ukurannya pas,positive
+1061,25,3,Warna hitam dengan ukuran empat puluh,neutral
+1062,30,4,Sepatu nyaman dipakai seharian,positive
+1063,5,2,Bahan kurang bagus dan mudah rusak,negative
+1064,19,4,Sepatu nyaman dipakai seharian,positive
+1065,7,2,Harga terlalu mahal untuk kualitas ini,negative
+1066,18,4,Sepatu nyaman dipakai seharian,positive
+1067,17,5,Jahitan rapi dan tidak mengecewakan,positive
+1068,23,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1069,3,3,Produk sudah diterima sesuai pesanan,neutral
+1070,30,4,Sepatu nyaman dipakai seharian,positive
+1071,30,4,Jahitan rapi dan tidak mengecewakan,positive
+1072,26,1,Harga terlalu mahal untuk kualitas ini,negative
+1073,25,5,"Pengiriman cepat, produk sesuai foto",positive
+1074,17,5,Jahitan rapi dan tidak mengecewakan,positive
+1075,6,2,Bahan kurang bagus dan mudah rusak,negative
+1076,14,2,Bahan kurang bagus dan mudah rusak,negative
+1077,6,1,Sol keras dan tidak nyaman,negative
+1078,11,4,Sepatu nyaman dipakai seharian,positive
+1079,14,4,Ringan dipakai untuk aktivitas harian,positive
+1080,22,4,"Pengiriman cepat, produk sesuai foto",positive
+1081,22,3,Barang datang dalam kemasan standar,neutral
+1082,27,4,Model keren dan ukurannya pas,positive
+1083,19,4,Ringan dipakai untuk aktivitas harian,positive
+1084,16,4,Model keren dan ukurannya pas,positive
+1085,21,5,Sepatu nyaman dipakai seharian,positive
+1086,25,1,Pengiriman sangat lambat,negative
+1087,1,1,Ukuran tidak sesuai dan terasa sempit,negative
+1088,1,1,Sol keras dan tidak nyaman,negative
+1089,15,4,Kualitas bahan bagus dan kuat,positive
+1090,10,2,Bahan kurang bagus dan mudah rusak,negative
+1091,6,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1092,17,2,Jahitan kurang rapi,negative
+1093,5,4,"Pengiriman cepat, produk sesuai foto",positive
+1094,15,5,Sepatu nyaman dipakai seharian,positive
+1095,5,4,Kualitas bahan bagus dan kuat,positive
+1096,5,2,Sol keras dan tidak nyaman,negative
+1097,14,4,"Pengiriman cepat, produk sesuai foto",positive
+1098,17,2,Sol keras dan tidak nyaman,negative
+1099,12,4,Jahitan rapi dan tidak mengecewakan,positive
+1100,4,5,Sepatu nyaman dipakai seharian,positive
+1101,14,3,Warna hitam dengan ukuran empat puluh,neutral
+1102,11,3,Produk sudah diterima sesuai pesanan,neutral
+1103,15,4,Model keren dan ukurannya pas,positive
+1104,25,4,Ringan dipakai untuk aktivitas harian,positive
+1105,14,5,"Pengiriman cepat, produk sesuai foto",positive
+1106,27,4,Sepatu nyaman dipakai seharian,positive
+1107,10,5,Sepatu nyaman dipakai seharian,positive
+1108,5,5,Jahitan rapi dan tidak mengecewakan,positive
+1109,28,2,Sol keras dan tidak nyaman,negative
+1110,18,2,Bahan kurang bagus dan mudah rusak,negative
+1111,21,3,Produk sudah diterima sesuai pesanan,neutral
+1112,6,4,"Pengiriman cepat, produk sesuai foto",positive
+1113,25,5,"Pengiriman cepat, produk sesuai foto",positive
+1114,23,4,Jahitan rapi dan tidak mengecewakan,positive
+1115,21,4,Model keren dan ukurannya pas,positive
+1116,5,2,Warna berbeda dari foto produk,negative
+1117,27,1,Ukuran tidak sesuai dan terasa sempit,negative
+1118,1,5,"Pengiriman cepat, produk sesuai foto",positive
+1119,17,4,Model keren dan ukurannya pas,positive
+1120,6,5,"Harga sesuai kualitas, sangat puas",positive
+1121,9,4,Model keren dan ukurannya pas,positive
+1122,21,1,Pengiriman sangat lambat,negative
+1123,12,2,Bahan kurang bagus dan mudah rusak,negative
+1124,16,4,Sepatu nyaman dipakai seharian,positive
+1125,11,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1126,20,5,Ringan dipakai untuk aktivitas harian,positive
+1127,1,4,"Pengiriman cepat, produk sesuai foto",positive
+1128,20,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1129,29,5,Model keren dan ukurannya pas,positive
+1130,5,3,Warna hitam dengan ukuran empat puluh,neutral
+1131,8,4,Ringan dipakai untuk aktivitas harian,positive
+1132,26,4,Ringan dipakai untuk aktivitas harian,positive
+1133,3,5,"Harga sesuai kualitas, sangat puas",positive
+1134,16,1,Jahitan kurang rapi,negative
+1135,2,4,Ringan dipakai untuk aktivitas harian,positive
+1136,12,2,Pengiriman sangat lambat,negative
+1137,24,5,"Harga sesuai kualitas, sangat puas",positive
+1138,17,5,Sepatu nyaman dipakai seharian,positive
+1139,14,5,Model keren dan ukurannya pas,positive
+1140,2,1,Jahitan kurang rapi,negative
+1141,9,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1142,11,4,Model keren dan ukurannya pas,positive
+1143,21,5,Ringan dipakai untuk aktivitas harian,positive
+1144,6,2,Warna berbeda dari foto produk,negative
+1145,23,3,Produk sudah diterima sesuai pesanan,neutral
+1146,14,1,Pengiriman sangat lambat,negative
+1147,10,5,"Pengiriman cepat, produk sesuai foto",positive
+1148,27,4,"Pengiriman cepat, produk sesuai foto",positive
+1149,1,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1150,29,1,Jahitan kurang rapi,negative
+1151,20,2,Ukuran tidak sesuai dan terasa sempit,negative
+1152,20,4,Jahitan rapi dan tidak mengecewakan,positive
+1153,1,3,Produk sudah diterima sesuai pesanan,neutral
+1154,15,1,Jahitan kurang rapi,negative
+1155,22,4,Jahitan rapi dan tidak mengecewakan,positive
+1156,12,2,Pengiriman sangat lambat,negative
+1157,25,5,Sol empuk dan nyaman untuk berjalan,positive
+1158,15,5,Sol empuk dan nyaman untuk berjalan,positive
+1159,25,1,Jahitan kurang rapi,negative
+1160,9,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1161,3,4,Jahitan rapi dan tidak mengecewakan,positive
+1162,6,2,Harga terlalu mahal untuk kualitas ini,negative
+1163,24,2,Bahan kurang bagus dan mudah rusak,negative
+1164,30,4,Sepatu nyaman dipakai seharian,positive
+1165,12,3,Produk sudah diterima sesuai pesanan,neutral
+1166,23,2,Jahitan kurang rapi,negative
+1167,28,4,Sol empuk dan nyaman untuk berjalan,positive
+1168,19,1,Harga terlalu mahal untuk kualitas ini,negative
+1169,23,2,Sol keras dan tidak nyaman,negative
+1170,14,2,Pengiriman sangat lambat,negative
+1171,4,3,Barang datang dalam kemasan standar,neutral
+1172,27,3,Barang datang dalam kemasan standar,neutral
+1173,3,1,Warna berbeda dari foto produk,negative
+1174,19,2,Jahitan kurang rapi,negative
+1175,24,5,Model keren dan ukurannya pas,positive
+1176,28,5,Kualitas bahan bagus dan kuat,positive
+1177,15,1,Ukuran tidak sesuai dan terasa sempit,negative
+1178,1,4,Kualitas bahan bagus dan kuat,positive
+1179,19,2,Bahan kurang bagus dan mudah rusak,negative
+1180,7,1,Pengiriman sangat lambat,negative
+1181,17,3,Barang datang dalam kemasan standar,neutral
+1182,20,4,Sol empuk dan nyaman untuk berjalan,positive
+1183,5,5,Sepatu nyaman dipakai seharian,positive
+1184,20,3,Sepatu digunakan untuk kegiatan sehari-hari,neutral
+1185,9,4,"Pengiriman cepat, produk sesuai foto",positive
+1186,17,1,Sepatu terasa berat saat digunakan,negative
+1187,16,2,Harga terlalu mahal untuk kualitas ini,negative
+1188,27,4,Kualitas bahan bagus dan kuat,positive
+1189,24,3,Barang datang dalam kemasan standar,neutral
+1190,7,5,"Pengiriman cepat, produk sesuai foto",positive
+1191,7,1,Pengiriman sangat lambat,negative
+1192,18,4,Sol empuk dan nyaman untuk berjalan,positive
+1193,22,1,Harga terlalu mahal untuk kualitas ini,negative
+1194,19,4,Jahitan rapi dan tidak mengecewakan,positive
+1195,12,5,Ringan dipakai untuk aktivitas harian,positive
+1196,4,1,Sol keras dan tidak nyaman,negative
+1197,14,1,Jahitan kurang rapi,negative
+1198,15,4,Sepatu nyaman dipakai seharian,positive
+1199,18,4,Jahitan rapi dan tidak mengecewakan,positive
+1200,8,3,Warna hitam dengan ukuran empat puluh,neutral
