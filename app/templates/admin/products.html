@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Kelola Produk — Admin {{ app_name }}</title>
-    <link rel="stylesheet" href="/static/admin/admin.css" />
+    <title>Kelola Produk — Administrator {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/admin/admin.css?v=6" />
   </head>
   <body data-page="admin-products">
     {% include "partials/admin_nav.html" %}
@@ -13,13 +13,13 @@
         <div>
           <p class="eyebrow">MANAJEMEN KATALOG</p>
           <h1>Produk Sepatu</h1>
-          <p class="muted">Kategori yang didukung: sport dan casual.</p>
+          <p class="muted">Kategori yang didukung: olahraga dan kasual.</p>
         </div>
       </div>
 
       <section class="panel">
         <h2 id="product-form-title">Tambah Produk Baru</h2>
-        <form id="product-form">
+        <form id="product-form" enctype="multipart/form-data">
           <div class="grid-2">
             <div>
               <label for="prod-name">Nama Produk</label>
@@ -28,14 +28,14 @@
             <div>
               <label for="prod-cat">Kategori</label>
               <select id="prod-cat" name="category">
-                <option value="sport">Sport</option>
-                <option value="casual">Casual</option>
+                <option value="sport">Olahraga</option>
+                <option value="casual">Kasual</option>
               </select>
             </div>
           </div>
           <div class="grid-2">
             <div>
-              <label for="prod-price">Harga (IDR)</label>
+              <label for="prod-price">Harga (rupiah)</label>
               <input id="prod-price" name="price" type="number" min="1" required />
             </div>
             <div>
@@ -45,6 +45,20 @@
           </div>
           <label for="prod-desc">Deskripsi</label>
           <textarea id="prod-desc" name="description" placeholder="Deskripsi singkat produk..."></textarea>
+          <label for="prod-image">Foto Produk</label>
+          <input
+            id="prod-image"
+            name="product_image"
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+          />
+          <p class="muted">Format JPG, PNG, atau WebP. Ukuran maksimal 5 MB.</p>
+          <img
+            id="product-image-preview"
+            class="product-image-preview"
+            alt="Pratinjau foto produk"
+            hidden
+          />
           <div style="display: flex; gap: 10px;">
             <button type="submit">Simpan Produk</button>
             <button id="cancel-edit" type="button" class="secondary hidden">Batal Edit</button>
@@ -73,8 +87,8 @@
 
       <div id="message" role="status"></div>
     </main>
-    <footer>SOLE MATE · Administrator Console</footer>
-    <script src="/static/shared/api.js"></script>
-    <script src="/static/admin/admin.js"></script>
+    {% include "partials/footer.html" %}
+    <script src="/static/shared/api.js?v=3"></script>
+    <script src="/static/admin/admin.js?v=3"></script>
   </body>
 </html>

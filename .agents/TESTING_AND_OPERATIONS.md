@@ -40,7 +40,7 @@ python scripts/create_admin.py --email admin@example.com --password 'Use-A-Stron
 - Configure secrets and database connectivity outside source control.
 - Set `DEBUG=false`, use HTTPS, and deploy behind a correctly configured reverse proxy.
 - Configure database backups, monitoring, rate limiting, and secret management.
-- Payment transfer verification and shipping updates are manual in the current application. Do not imply that a payment gateway or courier API is connected.
+- Bank-transfer verification remains a manual administrator action; fulfillment statuses then advance automatically every 15 seconds. Cancellation is limited to unverified payments and restores reserved stock. Do not imply that a payment gateway or courier API is connected.
 - The application currently creates ORM tables at startup. `create_all()` is not a schema migration system; use a controlled migration process for existing production databases.
 - Run production smoke tests against the actual deployment configuration before declaring a release ready.
 

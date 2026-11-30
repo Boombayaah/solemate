@@ -46,7 +46,7 @@ async function initAdminDashboard() {
                 el("td", {}, o.order_code),
                 el("td", {}, o.user),
                 el("td", {}, formatIDR(o.total)),
-                el("td", {}, el("span", { class: `badge ${o.status}` }, o.status)),
+                el("td", {}, el("span", { class: `badge ${o.status}` }, orderStatusLabel(o.status))),
               ]),
             ),
           ),
@@ -63,11 +63,32 @@ async function initAdminProducts() {
   const tbody = $("#products-tbody");
   const cancelBtn = $("#cancel-edit");
   const formTitle = $("#product-form-title");
+  const imageInput = $("#prod-image");
+  const imagePreview = $("#product-image-preview");
   let editingId = null;
+  let currentImageUrl = "";
+  let previewObjectUrl = null;
+
+  function showImagePreview(url, isObjectUrl = false) {
+    if (previewObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+    }
+    if (!url) {
+      imagePreview.removeAttribute("src");
+      imagePreview.hidden = true;
+      return;
+    }
+    imagePreview.src = url;
+    imagePreview.hidden = false;
+    if (isObjectUrl) previewObjectUrl = url;
+  }
 
   function resetForm() {
     editingId = null;
+    currentImageUrl = "";
     form.reset();
+    showImagePreview("");
     formTitle.textContent = "Tambah Produk Baru";
     cancelBtn.classList.add("hidden");
   }
@@ -94,12 +115,14 @@ async function initAdminProducts() {
               form.price.value = p.price;
               form.stock.value = p.stock;
               form.description.value = p.description || "";
-              formTitle.textContent = `Edit Produk #${p.id}`;
+              currentImageUrl = p.image_url || "";
+              showImagePreview(currentImageUrl);
+              formTitle.textContent = `Ubah Produk #${p.id}`;
               cancelBtn.classList.remove("hidden");
               window.scrollTo({ top: 0, behavior: "smooth" });
             },
           },
-          "Edit",
+          "Ubah",
         );
         const toggleBtn = p.is_active
           ? el(
@@ -136,10 +159,28 @@ async function initAdminProducts() {
               },
               "Aktifkan",
             );
+        const deleteBtn = el(
+          "button",
+          {
+            type: "button",
+            class: "danger btn-sm",
+            onclick: async () => {
+              if (!window.confirm(`Hapus produk "${p.name}" secara permanen?`)) return;
+              try {
+                await api(`/api/admin/products/${p.id}`, { method: "DELETE" });
+                msg("Produk berhasil dihapus.");
+                await loadProducts();
+              } catch (err) {
+                msg(err.message);
+              }
+            },
+          },
+          "Hapus",
+        );
 
         return el("tr", {}, [
           el("td", {}, p.name),
-          el("td", {}, p.category),
+          el("td", {}, productCategoryLabel(p.category)),
           el("td", {}, formatIDR(p.price)),
           el("td", {}, String(p.stock)),
           el(
@@ -147,7 +188,7 @@ async function initAdminProducts() {
             {},
             el("span", { class: `badge ${p.is_active ? "ok" : "danger"}` }, p.is_active ? "Aktif" : "Nonaktif"),
           ),
-          el("td", {}, el("div", { class: "inline-controls" }, [editBtn, toggleBtn])),
+          el("td", {}, el("div", { class: "inline-controls" }, [editBtn, toggleBtn, deleteBtn])),
         ]);
       }),
     );
@@ -155,12 +196,35 @@ async function initAdminProducts() {
 
   cancelBtn.addEventListener("click", resetForm);
 
+  imageInput.addEventListener("change", () => {
+    const selectedImage = imageInput.files[0];
+    if (selectedImage) {
+      showImagePreview(URL.createObjectURL(selectedImage), true);
+    } else {
+      showImagePreview(currentImageUrl);
+    }
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const payload = formData(form);
+    delete payload.product_image;
     payload.price = Number(payload.price);
     payload.stock = Number(payload.stock);
     try {
+      const selectedImage = imageInput.files[0];
+      if (selectedImage) {
+        const uploadData = new FormData();
+        uploadData.append("file", selectedImage);
+        const uploaded = await api("/api/products/upload-image", {
+          method: "POST",
+          body: uploadData,
+        });
+        payload.image_url = uploaded.image_url;
+      } else {
+        payload.image_url = currentImageUrl;
+      }
+
       if (editingId) {
         await api(`/api/products/${editingId}`, { method: "PATCH", body: payload });
         msg("Produk diperbarui.");
@@ -185,7 +249,6 @@ async function initAdminProducts() {
 async function initAdminOrders() {
   const container = $("#admin-orders-list");
   const filter = $("#order-status-filter");
-  const statuses = ["awaiting_payment", "paid", "processing", "shipped", "completed", "cancelled"];
   let allOrders = [];
 
   function render() {
@@ -197,38 +260,46 @@ async function initAdminOrders() {
     }
     container.replaceChildren(
       ...rows.map((o) => {
-        const statusSel = el(
-          "select",
-          {},
-          statuses.map((s) =>
-            el("option", { value: s, selected: s === o.status }, s),
-          ),
-        );
-        const trackingIn = el("input", {
-          type: "text",
-          placeholder: "Nomor resi (opsional)",
-          value: o.tracking_number || "",
-        });
-        const saveBtn = el(
-          "button",
-          {
-            type: "button",
-            class: "btn-sm",
-            onclick: async () => {
-              try {
-                await api(`/api/orders/${o.id}/status`, {
-                  method: "PATCH",
-                  body: { status: statusSel.value, tracking_number: trackingIn.value },
-                });
-                msg(`Pesanan ${o.order_code} diperbarui.`);
-                await load();
-              } catch (err) {
-                msg(err.message);
-              }
-            },
-          },
-          "Simpan",
-        );
+        const actions = [];
+        if (o.status === "awaiting_payment") {
+          actions.push(
+            el(
+              "button",
+              {
+                type: "button",
+                class: "btn-sm",
+                onclick: async () => {
+                  try {
+                    await api(`/api/orders/${o.id}/verify-payment`, { method: "POST" });
+                    msg(`Pembayaran pesanan ${o.order_code} telah diverifikasi.`);
+                    await load();
+                  } catch (err) {
+                    msg(err.message);
+                  }
+                },
+              },
+              "Verifikasi Pembayaran",
+            ),
+            el(
+              "button",
+              {
+                type: "button",
+                class: "danger btn-sm",
+                onclick: async () => {
+                  if (!window.confirm(`Batalkan pesanan ${o.order_code}?`)) return;
+                  try {
+                    await api(`/api/orders/${o.id}/cancel`, { method: "POST" });
+                    msg(`Pesanan ${o.order_code} dibatalkan.`);
+                    await load();
+                  } catch (err) {
+                    msg(err.message);
+                  }
+                },
+              },
+              "Batalkan Pesanan",
+            ),
+          );
+        }
 
         return el("article", { class: "panel" }, [
           el("div", { style: "display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;" }, [
@@ -237,7 +308,7 @@ async function initAdminOrders() {
               el("p", { class: "muted", style: "margin:4px 0 0;" }, `Alamat: ${o.address}`),
             ]),
             el("div", { style: "text-align:right;" }, [
-              el("span", { class: `badge ${o.status}` }, o.status),
+              el("span", { class: `badge ${o.status}` }, orderStatusLabel(o.status)),
               el("p", { style: "font-weight:700;margin:6px 0 0;" }, formatIDR(o.total)),
             ]),
           ]),
@@ -246,7 +317,9 @@ async function initAdminOrders() {
             { style: "margin:10px 0;padding-left:18px;font-size:14px;" },
             o.items.map((i) => el("li", {}, `${i.product} × ${i.quantity} (${formatIDR(i.unit_price)})`)),
           ),
-          el("div", { class: "inline-controls" }, [statusSel, trackingIn, saveBtn]),
+          actions.length
+            ? el("div", { class: "inline-controls" }, actions)
+            : el("p", { class: "muted", style: "margin:10px 0 0;" }, "Status berikutnya akan diperbarui otomatis."),
         ]);
       }),
     );
@@ -260,76 +333,9 @@ async function initAdminOrders() {
   filter.addEventListener("change", render);
   try {
     await load();
-  } catch (err) {
-    msg(err.message);
-  }
-}
-
-async function initAdminShipping() {
-  const container = $("#shipping-list");
-  const shipStatuses = ["paid", "processing", "shipped", "completed"];
-
-  async function load() {
-    const orders = await api("/api/orders");
-    const relevant = orders.filter((o) => shipStatuses.includes(o.status));
-    if (!relevant.length) {
-      container.replaceChildren(
-        el("p", { class: "muted" }, "Belum ada pesanan yang siap dikirim atau sudah dibayar."),
-      );
-      return;
-    }
-    container.replaceChildren(
-      ...relevant.map((o) => {
-        const statusSel = el(
-          "select",
-          {},
-          shipStatuses.map((s) => el("option", { value: s, selected: s === o.status }, s)),
-        );
-        const trackingIn = el("input", {
-          type: "text",
-          placeholder: "Masukkan nomor resi kurir",
-          value: o.tracking_number || "",
-        });
-        const updateBtn = el(
-          "button",
-          {
-            type: "button",
-            class: "btn-sm",
-            onclick: async () => {
-              try {
-                await api(`/api/orders/${o.id}/status`, {
-                  method: "PATCH",
-                  body: { status: statusSel.value, tracking_number: trackingIn.value },
-                });
-                msg(`Pengiriman ${o.order_code} diperbarui.`);
-                await load();
-              } catch (err) {
-                msg(err.message);
-              }
-            },
-          },
-          "Update Pengiriman",
-        );
-        return el("article", { class: "panel" }, [
-          el("div", { style: "display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;" }, [
-            el("div", {}, [
-              el("strong", {}, `${o.order_code} — ${o.user}`),
-              el("p", { class: "muted", style: "margin:4px 0 0;" }, o.address),
-            ]),
-            el("span", { class: `badge ${o.status}` }, o.status),
-          ]),
-          el("div", { class: "inline-controls", style: "margin-top:12px;" }, [
-            statusSel,
-            trackingIn,
-            updateBtn,
-          ]),
-        ]);
-      }),
-    );
-  }
-
-  try {
-    await load();
+    window.setInterval(() => {
+      load().catch((err) => msg(err.message));
+    }, 2000);
   } catch (err) {
     msg(err.message);
   }
@@ -389,11 +395,11 @@ async function initAdminCustomers() {
       gridEl.replaceChildren();
       return;
     }
-    summaryEl.textContent = `Total pelanggan dengan transaksi valid: ${d.total_customers_with_purchase}`;
+    summaryEl.textContent = `Jumlah pelanggan dengan transaksi valid: ${d.total_customers_with_purchase}`;
     gridEl.replaceChildren(
       ...d.clusters.map((c) =>
         el("article", { class: "cluster-card" }, [
-          el("p", { class: "eyebrow" }, `CLUSTER ${c.cluster}`),
+          el("p", { class: "eyebrow" }, `KELOMPOK ${c.cluster}`),
           el("h3", {}, `${c.customer_count} Pelanggan`),
           c.customers.length
             ? el(
@@ -403,7 +409,7 @@ async function initAdminCustomers() {
                   el(
                     "li",
                     {},
-                    `User #${cust.user_id} · ${cust.units_sold} unit · rata-rata ${formatIDR(cust.price_per_unit)}`,
+                    `Pelanggan #${cust.user_id} · ${cust.units_sold} unit · harga rata-rata ${formatIDR(cust.price_per_unit)}`,
                   ),
                 ),
               )
@@ -416,7 +422,7 @@ async function initAdminCustomers() {
   refreshBtn.addEventListener("click", async () => {
     try {
       await load();
-      msg("Cluster pelanggan diperbarui.");
+      msg("Segmentasi pelanggan berhasil diperbarui.");
     } catch (err) {
       msg(err.message);
     }
@@ -452,13 +458,13 @@ async function initAdminSentiment() {
         el("article", { class: "panel" }, [
           el("div", { style: "display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;" }, [
             el("div", {}, [
-              el("p", { class: "eyebrow" }, p.category),
+              el("p", { class: "eyebrow" }, productCategoryLabel(p.category)),
               el("h3", { style: "margin:0;" }, p.name),
             ]),
             el("div", { class: "sentiment-bar" }, [
-              el("span", { class: "badge positive" }, `Positif: ${summary.positive}`),
-              el("span", { class: "badge neutral" }, `Netral: ${summary.neutral}`),
-              el("span", { class: "badge negative" }, `Negatif: ${summary.negative}`),
+              el("span", { class: "badge positive" }, `${sentimentLabel("positive")}: ${summary.positive}`),
+              el("span", { class: "badge neutral" }, `${sentimentLabel("neutral")}: ${summary.neutral}`),
+              el("span", { class: "badge negative" }, `${sentimentLabel("negative")}: ${summary.negative}`),
             ]),
           ]),
           reviews.length
@@ -466,7 +472,7 @@ async function initAdminSentiment() {
                 "ul",
                 { style: "margin:10px 0 0;padding-left:18px;font-size:13px;" },
                 reviews.slice(0, 5).map((r) =>
-                  el("li", {}, `[${r.sentiment}] ${r.name} (${r.rating}★): ${r.comment}`),
+                  el("li", {}, `[${sentimentLabel(r.sentiment)}] ${r.name} (${r.rating}★): ${r.comment}`),
                 ),
               )
             : el("p", { class: "muted", style: "margin:8px 0 0;" }, "Belum ada ulasan."),
@@ -483,7 +489,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (page === "admin-dashboard") initAdminDashboard();
   else if (page === "admin-products") initAdminProducts();
   else if (page === "admin-orders") initAdminOrders();
-  else if (page === "admin-shipping") initAdminShipping();
   else if (page === "admin-reports") initAdminReports();
   else if (page === "admin-customers") initAdminCustomers();
   else if (page === "admin-sentiment") initAdminSentiment();

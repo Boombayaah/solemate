@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
 from sqlalchemy.orm import Session
-from app.models.order import Order
+from app.models.order import Order, OrderItem
 from app.models.product import Product
+from app.models.review import Review
 from app.models.user import User
 from app.schemas.product import ProductOut
 from app.services.report_service import sales_report
@@ -30,6 +31,32 @@ def dashboard(db: Session = Depends(get_db), admin: User = Depends(require_admin
 @router.get("/products", response_model=list[ProductOut])
 def admin_products(db: Session = Depends(get_db), admin: User = Depends(require_admin)):
     return db.query(Product).order_by(Product.created_at.desc()).all()
+
+
+@router.delete("/products/{product_id}")
+def delete_product(
+    product_id: int, db: Session = Depends(get_db), admin: User = Depends(require_admin)
+):
+    product = db.get(Product, product_id)
+    if not product:
+        raise HTTPException(404, "Produk tidak ditemukan")
+
+    has_order_items = (
+        db.query(OrderItem.id).filter_by(product_id=product_id).first() is not None
+    )
+    has_reviews = (
+        db.query(Review.id).filter_by(product_id=product_id).first() is not None
+    )
+    if has_order_items or has_reviews:
+        raise HTTPException(
+            409,
+            "Produk tidak dapat dihapus karena memiliki riwayat pesanan atau ulasan. "
+            "Nonaktifkan produk untuk menyembunyikannya dari katalog.",
+        )
+
+    db.delete(product)
+    db.commit()
+    return {"message": "Produk berhasil dihapus."}
 
 
 @router.patch("/products/{product_id}/activate", response_model=ProductOut)

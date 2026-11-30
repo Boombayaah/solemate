@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Hubungi Kami — {{ app_name }}{% endblock %}
+{% block data_page %}public-contact{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Layanan Pelanggan</p><h1>Hubungi Kami</h1></div></div>
+<div class="contact-layout">
+  <section class="panel">
+    <h2>Kirim Pesan</h2>
+    <form id="contact-form">
+      <label for="nama">Nama Lengkap</label><input id="nama" name="nama" required maxlength="120" />
+      <label for="email">Surel</label><input id="email" name="email" type="email" required />
+      <label for="pesan">Pesan</label><textarea id="pesan" name="pesan" required minlength="10" maxlength="4000"></textarea>
+      <button type="submit">Kirim Pesan</button>
+    </form>
+  </section>
+  <section class="panel team-card">
+    <p class="eyebrow">Profil Pembuat</p>
+    <h2>Tim Pengembang</h2>
+    <div class="team-member-list">
+      <article class="team-member">
+        <h3>Fernando</h3>
+        <dl>
+          <dt>Nama Lengkap</dt><dd>Fernando</dd>
+          <dt>NIM</dt><dd>32240137</dd>
+          <dt>Kelas</dt><dd>5PIF3</dd>
+          <dt>Peran</dt><dd>Anggota Tim Pengembang</dd>
+        </dl>
+      </article>
+      <article class="team-member">
+        <h3>Jap Cong Ho</h3>
+        <dl>
+          <dt>Nama Lengkap</dt><dd>Jap Cong Ho</dd>
+          <dt>NIM</dt><dd>32240142</dd>
+          <dt>Kelas</dt><dd>5PIF3</dd>
+          <dt>Peran</dt><dd>Anggota Tim Pengembang</dd>
+        </dl>
+      </article>
+    </div>
+    <p>Berkontribusi dalam perancangan dan pengembangan aplikasi SoleMate.</p>
+  </section>
+</div>
+<div id="message" role="status"></div>
+{% endblock %}
+{% block scripts %}<script src="/static/public/public.js?v=3"></script>{% endblock %}

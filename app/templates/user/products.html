@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Produk — {{ app_name }}</title>
-    <link rel="stylesheet" href="/static/user/user.css" />
+    <link rel="stylesheet" href="/static/user/user.css?v=8" />
   </head>
   <body data-page="user-products">
     {% include "partials/user_nav.html" %}
@@ -12,26 +12,39 @@
       <div class="page-head">
         <div>
           <p class="eyebrow">KATALOG SEPATU</p>
-          <h1>Koleksi Sport &amp; Casual</h1>
-          <p id="rec-banner" class="muted">Memuat katalog...</p>
+          <h1>Koleksi Olahraga &amp; Kasual</h1>
         </div>
         <a class="btn btn-secondary" href="/cart">Lihat Keranjang</a>
       </div>
 
-      <div class="filter-bar">
-        <select id="category-filter" aria-label="Filter kategori">
-          <option value="all">Semua Kategori</option>
-          <option value="sport">Sport</option>
-          <option value="casual">Casual</option>
-        </select>
-        <input id="search-input" type="search" placeholder="Cari nama atau deskripsi sepatu..." />
-      </div>
-
-      <div id="products-grid" class="products-grid"></div>
+      <section class="catalog-section">
+        <h2>Rekomendasi Sepatu untuk Anda</h2>
+        <p id="rec-banner" class="muted">Memuat rekomendasi...</p>
+        <div id="recommended-products-grid" class="products-grid"></div>
+      </section>
+      <section class="catalog-section">
+        <h2>Seluruh Produk</h2>
+        <div class="filter-bar catalog-filter-bar">
+          <input id="search-input" type="search" placeholder="Cari nama atau deskripsi sepatu..." aria-label="Cari produk" />
+          <select id="category-filter" aria-label="Filter kategori">
+            <option value="all">Semua Kategori</option>
+            <option value="sport">Olahraga</option>
+            <option value="casual">Kasual</option>
+            <option value="formal">Formal</option>
+          </select>
+          <select id="price-filter" aria-label="Filter rentang harga">
+            <option value="all">Semua Rentang Harga</option>
+            <option value="500">Di bawah Rp 500.000</option>
+            <option value="1000">Rp 500.000–Rp 1.000.000</option>
+            <option value="above">Di atas Rp 1.000.000</option>
+          </select>
+        </div>
+        <div id="products-grid" class="products-grid"></div>
+      </section>
       <div id="message" role="status"></div>
     </main>
-    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
-    <script src="/static/shared/api.js"></script>
-    <script src="/static/user/user.js"></script>
+    {% include "partials/footer.html" %}
+    <script src="/static/shared/api.js?v=2"></script>
+    <script src="/static/user/user.js?v=9"></script>
   </body>
 </html>

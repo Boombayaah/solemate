@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Prediksi AI — {{ app_name }}{% endblock %}
+{% block data_page %}public-prediction{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Kecerdasan Buatan</p><h1>Prediksi Ukuran &amp; Jenis Sepatu</h1></div></div>
+<div class="prediction-layout">
+  <section class="panel">
+    <h2>Data Pelanggan</h2>
+    <form id="prediction-form">
+      <div class="grid-2">
+        <div><label for="umur">Umur</label><input id="umur" name="umur" type="number" min="15" max="100" required /></div>
+        <div><label for="jenis_kelamin">Jenis Kelamin</label><select id="jenis_kelamin" name="jenis_kelamin" required><option value="" selected disabled>Pilih jenis kelamin</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div><label for="panjang_kaki">Panjang Telapak Kaki (cm)</label><input id="panjang_kaki" name="panjang_kaki" type="number" min="20" max="32" step="0.1" required /></div>
+        <div><label for="aktivitas">Aktivitas Utama</label><select id="aktivitas" name="aktivitas" required><option value="" selected disabled>Pilih aktivitas</option><option>Lari</option><option>Kasual</option><option>Formal</option><option>Olahraga</option></select></div>
+      </div>
+      <label for="anggaran">Anggaran (rupiah)</label>
+      <input id="anggaran" name="anggaran" type="number" min="100000" max="10000000" step="10000" required />
+      <button type="submit">Proses Prediksi</button>
+    </form>
+  </section>
+  <section id="prediction-result" class="panel result-card">
+    <p class="eyebrow">Hasil Prediksi</p>
+    <h2>Siap memulai</h2>
+    <p class="muted">Lengkapi data pelanggan lalu pilih “Proses Prediksi”.</p>
+  </section>
+</div>
+
+<section class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">Riwayat Pemrosesan</p><h2>Daftar Prediksi AI</h2></div></div>
+  <input id="history-search" type="search" placeholder="Cari riwayat berdasarkan kategori, aktivitas, atau ukuran" aria-label="Cari riwayat" />
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Waktu</th><th>Umur</th><th>Kelamin</th><th>Kaki</th><th>Aktivitas</th><th>Ukuran</th><th>Kategori</th><th>Keyakinan</th><th>Aksi</th></tr></thead>
+      <tbody id="history-body"><tr><td colspan="9" class="muted">Memuat riwayat...</td></tr></tbody>
+    </table>
+  </div>
+</section>
+<div id="message" role="status"></div>
+{% endblock %}
+{% block scripts %}<script src="/static/public/public.js?v=3"></script>{% endblock %}

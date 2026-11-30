@@ -55,8 +55,9 @@ SoleMate is a FastAPI application for selling sporty and casual shoes. It combin
 - The catalogue supports only `sport` and `casual` categories.
 - All storefront API routes that expose customer-facing data require an authenticated user unless the route explicitly documents otherwise. Administrator operations use `require_admin`.
 - New registrations are assigned the `user` role. Create the first administrator through `scripts/create_admin.py`; never add a public admin-registration path or hard-coded default admin credentials.
-- Checkout uses bank transfer instructions from settings. Payment is not automatically confirmed: an administrator must update order status.
-- Shipping/tracking updates are entered by an administrator; there is no carrier API integration in the current implementation.
+- Checkout uses bank transfer instructions from settings. Payment is not automatically confirmed: an administrator must verify it.
+- After verification, order statuses progress automatically every 15 seconds from verified payment through processing, shipping, and completion. Customers and administrators may cancel only before payment verification; cancellation restores reserved product stock.
+- There is no carrier API integration or manual shipping/tracking update in the current implementation.
 - Reviews are text and a 1–5 star rating. Do not add file-upload handling for reviews. Treat review content as untrusted plain text and escape it in the browser.
 - Customer clustering is calculated from purchasing customers and transaction-derived values; it is not a segmentation of every registered user.
 - Recommendation output orders products in the predicted category first, while retaining other active products below them.

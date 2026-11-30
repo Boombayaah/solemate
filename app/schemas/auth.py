@@ -6,8 +6,8 @@ class RegisterIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     email: EmailStr
     password: str = Field(min_length=10, max_length=128)
-    age: int = Field(default=30, ge=15, le=100)
-    gender: Literal["woman", "man"] = "woman"
+    age: int = Field(ge=15, le=100)
+    gender: Literal["woman", "man"]
     city: str = Field(default="Jakarta", min_length=2, max_length=40)
 
 

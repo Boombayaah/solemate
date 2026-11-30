@@ -20,6 +20,34 @@ function formData(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
 
+const ORDER_STATUS_LABELS = {
+  awaiting_payment: "Menunggu Pembayaran",
+  paid: "Pembayaran Terverifikasi",
+  processing: "Sedang Diproses",
+  shipped: "Dalam Pengiriman",
+  completed: "Selesai",
+  cancelled: "Dibatalkan",
+};
+
+function orderStatusLabel(status) {
+  return ORDER_STATUS_LABELS[status] || "Status Tidak Dikenal";
+}
+
+function productCategoryLabel(category) {
+  const labels = { sport: "Olahraga", casual: "Kasual" };
+  return labels[category] || "Kategori Tidak Dikenal";
+}
+
+function sentimentLabel(sentiment) {
+  const labels = { positive: "Positif", neutral: "Netral", negative: "Negatif" };
+  return labels[sentiment] || "Belum Diklasifikasikan";
+}
+
+function userRoleLabel(role) {
+  const labels = { admin: "Administrator", user: "Pelanggan" };
+  return labels[role] || "Tidak Diketahui";
+}
+
 /**
  * Safe DOM element builder. Strings in children are always inserted as text nodes
  * so untrusted API/user text is never interpreted as HTML.
@@ -56,7 +84,7 @@ async function api(path, opts = {}) {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
   let body = opts.body;
-  if (body && typeof body !== "string") {
+  if (body && typeof body !== "string" && !(body instanceof FormData)) {
     headers["Content-Type"] = "application/json";
     body = JSON.stringify(body);
   }
@@ -74,9 +102,18 @@ async function api(path, opts = {}) {
     throw new Error("Sesi berakhir. Silakan masuk kembali.");
   }
 
-  const data = await res.json().catch(() => ({ detail: "Terjadi kesalahan" }));
+  const data = await res.json().catch(() => ({ detail: "Terjadi kesalahan." }));
   if (!res.ok) {
-    throw new Error(data.detail || "Permintaan gagal");
+    if (typeof data.detail === "string" && data.detail) {
+      throw new Error(data.detail);
+    }
+    const messages = {
+      401: "Sesi berakhir. Silakan masuk kembali.",
+      403: "Anda tidak memiliki izin untuk melakukan tindakan ini.",
+      404: "Data yang diminta tidak ditemukan.",
+      422: "Data yang dimasukkan tidak valid. Periksa kembali isian Anda.",
+    };
+    throw new Error(messages[res.status] || "Permintaan gagal. Silakan coba kembali.");
   }
   return data;
 }

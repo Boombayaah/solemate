@@ -1,18 +1,40 @@
-<header class="topbar">
-  <div>
-    <a class="brand" href="/admin/dashboard">SOLE<span>MATE</span></a>
-    <span class="brand-sub">Admin</span>
-  </div>
-  <nav class="nav-links">
-    <a class="{{ 'active' if active_nav == 'dashboard' else '' }}" href="/admin/dashboard">Dashboard</a>
+<header class="topbar admin-topbar">
+  <a class="brand admin-brand" href="/admin/dashboard">
+    <span class="admin-brand-name">SOLE<span>MATE</span></span>
+    <span class="admin-brand-label">admin</span>
+  </a>
+  <nav class="admin-nav-links" aria-label="Navigasi administrator">
+    <a class="{{ 'active' if active_nav == 'dashboard' else '' }}" href="/admin/dashboard">Dasbor</a>
     <a class="{{ 'active' if active_nav == 'products' else '' }}" href="/admin/products">Produk</a>
-    <a class="{{ 'active' if active_nav == 'orders' else '' }}" href="/admin/orders">Pesanan</a>
-    <a class="{{ 'active' if active_nav == 'shipping' else '' }}" href="/admin/shipping">Pengiriman</a>
-    <a class="{{ 'active' if active_nav == 'reports' else '' }}" href="/admin/reports">Laporan</a>
-    <a class="{{ 'active' if active_nav == 'customers' else '' }}" href="/admin/customers">Cluster</a>
-    <a class="{{ 'active' if active_nav == 'sentiment' else '' }}" href="/admin/sentiment">Sentimen</a>
+    <div class="nav-dropdown">
+      <button type="button" class="nav-dropdown-trigger {{ 'active' if active_nav in ['orders', 'reports'] else '' }}" aria-haspopup="true" aria-controls="admin-orders-menu">Pesanan</button>
+      <div class="nav-dropdown-menu" id="admin-orders-menu">
+        <a class="{{ 'active' if active_nav == 'orders' else '' }}" href="/admin/orders">Pesanan</a>
+        <a class="{{ 'active' if active_nav == 'reports' else '' }}" href="/admin/reports">Laporan</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <button type="button" class="nav-dropdown-trigger {{ 'active' if active_nav in ['customers', 'sentiment'] else '' }}" aria-haspopup="true" aria-controls="admin-analysis-menu">Analisis</button>
+      <div class="nav-dropdown-menu" id="admin-analysis-menu">
+        <a class="{{ 'active' if active_nav == 'customers' else '' }}" href="/admin/customers">Segmentasi Pelanggan</a>
+        <a class="{{ 'active' if active_nav == 'sentiment' else '' }}" href="/admin/sentiment">Analisis Ulasan</a>
+      </div>
+    </div>
   </nav>
-  <div class="nav-user">
+  <div class="nav-dropdown admin-mobile-menu">
+    <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-controls="admin-mobile-menu">Menu</button>
+    <div class="nav-dropdown-menu admin-mobile-menu-items" id="admin-mobile-menu">
+      <a class="{{ 'active' if active_nav == 'dashboard' else '' }}" href="/admin/dashboard">Dasbor</a>
+      <a class="{{ 'active' if active_nav == 'products' else '' }}" href="/admin/products">Produk</a>
+      <p>Pesanan &amp; Laporan</p>
+      <a class="{{ 'active' if active_nav == 'orders' else '' }}" href="/admin/orders">Pesanan</a>
+      <a class="{{ 'active' if active_nav == 'reports' else '' }}" href="/admin/reports">Laporan</a>
+      <p>Analisis</p>
+      <a class="{{ 'active' if active_nav == 'customers' else '' }}" href="/admin/customers">Segmentasi Pelanggan</a>
+      <a class="{{ 'active' if active_nav == 'sentiment' else '' }}" href="/admin/sentiment">Analisis Ulasan</a>
+    </div>
+  </div>
+  <div class="admin-nav-user">
     <span>{{ user.name if user else '' }}</span>
     <button id="logout-btn" type="button" class="secondary btn-sm">Keluar</button>
   </div>

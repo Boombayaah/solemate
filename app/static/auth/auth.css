@@ -1,4 +1,4 @@
-@import url("/static/shared/base.css");
+@import url("/static/shared/base.css?v=5");
 
 .auth-shell {
   min-height: calc(100vh - 160px);

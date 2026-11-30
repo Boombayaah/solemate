@@ -5,6 +5,9 @@ from fastapi.templating import Jinja2Templates
 from app.models.user import User
 from authorization.auth import COOKIE_NAME, get_optional_user
 from authorization.settings import settings
+from sqlalchemy.orm import Session
+from session.database_session import get_db
+from app.models.product import Product
 
 BASE = Path(__file__).resolve().parents[1]
 templates = Jinja2Templates(directory=str(BASE / "templates"))
@@ -49,17 +52,15 @@ def _require_admin_page(
 
 
 @router.get("/", response_class=HTMLResponse)
-def home(user: User | None = Depends(get_optional_user)):
-    if user is None:
-        return RedirectResponse(url="/login", status_code=302)
-    target = "/admin/dashboard" if user.role == "admin" else "/dashboard"
-    return RedirectResponse(url=target, status_code=302)
+def home(request: Request, db: Session = Depends(get_db), user: User | None = Depends(get_optional_user)):
+    products = db.query(Product).filter_by(is_active=True).order_by(Product.created_at.desc()).limit(6).all()
+    return _render(request, "public/home.html", user=user, active_nav="home", products=products)
 
 
 @router.get("/login", response_class=HTMLResponse)
 def login_page(request: Request, user: User | None = Depends(get_optional_user)):
     if user is not None:
-        target = "/admin/dashboard" if user.role == "admin" else "/dashboard"
+        target = "/admin/dashboard" if user.role == "admin" else "/katalog"
         return RedirectResponse(url=target, status_code=302)
     return _render(request, "auth/login.html")
 
@@ -67,9 +68,59 @@ def login_page(request: Request, user: User | None = Depends(get_optional_user))
 @router.get("/signup", response_class=HTMLResponse)
 def signup_page(request: Request, user: User | None = Depends(get_optional_user)):
     if user is not None:
-        target = "/admin/dashboard" if user.role == "admin" else "/dashboard"
+        target = "/admin/dashboard" if user.role == "admin" else "/katalog"
         return RedirectResponse(url=target, status_code=302)
     return _render(request, "auth/signup.html")
+
+
+@router.get("/katalog", response_class=HTMLResponse)
+def public_catalog(
+    request: Request,
+    db: Session = Depends(get_db),
+    user: User | None = Depends(get_optional_user),
+):
+    if user is not None:
+        return _render(
+            request,
+            "user/products.html",
+            user=user,
+            active_nav="catalog",
+        )
+    products = db.query(Product).filter_by(is_active=True).order_by(Product.created_at.desc()).all()
+    return _render(
+        request,
+        "public/catalog.html",
+        user=user,
+        active_nav="catalog",
+        products=products,
+    )
+
+
+@router.get("/prediksi", response_class=HTMLResponse)
+def prediction_page(
+    request: Request,
+    db: Session = Depends(get_db),
+    user: User | None = Depends(get_optional_user),
+):
+    guard = _require_authenticated_page(user)
+    if isinstance(guard, RedirectResponse):
+        return guard
+    products = db.query(Product).filter_by(is_active=True).order_by(Product.created_at.desc()).all()
+    return _render(
+        request,
+        "public/prediction.html",
+        user=guard,
+        active_nav="prediction",
+        products=products,
+    )
+
+
+@router.get("/contact-us", response_class=HTMLResponse)
+def contact_page(
+    request: Request,
+    user: User | None = Depends(get_optional_user),
+):
+    return _render(request, "public/contact.html", user=user, active_nav="contact")
 
 
 @router.get("/logout")
@@ -83,11 +134,12 @@ def logout_page():
 
 
 @router.get("/dashboard", response_class=HTMLResponse)
-def user_dashboard(request: Request, user: User | None = Depends(get_optional_user)):
+def user_dashboard_redirect(user: User | None = Depends(get_optional_user)):
     guard = _require_authenticated_page(user)
     if isinstance(guard, RedirectResponse):
         return guard
-    return _render(request, "user/dashboard.html", user=guard, active_nav="dashboard")
+    target = "/admin/dashboard" if guard.role == "admin" else "/katalog"
+    return RedirectResponse(url=target, status_code=302)
 
 
 @router.get("/products", response_class=HTMLResponse)
@@ -175,14 +227,14 @@ def admin_orders_page(request: Request, user: User | None = Depends(get_optional
     return _render(request, "admin/orders.html", user=guard, active_nav="orders")
 
 
-@router.get("/admin/shipping", response_class=HTMLResponse)
+@router.get("/admin/shipping")
 def admin_shipping_page(
     request: Request, user: User | None = Depends(get_optional_user)
 ):
     guard = _require_admin_page(request, user)
     if not isinstance(guard, User):
         return guard
-    return _render(request, "admin/shipping.html", user=guard, active_nav="shipping")
+    return RedirectResponse(url="/admin/orders", status_code=302)
 
 
 @router.get("/admin/reports", response_class=HTMLResponse)

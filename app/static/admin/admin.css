@@ -1,4 +1,211 @@
-@import url("/static/shared/base.css");
+@import url("/static/shared/base.css?v=5");
+
+header.topbar.admin-topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 20px;
+  min-height: 72px;
+  padding: 10px clamp(24px, 3.8vw, 56px);
+}
+
+.admin-brand {
+  display: inline-flex;
+  align-items: baseline;
+  justify-self: start;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.admin-brand .admin-brand-name {
+  color: var(--ink);
+}
+
+.admin-brand .admin-brand-name > span {
+  color: var(--accent);
+}
+
+.admin-brand-label {
+  margin-left: 2px;
+  color: var(--muted) !important;
+  font: 700 11px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.admin-nav-links {
+  display: flex;
+  justify-self: center;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.2vw, 28px);
+  flex-wrap: nowrap;
+}
+
+.admin-nav-links > a,
+.admin-nav-links > .nav-dropdown {
+  flex: 0 0 auto;
+}
+
+.admin-nav-links a {
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.admin-nav-links > .nav-dropdown > .nav-dropdown-trigger {
+  font-size: clamp(12px, 1vw, 14px);
+  white-space: nowrap;
+}
+
+.admin-nav-links a:hover,
+.admin-nav-links a.active,
+.admin-nav-links > .nav-dropdown:hover > .nav-dropdown-trigger,
+.admin-nav-links > .nav-dropdown:has(:focus-visible) > .nav-dropdown-trigger,
+.admin-nav-links > .nav-dropdown > .nav-dropdown-trigger.active {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+
+.admin-nav-user {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  justify-content: flex-end;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.admin-nav-user > span {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-mobile-menu {
+  display: none;
+}
+
+.admin-mobile-menu-items {
+  right: 0;
+  left: auto;
+  min-width: 220px;
+}
+
+.admin-mobile-menu-items p {
+  margin: 8px 10px 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1100px) {
+  header.topbar.admin-topbar {
+    gap: 14px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .admin-nav-links {
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .admin-nav-links > a,
+  .admin-nav-links > .nav-dropdown > .nav-dropdown-trigger {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 900px) {
+  header.topbar.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 24px;
+  }
+
+  .admin-nav-user {
+    gap: 10px;
+  }
+
+  .admin-nav-links {
+    display: none;
+  }
+
+  .admin-mobile-menu {
+    display: block;
+  }
+
+  .admin-mobile-menu > .nav-dropdown-trigger {
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .admin-mobile-menu:hover > .nav-dropdown-trigger,
+  .admin-mobile-menu:has(:focus-visible) > .nav-dropdown-trigger {
+    border-color: var(--accent);
+    background: transparent;
+  }
+}
+
+@media (hover: none) {
+  .admin-mobile-menu:focus-within > .nav-dropdown-trigger {
+    border-color: var(--accent);
+    background: transparent;
+  }
+}
+
+@media (max-width: 640px) {
+  header.topbar.admin-topbar {
+    gap: 8px;
+    padding: 10px 16px;
+  }
+
+  .admin-nav-user {
+    gap: 8px;
+  }
+
+  .admin-nav-user > span {
+    max-width: 90px;
+  }
+
+  .admin-nav-user button {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  header.topbar.admin-topbar {
+    gap: 6px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .admin-brand {
+    font-size: 20px;
+  }
+
+  .admin-brand-label {
+    font-size: 10px;
+  }
+
+  .admin-nav-user > span {
+    display: none;
+  }
+}
 
 .inline-controls {
   display: flex;
@@ -13,6 +220,22 @@
   min-width: 140px;
   margin: 0;
   padding: 7px 10px;
+}
+
+.product-image-preview {
+  display: block;
+  width: min(100%, 260px);
+  max-height: 200px;
+  margin: 12px 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+.product-image-preview[hidden] {
+  display: none;
 }
 
 .cluster-card {

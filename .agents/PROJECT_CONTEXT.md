@@ -16,9 +16,9 @@ SoleMate is a shoe-commerce application for a business that sells sporty and cas
 ## Administrator capabilities
 
 - Create, update, and deactivate products. Product categories are restricted to `sport` and `casual`.
-- View orders and update their statuses and tracking numbers.
-- Verify bank-transfer payments by changing the order status; the current application does not integrate a payment gateway or automatically verify transfers.
-- Record shipping progress manually; the current application does not call a courier API.
+- View orders and verify bank-transfer payments; there is no payment-gateway integration or automatic payment verification.
+- After verification, order status advances automatically every 15 seconds through processing, shipping, and completion. Customers and administrators may cancel only unverified orders, and cancellation restores reserved stock.
+- Shipping progress is simulated by the automatic status workflow; the application does not call a courier API or accept manual tracking updates.
 - Download a PDF sales report.
 - Inspect customer clusters based on customers with qualifying purchases.
 - Inspect positive, negative, and neutral review counts per product.

@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from sqlalchemy import String, Integer, ForeignKey, DateTime, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from session.database_session import Base
@@ -11,6 +13,9 @@ class Order(Base):
     total: Mapped[int] = mapped_column(Integer, nullable=False)
     status: Mapped[str] = mapped_column(
         String(30), default="awaiting_payment", index=True
+    )
+    status_updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
     )
     payment_method: Mapped[str] = mapped_column(String(30), default="bank_transfer")
     shipping_address: Mapped[str] = mapped_column(String(500), nullable=False)

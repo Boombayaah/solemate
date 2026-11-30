@@ -30,7 +30,7 @@ def _set_auth_cookie(response: Response, token: str) -> None:
 @router.post("/register", response_model=UserOut, status_code=201)
 def register(data: RegisterIn, db: Session = Depends(get_db)):
     if db.query(User).filter_by(email=data.email.lower()).first():
-        raise HTTPException(409, "Email sudah terdaftar")
+        raise HTTPException(409, "Alamat surel sudah terdaftar")
     user = User(
         name=data.name.strip(),
         email=data.email.lower(),
@@ -54,7 +54,7 @@ def login(data: LoginIn, response: Response, db: Session = Depends(get_db)):
         or not verify_password(data.password, user.password_hash)
         or not user.is_active
     ):
-        raise HTTPException(401, "Email atau password salah")
+        raise HTTPException(401, "Alamat surel atau kata sandi salah")
     token = create_access_token(str(user.id), user.role)
     _set_auth_cookie(response, token)
     return {"access_token": token, "token_type": "bearer", "user": user}

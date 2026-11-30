@@ -45,8 +45,10 @@ Model sentimen dilatih pada dataset sintetis dan harus dievaluasi ulang mengguna
 - Ganti `SECRET_KEY`, `DATABASE_URL`, dan kredensial bank; jangan commit `.secrets/.env`.
 - Gunakan HTTPS di reverse proxy, secure cookies bila memakai sesi cookie, backup PostgreSQL, rate limiting/WAF, monitoring, dan secret manager.
 - Jalankan dengan worker sesuai kapasitas, misalnya `uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4`.
-- Pembayaran transfer bank pada scaffold ini diverifikasi manual administrator. Tidak ada integrasi payment gateway dan aplikasi tidak menganggap pembayaran lunas sebelum admin memverifikasi.
-- Pengiriman dicatat admin secara manual; belum terhubung ke API kurir.
+- Pembayaran transfer bank diverifikasi secara manual oleh administrator; tidak ada integrasi payment gateway.
+- Setelah pembayaran diverifikasi, status pesanan berlanjut otomatis setiap 15 detik melalui Sedang Diproses, Dalam Pengiriman, lalu Selesai. Pelanggan dan administrator hanya dapat membatalkan pesanan sebelum verifikasi; stok yang dipesan akan dipulihkan.
+- Pengiriman merupakan simulasi status otomatis dan belum terhubung ke API kurir atau nomor resi.
+- Administrator dapat mengunggah foto produk berformat JPG, PNG, atau WebP, maksimal 5 MB dan 20 megapiksel. Berkas yang valid disimpan di `app/static/images/products/uploads/`; pastikan direktori ini persisten dan tercakup dalam pencadangan saat aplikasi dijalankan di production.
 - Ubah `DEBUG=false` pada production.
 
 ## 6. Struktur penting
@@ -56,3 +58,12 @@ Model sentimen dilatih pada dataset sintetis dan harus dievaluasi ulang mengguna
 - `ai_model/training/`: generator dataset, training pipeline, notebook.
 - `ai_model/inference/`: pemanggilan artefak untuk inferensi.
 - `database/`: SQL PostgreSQL.
+
+## 7. Halaman toko dan prediksi
+Halaman publik utama tersedia pada `/`, `/katalog`, dan `/contact-us`. Halaman `/prediksi` memerlukan autentikasi; pelanggan hanya dapat melihat dan menghapus riwayat prediksinya sendiri, sedangkan administrator dapat mengelola seluruh riwayat. Saat aplikasi dimulai, kolom pemilik ditambahkan secara kompatibel ke tabel `riwayat_prediksi_ai` yang sudah ada.
+
+Latih model rekomendasi terpisah (tidak mengubah artefak `ai_model/`) dengan:
+```bash
+python scripts/train_model.py
+```
+Skrip menghasilkan `scripts/artifacts/recommendation_model.joblib`, menampilkan akurasi dan F1-score, serta menggunakan Random Forest untuk prediksi ukuran dan kategori. Jika artefak belum tersedia, API memakai aturan cadangan yang ditandai pada antarmuka sebagai simulasi.

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Masuk — {{ app_name }}</title>
-    <link rel="stylesheet" href="/static/auth/auth.css" />
+    <link rel="stylesheet" href="/static/auth/auth.css?v=3" />
   </head>
   <body>
     <header class="topbar">
@@ -17,21 +17,21 @@
     <main>
       <section class="auth-shell">
         <div class="auth-hero">
-          <p class="eyebrow">MOVE YOUR WAY</p>
-          <h1>Temukan sepatu<br /><em>yang tepat</em> untukmu.</h1>
+          <p class="eyebrow">MELANGKAH DENGAN GAYA ANDA</p>
+          <h1>Temukan sepatu<br /><em>yang tepat</em> untuk Anda.</h1>
           <p class="muted">
-            Masuk untuk mengakses katalog sepatu sport dan casual, rekomendasi personal,
+            Masuk untuk mengakses katalog sepatu olahraga dan kasual, rekomendasi personal,
             keranjang belanja, dan status pesanan Anda.
           </p>
         </div>
         <article class="auth-card">
           <h2>Masuk ke Akun</h2>
-          <p class="muted">Gunakan email dan password yang terdaftar.</p>
+          <p class="muted">Gunakan alamat surel dan kata sandi yang telah terdaftar.</p>
           <form id="login-form">
-            <label for="login-email">Email</label>
+            <label for="login-email">Alamat Surel</label>
             <input id="login-email" name="email" type="email" placeholder="nama@email.com" required />
-            <label for="login-password">Password</label>
-            <input id="login-password" name="password" type="password" placeholder="Masukkan password" required />
+            <label for="login-password">Kata Sandi</label>
+            <input id="login-password" name="password" type="password" placeholder="Masukkan kata sandi" required />
             <button type="submit" style="width: 100%; margin-top: 8px;">Masuk</button>
           </form>
           <p class="auth-switch">
@@ -41,8 +41,8 @@
       </section>
       <div id="message" role="status"></div>
     </main>
-    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
-    <script src="/static/shared/api.js"></script>
-    <script src="/static/auth/auth.js"></script>
+    {% include "partials/footer.html" %}
+    <script src="/static/shared/api.js?v=2"></script>
+    <script src="/static/auth/auth.js?v=2"></script>
   </body>
 </html>

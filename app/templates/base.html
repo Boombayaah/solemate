@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% block title %}{{ app_name }}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/public/public.css?v=5" />
+    {% block head %}{% endblock %}
+  </head>
+  <body data-page="{% block data_page %}{% endblock %}">
+    {% if user %}
+    {% include "partials/user_nav.html" %}
+    {% else %}
+    <header class="topbar">
+      <a class="brand" href="/">SOLE<span>MATE</span></a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="{{ 'active' if active_nav == 'home' else '' }}" href="/">Beranda</a>
+        <a class="{{ 'active' if active_nav == 'catalog' else '' }}" href="/katalog">Katalog</a>
+        <a class="{{ 'active' if active_nav == 'prediction' else '' }}" href="/prediksi">Prediksi AI</a>
+        <a class="{{ 'active' if active_nav == 'contact' else '' }}" href="/contact-us">Hubungi Kami</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="/login">Masuk</a>
+      </div>
+    </header>
+    {% endif %}
+    <main>{% block content %}{% endblock %}</main>
+    {% include "partials/footer.html" %}
+    <script src="/static/shared/api.js?v=2"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

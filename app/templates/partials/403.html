@@ -4,30 +4,29 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Akses Ditolak (403) — {{ app_name }}</title>
-    <link rel="stylesheet" href="/static/shared/base.css" />
+    <link rel="stylesheet" href="/static/shared/base.css?v=5" />
   </head>
   <body>
     <header class="topbar">
       <a class="brand" href="/">SOLE<span>MATE</span></a>
       <nav class="nav-links">
-        <a href="/dashboard">Dashboard</a>
-        <a href="/products">Produk</a>
+        <a href="/katalog">Katalog</a>
         <a href="/orders">Pesanan</a>
       </nav>
     </header>
     <main>
       <section class="panel" style="max-width: 540px; margin: 48px auto; text-align: center;">
-        <p class="eyebrow">HTTP 403 · FORBIDDEN</p>
+        <p class="eyebrow">GALAT 403 · AKSES DITOLAK</p>
         <h1>Akses Administrator Diperlukan</h1>
         <p class="muted">
           Akun Anda tidak memiliki izin untuk membuka halaman atau operasi administrator ini.
         </p>
         <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center;">
-          <a class="btn" href="/dashboard">Kembali ke Dashboard</a>
+          <a class="btn" href="/katalog">Kembali ke Katalog</a>
           <a class="btn btn-secondary" href="/logout">Keluar</a>
         </div>
       </section>
     </main>
-    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
+    {% include "partials/footer.html" %}
   </body>
 </html>

@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         localStorage.setItem("sm_token", d.access_token);
         localStorage.setItem("sm_user", JSON.stringify(d.user));
-        window.location.href = d.user.role === "admin" ? "/admin/dashboard" : "/dashboard";
+        window.location.href = d.user.role === "admin" ? "/admin/dashboard" : "/katalog";
       } catch (err) {
         msg(err.message);
       }

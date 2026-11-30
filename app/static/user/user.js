@@ -11,6 +11,51 @@ function addToCart(productId, quantity = 1) {
   msg("Produk ditambahkan ke keranjang");
 }
 
+function productImage(p, className = "product-image") {
+  const productImages = {
+    "AeroRun Pro": "/static/images/products/aerorun%20pro.jpg",
+    "CourtFlex One": "/static/images/products/court%20flex%20one.jpg",
+    TrailMotion: "/static/images/products/trail%20motion.jpg",
+    "Daily Canvas": "/static/images/products/daily%20canvas.jpg",
+    "Urban Low": "/static/images/products/urban%20low.jpg",
+    "Street Classic": "/static/images/products/street%20classic.jpg",
+  };
+  const legacyImagePaths = new Set([
+    "/static/images/products/pelari.jpg",
+    "/static/images/products/sepatu-olahraga.jpg",
+    "/static/images/products/sepatu-kasual.jpg",
+    "/static/images/products/court%20flex%20one.webp",
+    "/static/images/products/aerorun%20pro.png",
+    "/static/images/products/court%20flex%20one.png",
+    "/static/images/products/trail%20motion.png",
+    "/static/images/products/daily%20canvas.png",
+    "/static/images/products/urban%20low.png",
+    "/static/images/products/street%20classic.png",
+    "/static/images/products/court%20flex%20one.webp",
+    "/static/images/products/trail%20motion.jpg",
+    "/static/images/products/daily%20canvas.jpg",
+    "/static/images/products/urban%20low.jpg",
+    "/static/images/products/street%20classic.jpg",
+  ]);
+  const fallback =
+    productImages[p.name] ||
+    (p.category === "casual"
+      ? "/static/images/products/daily%20canvas.jpg"
+      : "/static/images/products/aerorun%20pro.jpg");
+  const imageSource =
+    p.image_url && !legacyImagePaths.has(p.image_url) ? p.image_url : fallback;
+  return el("img", {
+    class: className,
+    src: imageSource,
+    alt: `Ilustrasi produk ${p.name}`,
+    loading: "lazy",
+    onerror: (event) => {
+      event.currentTarget.onerror = null;
+      event.currentTarget.src = fallback;
+    },
+  });
+}
+
 function buildProductCard(p) {
   const qtyInput = el("input", {
     type: "number",
@@ -26,7 +71,7 @@ function buildProductCard(p) {
       disabled: p.stock < 1,
       onclick: () => addToCart(p.id, qtyInput.value),
     },
-    p.stock < 1 ? "Habis" : "Tambah",
+    p.stock < 1 ? "Stok Habis" : "Tambahkan",
   );
   const detailLink = el(
     "a",
@@ -36,8 +81,8 @@ function buildProductCard(p) {
 
   return el("article", { class: "product-card" }, [
     el("div", {}, [
-      el("div", { class: "product-visual" }, p.category.toUpperCase()),
-      el("p", { class: "eyebrow", style: "margin-top:10px;" }, p.category),
+      el("div", { class: "product-visual" }, productImage(p)),
+      el("p", { class: "eyebrow", style: "margin-top:10px;" }, productCategoryLabel(p.category)),
       el("h3", {}, p.name),
       el("p", { class: "muted" }, p.description || "Sepatu pilihan SoleMate"),
     ]),
@@ -49,56 +94,39 @@ function buildProductCard(p) {
   ]);
 }
 
-async function initDashboard() {
-  const recEl = $("#recommendation-text");
-  const featuredEl = $("#featured-products");
-  const ordersEl = $("#recent-orders");
-  try {
-    const [rec, orders] = await Promise.all([
-      api("/api/recommendations/me"),
-      api("/api/orders"),
-    ]);
-    recEl.textContent = `Kategori prioritas Anda: ${rec.recommended_category.toUpperCase()} (confidence ${(rec.confidence * 100).toFixed(1)}%)`;
-    featuredEl.replaceChildren(...rec.products.slice(0, 3).map(buildProductCard));
-
-    if (!orders.length) {
-      ordersEl.replaceChildren(el("p", { class: "muted" }, "Belum ada pesanan."));
-    } else {
-      ordersEl.replaceChildren(
-        ...orders.slice(0, 4).map((o) =>
-          el("div", { class: "review-item" }, [
-            el("strong", {}, o.order_code),
-            " · ",
-            el("span", { class: `badge ${o.status}` }, o.status),
-            " · ",
-            el("span", {}, formatIDR(o.total)),
-          ]),
-        ),
-      );
-    }
-  } catch (err) {
-    msg(err.message);
-  }
-}
-
 async function initProductsPage() {
   const grid = $("#products-grid");
+  const recommendedGrid = $("#recommended-products-grid");
   const recBanner = $("#rec-banner");
   const catFilter = $("#category-filter");
+  const priceFilter = $("#price-filter");
   const searchInput = $("#search-input");
   let allProducts = [];
+  let recommendedProducts = [];
 
   function render() {
     const cat = catFilter.value;
+    const price = priceFilter.value;
     const q = searchInput.value.trim().toLowerCase();
-    const filtered = allProducts.filter((p) => {
+    const matchesFilters = (p) => {
       const okCat = cat === "all" || p.category === cat;
+      const okPrice =
+        price === "all" ||
+        (price === "500" && p.price < 500000) ||
+        (price === "1000" && p.price >= 500000 && p.price <= 1000000) ||
+        (price === "above" && p.price > 1000000);
       const okQ =
         !q ||
         p.name.toLowerCase().includes(q) ||
         (p.description || "").toLowerCase().includes(q);
-      return okCat && okQ;
-    });
+      return okCat && okPrice && okQ;
+    };
+    const filtered = allProducts.filter(matchesFilters);
+    recommendedGrid.replaceChildren(
+      ...(recommendedProducts.length
+        ? recommendedProducts.map(buildProductCard)
+        : [el("p", { class: "muted" }, "Tidak ada rekomendasi yang sesuai dengan filter.")]),
+    );
     if (!filtered.length) {
       grid.replaceChildren(el("p", { class: "muted" }, "Tidak ada produk yang cocok."));
       return;
@@ -108,10 +136,17 @@ async function initProductsPage() {
 
   try {
     const d = await api("/api/recommendations/me");
+    const requestedCategory = new URLSearchParams(window.location.search).get("category");
+    if (["sport", "casual", "formal"].includes(requestedCategory)) {
+      catFilter.value = requestedCategory;
+    }
     allProducts = d.products;
-    recBanner.textContent = `Diurutkan berdasarkan rekomendasi kategori: ${d.recommended_category.toUpperCase()} (${(d.confidence * 100).toFixed(1)}%)`;
+    recommendedProducts = allProducts
+      .filter((product) => product.category === d.recommended_category)
+      .slice(0, 3);
+    recBanner.textContent = `Diurutkan berdasarkan kategori rekomendasi: ${productCategoryLabel(d.recommended_category)} (tingkat keyakinan ${(d.confidence * 100).toFixed(1)}%)`;
     render();
-    catFilter.addEventListener("change", render);
+    [catFilter, priceFilter].forEach((control) => control.addEventListener("change", render));
     searchInput.addEventListener("input", render);
   } catch (err) {
     msg(err.message);
@@ -126,7 +161,7 @@ async function initProductDetailPage(productId) {
 
   async function loadReviews() {
     const d = await api(`/api/products/${productId}/reviews`);
-    sentimentBox.textContent = `Ringkasan ulasan (${d.summary.total}): Positif ${d.summary.positive} · Netral ${d.summary.negative ? d.summary.neutral : d.summary.neutral} · Negatif ${d.summary.negative}`;
+    sentimentBox.textContent = `Ringkasan ulasan (${d.summary.total}): Positif ${d.summary.positive} · Netral ${d.summary.neutral} · Negatif ${d.summary.negative}`;
     if (!d.reviews.length) {
       reviewsList.replaceChildren(el("p", { class: "muted" }, "Belum ada ulasan untuk produk ini."));
       return;
@@ -136,7 +171,7 @@ async function initProductDetailPage(productId) {
         el("div", { class: "review-item" }, [
           el("div", { style: "display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;" }, [
             el("strong", {}, `${r.name} · ${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}`),
-            el("span", { class: `badge ${r.sentiment}` }, r.sentiment),
+            el("span", { class: `badge ${r.sentiment}` }, sentimentLabel(r.sentiment)),
           ]),
           el("p", { style: "margin:6px 0 0;" }, r.comment),
         ]),
@@ -164,9 +199,9 @@ async function initProductDetailPage(productId) {
     );
 
     detailContainer.replaceChildren(
-      el("div", { class: "detail-visual" }, p.category.toUpperCase()),
+      el("div", { class: "detail-visual" }, productImage(p, "detail-image")),
       el("div", {}, [
-        el("p", { class: "eyebrow" }, p.category),
+        el("p", { class: "eyebrow" }, productCategoryLabel(p.category)),
         el("h1", { style: "margin:4px 0 8px;font-family:Manrope;" }, p.name),
         el("p", { class: "muted" }, p.description || "Sepatu pilihan SoleMate"),
         el("p", { class: "price", style: "font-size:22px;margin:14px 0;" }, formatIDR(p.price)),
@@ -332,7 +367,7 @@ async function initCheckoutPage() {
       paymentBox.textContent =
         `Kode Pesanan: ${d.order_code}\n` +
         `Total: ${formatIDR(d.total)}\n` +
-        `Status: ${d.status}\n` +
+        `Status: ${orderStatusLabel(d.status)}\n` +
         `Bank: ${d.payment.bank}\n` +
         `Nama Rekening: ${d.payment.account_name}\n` +
         `Nomor Rekening: ${d.payment.account_number}\n\n` +
@@ -346,25 +381,22 @@ async function initCheckoutPage() {
 
 async function initOrdersPage() {
   const container = $("#orders-list");
-  try {
+  async function load() {
     const rows = await api("/api/orders");
     if (!rows.length) {
       container.replaceChildren(el("p", { class: "muted" }, "Anda belum memiliki pesanan."));
       return;
     }
     container.replaceChildren(
-      ...rows.map((o) =>
-        el("article", { class: "panel" }, [
+      ...rows.map((o) => {
+        const children = [
           el("div", { style: "display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;" }, [
             el("div", {}, [
               el("strong", {}, o.order_code),
               el("p", { class: "muted", style: "margin:4px 0 0;" }, `Alamat: ${o.address}`),
-              o.tracking_number
-                ? el("p", { class: "muted", style: "margin:2px 0 0;" }, `Nomor Resi: ${o.tracking_number}`)
-                : null,
             ]),
             el("div", { style: "text-align:right;" }, [
-              el("span", { class: `badge ${o.status}` }, o.status),
+              el("span", { class: `badge ${o.status}` }, orderStatusLabel(o.status)),
               el("p", { class: "price", style: "margin:6px 0 0;" }, formatIDR(o.total)),
             ]),
           ]),
@@ -373,9 +405,40 @@ async function initOrdersPage() {
             { style: "margin:12px 0 0;padding-left:18px;font-size:14px;" },
             o.items.map((it) => el("li", {}, `${it.product} × ${it.quantity} — ${formatIDR(it.unit_price)}`)),
           ),
-        ]),
-      ),
+        ];
+        if (o.status === "awaiting_payment") {
+          children.push(
+            el(
+              "button",
+              {
+                type: "button",
+                class: "danger btn-sm",
+                style: "margin-top:12px;",
+                onclick: async () => {
+                  if (!window.confirm(`Batalkan pesanan ${o.order_code}?`)) return;
+                  try {
+                    await api(`/api/orders/${o.id}/cancel`, { method: "POST" });
+                    msg("Pesanan dibatalkan dan stok telah dipulihkan.");
+                    await load();
+                  } catch (err) {
+                    msg(err.message);
+                  }
+                },
+              },
+              "Batalkan Pesanan",
+            ),
+          );
+        }
+        return el("article", { class: "panel" }, children);
+      }),
     );
+  }
+
+  try {
+    await load();
+    window.setInterval(() => {
+      load().catch((err) => msg(err.message));
+    }, 2000);
   } catch (err) {
     msg(err.message);
   }
@@ -387,7 +450,7 @@ async function initProfilePage() {
     const me = await api("/api/auth/me");
     form.name.value = me.name;
     form.email.value = me.email;
-    form.role.value = me.role;
+    form.role.value = userRoleLabel(me.role);
     form.age.value = me.age;
     form.gender.value = me.gender;
     form.city.value = me.city;
@@ -416,8 +479,7 @@ async function initProfilePage() {
 
 document.addEventListener("DOMContentLoaded", () => {
   const page = document.body.dataset.page;
-  if (page === "user-dashboard") initDashboard();
-  else if (page === "user-products") initProductsPage();
+  if (page === "user-products") initProductsPage();
   else if (page === "user-product-detail") initProductDetailPage(document.body.dataset.productId);
   else if (page === "user-cart") initCartPage();
   else if (page === "user-checkout") initCheckoutPage();

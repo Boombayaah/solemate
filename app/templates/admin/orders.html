@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Kelola Pesanan — Admin {{ app_name }}</title>
-    <link rel="stylesheet" href="/static/admin/admin.css" />
+    <title>Kelola Pesanan — Administrator {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/admin/admin.css?v=5" />
   </head>
   <body data-page="admin-orders">
     {% include "partials/admin_nav.html" %}
@@ -13,24 +13,24 @@
         <div>
           <p class="eyebrow">VERIFIKASI PEMBAYARAN &amp; PESANAN</p>
           <h1>Daftar Pesanan</h1>
-          <p class="muted">Verifikasi transfer bank dan perbarui status transaksi pelanggan.</p>
+          <p class="muted">Verifikasi pembayaran. Status pemrosesan dan pengiriman akan diperbarui otomatis setiap 15 detik.</p>
         </div>
         <select id="order-status-filter" style="width: auto; margin: 0;">
           <option value="all">Semua Status</option>
-          <option value="awaiting_payment">awaiting_payment</option>
-          <option value="paid">paid</option>
-          <option value="processing">processing</option>
-          <option value="shipped">shipped</option>
-          <option value="completed">completed</option>
-          <option value="cancelled">cancelled</option>
+          <option value="awaiting_payment">Menunggu Pembayaran</option>
+          <option value="paid">Pembayaran Terverifikasi</option>
+          <option value="processing">Sedang Diproses</option>
+          <option value="shipped">Dalam Pengiriman</option>
+          <option value="completed">Selesai</option>
+          <option value="cancelled">Dibatalkan</option>
         </select>
       </div>
 
       <div id="admin-orders-list"></div>
       <div id="message" role="status"></div>
     </main>
-    <footer>SOLE MATE · Administrator Console</footer>
-    <script src="/static/shared/api.js"></script>
-    <script src="/static/admin/admin.js"></script>
+    {% include "partials/footer.html" %}
+    <script src="/static/shared/api.js?v=2"></script>
+    <script src="/static/admin/admin.js?v=3"></script>
   </body>
 </html>

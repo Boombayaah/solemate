@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Keranjang — {{ app_name }}</title>
-    <link rel="stylesheet" href="/static/user/user.css" />
+    <link rel="stylesheet" href="/static/user/user.css?v=6" />
   </head>
   <body data-page="user-cart">
     {% include "partials/user_nav.html" %}
@@ -24,14 +24,14 @@
             <span class="muted">Total Estimasi:</span>
             <strong id="cart-total" style="font-size: 20px; margin-left: 8px;">Rp 0</strong>
           </div>
-          <a id="to-checkout" class="btn hidden" href="/checkout">Lanjut ke Checkout</a>
+          <a id="to-checkout" class="btn hidden" href="/checkout">Lanjutkan Pemesanan</a>
         </div>
       </section>
 
       <div id="message" role="status"></div>
     </main>
-    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
-    <script src="/static/shared/api.js"></script>
-    <script src="/static/user/user.js"></script>
+    {% include "partials/footer.html" %}
+    <script src="/static/shared/api.js?v=2"></script>
+    <script src="/static/user/user.js?v=7"></script>
   </body>
 </html>

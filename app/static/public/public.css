@@ -1,0 +1,60 @@
+@import url("/static/shared/base.css?v=5");
+
+:root { --lime: #d8f36a; --ink: #18302a; --paper: #f4f6ef; }
+.topbar { position: sticky; top: 0; z-index: 20; }
+.nav-actions { display: flex; }
+.hero { min-height: 440px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 30px; }
+.hero h1 { max-width: 760px; font: 800 clamp(42px,6vw,72px)/.98 Manrope,sans-serif; letter-spacing:-3px; margin:12px 0 20px; }
+.hero p:not(.eyebrow) { max-width: 650px; font-size:18px; color:var(--muted); }
+.hero-actions { display:flex; gap:10px; margin-top:24px; }
+.hero-visual { min-height:370px; border-radius:28px; background:linear-gradient(145deg,rgba(24,48,42,.44),rgba(24,48,42,.08)),url("/static/images/products/pelari.jpg") 28% center/cover; color:#fff; display:flex; flex-direction:column; justify-content:space-between; padding:28px; transform:rotate(2deg); box-shadow:0 30px 70px rgba(83,113,43,.18); }
+.hero-visual span { width:70px;height:70px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font-weight:800; }
+.hero-visual strong { font:800 42px/1 Manrope,sans-serif; }
+.section-block { margin:52px 0; }
+.section-heading { display:flex; justify-content:space-between; align-items:end; }
+.section-heading h2,.section-block>h2 { font:800 32px Manrope,sans-serif; margin:4px 0 16px; }
+.product-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.product-card { background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px; }
+.product-card h3 { margin:2px 0;font-family:Manrope,sans-serif; }
+.product-card .price { margin-top:auto; }
+.product-visual { height:220px;border-radius:10px;background-color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden; }
+.product-image { box-sizing:border-box;display:block;width:100%;height:100%;padding:12px;object-fit:contain;object-position:center; }
+.price { font:800 18px Manrope,sans-serif; }
+.split,.model-grid,.data-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:16px; }
+.info-card,.model-grid article { background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px; }
+.model-grid { grid-template-columns:repeat(3,1fr); }
+.model-grid h3 { margin:4px 0 8px; }
+.data-grid { grid-template-columns:repeat(3,1fr); margin-bottom:18px; }
+.data-grid div { background:var(--ink);color:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column; }
+.data-grid strong { font:800 30px Manrope,sans-serif;color:var(--lime); }
+.filter-bar { display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:18px; }
+.filter-bar input,.filter-bar select { margin:0; }
+.spec-row { display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted); }
+.add-cart { width:100%; }
+.mini-cart { position:fixed;right:24px;bottom:24px;z-index:30;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto auto;gap:4px 12px;box-shadow:0 12px 30px rgba(0,0,0,.18); }
+.mini-cart a { grid-column:1/3;color:var(--lime);font-size:12px;font-weight:800; }
+.prediction-layout,.contact-layout { display:grid;grid-template-columns:1.15fr .85fr;gap:18px; }
+.result-card { background:var(--ink);color:#fff; }
+.result-card .muted { color:#cbd6ce; }
+.result-card strong { color:var(--lime); }
+.table-wrap { background:#fff;border:1px solid var(--line);border-radius:12px; }
+dl { display:grid;grid-template-columns:130px 1fr;gap:8px 12px;margin:16px 0; }
+dt { font-weight:800 } dd { margin:0;color:var(--muted) }
+.team-card { background:#eef3e5; }
+.team-member-list { display:grid;gap:14px; }
+.team-member { padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff; }
+.team-member h3 { margin:0 0 8px;font:800 17px Manrope,sans-serif; }
+.team-member dl { grid-template-columns:100px 1fr;margin:0;font-size:13px; }
+.team-member dd { overflow-wrap:anywhere; }
+@media(max-width:820px){
+  .hero,.prediction-layout,.contact-layout,.split { grid-template-columns:1fr }
+  .hero-visual { min-height:260px }
+  .product-grid,.model-grid { grid-template-columns:repeat(2,1fr) }
+  .filter-bar { grid-template-columns:1fr }
+}
+@media(max-width:600px){
+  .hero h1 { letter-spacing:-1.5px }
+  .product-grid,.model-grid,.data-grid { grid-template-columns:1fr }
+  .hero-actions { flex-direction:column }
+  dl { grid-template-columns:1fr }
+}

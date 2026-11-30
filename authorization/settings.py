@@ -6,9 +6,9 @@ class Settings(BaseSettings):
     app_name: str = "SoleMate"
     environment: str = "development"
     debug: bool = False
-    secret_key: str = "unsafe-development-secret-change-me"
+    secret_key: str
     access_token_expire_minutes: int = 60
-    database_url: str = "sqlite:///./solemate_dev.db" # TODO: Panggil variable environment
+    database_url: str
     bank_name: str = "Bank Mandiri"
     bank_account_name: str = "PT SoleMate Indonesia"
     bank_account_number: str = "1234567890"

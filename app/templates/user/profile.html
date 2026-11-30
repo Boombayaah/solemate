@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Profil Saya — {{ app_name }}</title>
-    <link rel="stylesheet" href="/static/user/user.css" />
+    <link rel="stylesheet" href="/static/user/user.css?v=6" />
   </head>
   <body data-page="user-profile">
     {% include "partials/user_nav.html" %}
@@ -24,11 +24,11 @@
 
           <div class="grid-2">
             <div>
-              <label for="profile-email">Email</label>
+              <label for="profile-email">Alamat Surel</label>
               <input id="profile-email" name="email" type="email" disabled />
             </div>
             <div>
-              <label for="profile-role">Role</label>
+              <label for="profile-role">Peran Akun</label>
               <input id="profile-role" name="role" disabled />
             </div>
           </div>
@@ -39,7 +39,7 @@
               <input id="profile-age" name="age" type="number" min="15" max="100" required />
             </div>
             <div>
-              <label for="profile-gender">Gender</label>
+              <label for="profile-gender">Jenis Kelamin</label>
               <select id="profile-gender" name="gender">
                 <option value="woman">Perempuan</option>
                 <option value="man">Laki-laki</option>
@@ -63,8 +63,8 @@
 
       <div id="message" role="status"></div>
     </main>
-    <footer>SOLE MATE · Sepatu sport &amp; casual</footer>
-    <script src="/static/shared/api.js"></script>
-    <script src="/static/user/user.js"></script>
+    {% include "partials/footer.html" %}
+    <script src="/static/shared/api.js?v=2"></script>
+    <script src="/static/user/user.js?v=7"></script>
   </body>
 </html>
