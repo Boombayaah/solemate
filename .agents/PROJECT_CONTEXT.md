@@ -45,7 +45,7 @@ SoleMate is a shoe-commerce application for a business that sells sporty and cas
 
 - Purpose: classify product comments as `positive`, `negative`, or `neutral`, and aggregate counts per product.
 - Current text pipeline: Indonesian normalization/tokenization using Sastrawi, TF-IDF features, and Logistic Regression.
-- Star-rating rule in inference: ratings 1–2 are treated as negative; ratings 4–5 as positive; a 3-star rating is deferred to the text classifier when its artifact exists.
+- Star-rating rule in inference: ratings 1–2 are treated as negative; all other ratings are deferred to the text classifier when its artifact exists.
 - The generated review dataset is synthetic Indonesian text. Synthetic evaluation scores are not evidence of real-world performance. Any production-facing quality claim requires evaluation against representative, human-labelled real reviews.
 
 ## Current implementation boundaries

@@ -13,6 +13,7 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate
 source .venv/bin/activate
 pip install -r requirements.txt
+python -m nltk.downloader punkt_tab stopwords wordnet omw-1.4
 cp .secrets/.env.example .secrets/.env
 # Sesuaikan DATABASE_URL, SECRET_KEY, dan rekening pada .secrets/.env
 uvicorn app.main:app --reload
@@ -37,9 +38,9 @@ Artefak disimpan ke `ai_model/artifacts/`. Untuk eksperimen terpisah, buka noteb
 Model:
 - Clustering: `StandardScaler + KMeans(n_clusters=3)` dengan fitur `age`, `price_per_unit`, `units_sold`.
 - Classification: `RandomForestClassifier` dengan fitur umur, gender, kota, harga/unit, jumlah unit; output kategori sport/casual.
-- Sentimen: TF-IDF word/char n-gram + Logistic Regression, dengan normalisasi dan tokenisasi Sastrawi. Data latih sintetis Bahasa Indonesia; evaluasi metrik dicetak saat training.
+- Sentimen: inference memakai `sentiment_pipeline.joblib` dari notebook dengan TF-IDF, Random Forest, dan preprocessing NLTK.
 
-Model sentimen dilatih pada dataset sintetis dan harus dievaluasi ulang menggunakan ulasan nyata yang telah dianotasi sebelum digunakan untuk keputusan bisnis. Prediksi sentimen bersifat indikatif.
+Unduh korpus NLTK sebelum menggunakan model notebook. Artefak notebook perlu berada di `ai_model/artifacts/sentiment_pipeline.joblib`; jalankan ulang sel ekspor notebook agar artefak baru turut menyimpan kamus segmentasi. Artefak lama tanpa kamus tetap dapat memakai kosakata TF-IDF sebagai fallback. Model sentimen dilatih pada dataset sintetis dan harus dievaluasi ulang menggunakan ulasan nyata yang telah dianotasi sebelum digunakan untuk keputusan bisnis. Prediksi sentimen bersifat indikatif.
 
 ## 5. Production notes
 - Ganti `SECRET_KEY`, `DATABASE_URL`, dan kredensial bank; jangan commit `.secrets/.env`.

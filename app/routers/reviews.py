@@ -3,16 +3,16 @@ from sqlalchemy.orm import Session
 from app.models.review import Review
 from app.models.product import Product
 from app.models.user import User
-from app.schemas.review import ReviewIn
+from app.schemas.review import ReviewCreated, ReviewIn
 from authorization.auth import get_current_user, require_admin
 from session.database_session import get_db
-from ai_model.inference.comments_segmenting import predict_sentiment
 from app.services.report_service import product_sentiment_summary
+from app.services.review_service import create_review
 
 router = APIRouter(prefix="/api/products", tags=["reviews"])
 
 
-@router.post("/{product_id}/reviews", status_code=201)
+@router.post("/{product_id}/reviews", status_code=201, response_model=ReviewCreated)
 def add_review(
     product_id: int,
     data: ReviewIn,
@@ -22,17 +22,14 @@ def add_review(
     if not db.get(Product, product_id):
         raise HTTPException(404, "Produk tidak ditemukan")
     # Plain text only: escaped by frontend; no file uploads or HTML rendering.
-    sentiment = predict_sentiment(data.comment, data.rating)
-    r = Review(
+    review = create_review(
+        db,
         user_id=user.id,
         product_id=product_id,
         rating=data.rating,
-        comment=data.comment.strip(),
-        sentiment=sentiment,
+        comment=data.comment,
     )
-    db.add(r)
-    db.commit()
-    return {"message": "Ulasan tersimpan", "sentiment": sentiment}
+    return {"message": "Ulasan tersimpan", "sentiment": review.sentiment}
 
 
 @router.get("/{product_id}/reviews")

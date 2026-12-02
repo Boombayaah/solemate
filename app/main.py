@@ -56,7 +56,7 @@ def startup():
     from session.database_session import SessionLocal
 
     db = SessionLocal()
-    try:
+    try: # TODO: Hapus sample data ini, ganti langsung yang konek ke database
         if db.query(Product).count() == 0:
             samples = [
                 (
