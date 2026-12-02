@@ -3,7 +3,7 @@
 Aplikasi FastAPI untuk toko sepatu sport dan casual. Termasuk autentikasi JWT, role user/admin, katalog, keranjang, checkout transfer bank, pengelolaan pesanan/pengiriman, laporan PDF, customer clustering, rekomendasi kategori, dan analisis sentimen ulasan Bahasa Indonesia.
 
 ## 1. Persyaratan
-- Python 3.10+
+- Python 3.11–3.13
 - PostgreSQL 14+
 - pip
 
