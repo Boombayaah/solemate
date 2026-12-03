@@ -11,7 +11,7 @@ SoleMate is a shoe-commerce application for a business that sells sporty and cas
 - Receive a category recommendation based on the customer profile when requesting recommendations. Products in the recommended category appear first; other active products remain available below.
 - Purchase available products through checkout and receive bank-transfer instructions.
 - Submit a 1–5 star rating and a text comment for a product.
-- View product reviews and the available sentiment summary.
+- View product reviews five at a time, with pagination for older reviews. Sentiment classifications are not exposed to customers.
 
 ## Administrator capabilities
 
@@ -21,7 +21,8 @@ SoleMate is a shoe-commerce application for a business that sells sporty and cas
 - Shipping progress is simulated by the automatic status workflow; the application does not call a courier API or accept manual tracking updates.
 - Download a PDF sales report.
 - Inspect customer clusters based on customers with qualifying purchases.
-- Inspect positive, negative, and neutral review counts per product.
+- Inspect positive and negative review counts per product.
+- Review sentiment classifications are available only to administrators.
 
 ## Machine-learning requirements
 

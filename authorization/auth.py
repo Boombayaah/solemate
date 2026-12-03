@@ -53,7 +53,7 @@ def _resolve_user_from_token(token: str | None, db: Session) -> User | None:
     try:
         payload = jwt.decode(token, settings.secret_key, algorithms=["HS256"])
         uid = int(payload.get("sub"))
-    except InvalidTokenError, TypeError, ValueError:
+    except (InvalidTokenError, TypeError, ValueError):
         return None
     user = db.get(User, uid)
     if not user or not user.is_active:

@@ -1,3 +1,28 @@
+function reviewWindow(data, requestedPage) {
+  const pageSize = 5;
+  const reviews = Array.isArray(data.reviews) ? data.reviews : [];
+  const total = Number.isInteger(data.total)
+    ? data.total
+    : Number.isInteger(data.summary?.total)
+      ? data.summary.total
+      : reviews.length;
+  const pages = Number.isInteger(data.pages)
+    ? Math.max(1, data.pages)
+    : Math.max(1, Math.ceil(total / pageSize));
+  const hasServerPage = Number.isInteger(data.page) && Number.isInteger(data.pages);
+  const page = hasServerPage
+    ? Math.min(Math.max(1, data.page), pages)
+    : Math.min(Math.max(1, requestedPage), pages);
+
+  return {
+    reviews: hasServerPage
+      ? reviews.slice(0, pageSize)
+      : reviews.slice((page - 1) * pageSize, page * pageSize),
+    page,
+    pages,
+  };
+}
+
 function addToCart(productId, quantity = 1) {
   const qty = Math.max(1, Math.min(20, Number(quantity) || 1));
   const cart = getCart();
@@ -156,25 +181,62 @@ async function initProductsPage() {
 async function initProductDetailPage(productId) {
   const detailContainer = $("#product-detail");
   const reviewsList = $("#reviews-list");
-  const sentimentBox = $("#sentiment-summary");
+  const reviewsPagination = $("#reviews-pagination");
   const reviewForm = $("#review-form");
 
-  async function loadReviews() {
-    const d = await api(`/api/products/${productId}/reviews`);
-    sentimentBox.textContent = `Ringkasan ulasan (${d.summary.total}): Positif ${d.summary.positive} · Netral ${d.summary.neutral} · Negatif ${d.summary.negative}`;
-    if (!d.reviews.length) {
+  async function loadReviews(page = 1) {
+    const d = await api(`/api/products/${productId}/reviews?page=${page}`);
+    const { reviews: pageReviews, page: currentPage, pages } = reviewWindow(d, page);
+
+    if (!pageReviews.length) {
       reviewsList.replaceChildren(el("p", { class: "muted" }, "Belum ada ulasan untuk produk ini."));
+    } else {
+      reviewsList.replaceChildren(
+        ...pageReviews.map((r) =>
+          el("div", { class: "review-item" }, [
+            el("div", { class: "review-heading" }, [
+              el("strong", {}, r.name),
+              el(
+                "span",
+                { class: "review-rating", "aria-label": `${r.rating} dari 5 bintang` },
+                [
+                  el("span", { class: "review-star-filled", "aria-hidden": "true" }, "★".repeat(r.rating)),
+                  el("span", { class: "review-star-empty", "aria-hidden": "true" }, "☆".repeat(5 - r.rating)),
+                ],
+              ),
+            ]),
+            el("p", { style: "margin:6px 0 0;" }, r.comment),
+          ]),
+        ),
+      );
+    }
+
+    if (pages <= 1) {
+      reviewsPagination.replaceChildren();
       return;
     }
-    reviewsList.replaceChildren(
-      ...d.reviews.map((r) =>
-        el("div", { class: "review-item" }, [
-          el("div", { style: "display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;" }, [
-            el("strong", {}, `${r.name} · ${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}`),
-            el("span", { class: `badge ${r.sentiment}` }, sentimentLabel(r.sentiment)),
-          ]),
-          el("p", { style: "margin:6px 0 0;" }, r.comment),
-        ]),
+
+    reviewsPagination.replaceChildren(
+      el(
+        "button",
+        {
+          type: "button",
+          class: "btn btn-secondary btn-sm",
+          disabled: currentPage <= 1,
+          onclick: () => loadReviews(currentPage - 1).catch((err) => msg(err.message)),
+        },
+        "Sebelumnya",
+      ),
+      el("span", { class: "muted", "aria-live": "polite" }, `Halaman ${currentPage} dari ${pages}`),
+      el(
+        "button",
+        {
+          type: "button",
+          class: "btn btn-secondary btn-sm",
+          disabled: currentPage >= pages,
+          onclick: () => loadReviews(currentPage + 1).catch((err) => msg(err.message)),
+        },
+        "Berikutnya",
       ),
     );
   }

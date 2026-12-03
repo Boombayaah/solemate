@@ -447,9 +447,12 @@ async function initAdminSentiment() {
       products.map(async (p) => {
         const [summary, reviewsData] = await Promise.all([
           api(`/api/products/${p.id}/sentiment`),
-          api(`/api/products/${p.id}/reviews`),
+          api(`/api/products/${p.id}/reviews/admin`),
         ]);
-        return { p, summary, reviews: reviewsData.reviews };
+        const classifiedReviews = reviewsData.reviews.filter(
+          (review) => review.sentiment === "positive" || review.sentiment === "negative",
+        );
+        return { p, summary, reviews: classifiedReviews };
       }),
     );
 
@@ -463,7 +466,6 @@ async function initAdminSentiment() {
             ]),
             el("div", { class: "sentiment-bar" }, [
               el("span", { class: "badge positive" }, `${sentimentLabel("positive")}: ${summary.positive}`),
-              el("span", { class: "badge neutral" }, `${sentimentLabel("neutral")}: ${summary.neutral}`),
               el("span", { class: "badge negative" }, `${sentimentLabel("negative")}: ${summary.negative}`),
             ]),
           ]),
@@ -475,7 +477,11 @@ async function initAdminSentiment() {
                   el("li", {}, `[${sentimentLabel(r.sentiment)}] ${r.name} (${r.rating}★): ${r.comment}`),
                 ),
               )
-            : el("p", { class: "muted", style: "margin:8px 0 0;" }, "Belum ada ulasan."),
+            : el(
+                "p",
+                { class: "muted", style: "margin:8px 0 0;" },
+                "Belum ada ulasan positif atau negatif untuk ditampilkan.",
+              ),
         ]),
       ),
     );

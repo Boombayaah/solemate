@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Detail Produk — {{ app_name }}</title>
-    <link rel="stylesheet" href="/static/user/user.css?v=6" />
+    <link rel="stylesheet" href="/static/user/user.css?v=8" />
   </head>
   <body data-page="user-product-detail" data-product-id="{{ product_id }}">
     {% include "partials/user_nav.html" %}
@@ -22,8 +22,8 @@
       <div class="grid-2" style="margin-top: 24px;">
         <section class="panel">
           <h2>Ulasan Pelanggan</h2>
-          <p id="sentiment-summary" class="muted"></p>
           <div id="reviews-list" style="margin-top: 12px;"></div>
+          <div id="reviews-pagination" class="reviews-pagination"></div>
         </section>
 
         <section class="panel">
@@ -47,7 +47,7 @@
       <div id="message" role="status"></div>
     </main>
     {% include "partials/footer.html" %}
-    <script src="/static/shared/api.js?v=2"></script>
-    <script src="/static/user/user.js?v=7"></script>
+    <script src="/static/shared/api.js?v=3"></script>
+    <script src="/static/user/user.js?v=11"></script>
   </body>
 </html>

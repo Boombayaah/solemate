@@ -1,6 +1,7 @@
 from io import BytesIO
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from app.models.order import Order
 from app.models.user import User
@@ -47,10 +48,14 @@ def sales_report(db: Session) -> bytes:
 
 
 def product_sentiment_summary(db: Session, product_id: int):
-    reviews = db.query(Review).filter_by(product_id=product_id).all()
+    sentiment_counts = (
+        db.query(Review.sentiment, func.count(Review.id))
+        .filter(Review.product_id == product_id)
+        .group_by(Review.sentiment)
+        .all()
+    )
+    counts = dict(sentiment_counts)
     return {
-        "total": len(reviews),
-        "positive": sum(r.sentiment == "positive" for r in reviews),
-        "negative": sum(r.sentiment == "negative" for r in reviews),
-        "neutral": sum(r.sentiment == "neutral" for r in reviews),
+        "positive": counts.get("positive", 0),
+        "negative": counts.get("negative", 0),
     }

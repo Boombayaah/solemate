@@ -440,7 +440,7 @@ class TestSoleMateRBACAndFlows(unittest.TestCase):
             json={"rating": 5, "comment": "Sepatu sangat nyaman dipakai lari pagi!"},
         )
         self.assertEqual(rev.status_code, 201)
-        self.assertEqual(rev.json()["sentiment"], "positive")
+        self.assertEqual(rev.json(), {"message": "Ulasan tersimpan"})
 
         # AI prediction history supports create, read, and delete.
         prediction = s_budi.post(
