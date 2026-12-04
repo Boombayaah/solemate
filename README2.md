@@ -178,7 +178,7 @@ uv run uvicorn app.main:app --reload
 atau jika ingin dijalankan dalam satu jaringan local area network yang sama (harus mematikan firewall untuk private networks)
 
 ```bash
-uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 80 --workers=4
+uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 80 --workers 4
 ```
 
 Saat startup, aplikasi membuat tabel ORM jika belum ada dan menambahkan beberapa kolom kompatibilitas untuk instalasi lama. Pada katalog kosong, aplikasi mengisi contoh produk awal. Perubahan skema production sebaiknya dikelola dengan migrasi; `create_all()` bukan sistem migrasi.
