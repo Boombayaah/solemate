@@ -251,3 +251,359 @@ header.topbar.admin-topbar {
   flex-wrap: wrap;
   margin: 10px 0;
 }
+
+.sentiment-product-link {
+  display: block;
+  color: inherit;
+}
+
+.sentiment-product-card {
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.sentiment-product-link:hover .sentiment-product-card,
+.sentiment-product-link:focus-visible .sentiment-product-card {
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(23, 33, 29, 0.1);
+  transform: translateY(-2px);
+}
+
+.sentiment-product-link:focus-visible {
+  border-radius: 12px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.badge.neutral {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.sentiment-product-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 0;
+}
+
+.sentiment-product-image {
+  flex: 0 0 150px;
+  width: 150px;
+  height: 130px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+.sentiment-product-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.sentiment-product-info h1 {
+  margin: 3px 0 10px;
+  font: 800 clamp(24px, 3vw, 32px)/1.2 Manrope, sans-serif;
+}
+
+.sentiment-back-link {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.sentiment-segmentation {
+  margin-top: 30px;
+}
+
+.sentiment-segmentation .page-head {
+  margin-bottom: 12px;
+}
+
+.sentiment-segmentation .page-head h2 {
+  margin: 4px 0;
+  font: 800 clamp(26px, 3.5vw, 36px)/1.15 Manrope, sans-serif;
+}
+
+.sentiment-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chart-panel {
+  min-width: 0;
+  margin: 0;
+}
+
+.chart-panel h2,
+.review-panel h2 {
+  margin-bottom: 20px;
+  font-size: 19px;
+}
+
+.rating-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 12px;
+  min-height: 220px;
+  padding: 10px 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rating-chart-column {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 25px;
+  height: 200px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.rating-chart-count,
+.rating-chart-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rating-chart-track {
+  display: flex;
+  width: min(100%, 38px);
+  height: 145px;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+  background: #f1f5f9;
+}
+
+.rating-chart-bar {
+  width: 100%;
+  min-height: 0;
+  border-radius: 6px 6px 0 0;
+  background: #779d3a;
+  transition: height 0.2s ease;
+}
+
+.sentiment-chart {
+  display: flex;
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 5vw, 44px);
+}
+
+.sentiment-pie {
+  flex: 0 0 172px;
+  width: 172px;
+  height: 172px;
+  border: 1px solid rgba(23, 33, 29, 0.08);
+  border-radius: 50%;
+}
+
+.sentiment-chart-legend {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sentiment-chart-legend li {
+  display: grid;
+  grid-template-columns: 12px minmax(64px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sentiment-chart-legend strong {
+  color: var(--ink);
+}
+
+.sentiment-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.sentiment-legend-dot.positive {
+  background: #22c55e;
+}
+
+.sentiment-legend-dot.neutral {
+  background: #94a3b8;
+}
+
+.sentiment-legend-dot.negative {
+  background: #ef4444;
+}
+
+.sentiment-total-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sentiment-total-panel h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.sentiment-summary {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.review-panel {
+  margin-top: 24px;
+}
+
+.review-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-toolbar input,
+.review-toolbar select {
+  width: auto;
+  min-width: 190px;
+  margin: 0;
+  padding: 9px 10px;
+}
+
+.table-sort {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.table-sort:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.table-sort:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.review-comment {
+  min-width: 240px;
+  max-width: 460px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.review-rating {
+  min-width: 100px;
+  color: #b7791f;
+  white-space: nowrap;
+}
+
+.review-empty {
+  padding: 28px 10px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.review-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.review-pagination span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 720px) {
+  .sentiment-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .review-panel > .page-head {
+    align-items: flex-start;
+  }
+
+  .review-toolbar {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .review-toolbar input,
+  .review-toolbar select {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .sentiment-product-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .sentiment-product-image {
+    flex-basis: 110px;
+    width: 110px;
+    height: 100px;
+  }
+
+  .sentiment-product-info {
+    min-width: 140px;
+  }
+
+  .sentiment-back-link {
+    margin-left: 0;
+  }
+
+  .sentiment-chart {
+    gap: 16px;
+  }
+
+  .sentiment-pie {
+    flex-basis: 140px;
+    width: 140px;
+    height: 140px;
+  }
+
+  .sentiment-chart-legend li {
+    grid-template-columns: 10px minmax(52px, 1fr) auto;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .review-pagination {
+    gap: 8px;
+  }
+}

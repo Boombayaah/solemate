@@ -458,36 +458,242 @@ async function initAdminSentiment() {
 
     container.replaceChildren(
       ...items.map(({ p, summary, reviews }) =>
-        el("article", { class: "panel" }, [
-          el("div", { style: "display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;" }, [
-            el("div", {}, [
-              el("p", { class: "eyebrow" }, productCategoryLabel(p.category)),
-              el("h3", { style: "margin:0;" }, p.name),
+        el(
+          "a",
+          {
+            class: "sentiment-product-link",
+            href: `/admin/sentiment/${encodeURIComponent(p.id)}`,
+          },
+          el("article", { class: "panel sentiment-product-card" }, [
+            el("div", { style: "display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;" }, [
+              el("div", {}, [
+                el("p", { class: "eyebrow" }, productCategoryLabel(p.category)),
+                el("h3", { style: "margin:0;" }, p.name),
+              ]),
+              el("div", { class: "sentiment-bar" }, [
+                el("span", { class: "badge positive" }, `${sentimentLabel("positive")}: ${summary.positive}`),
+                el("span", { class: "badge negative" }, `${sentimentLabel("negative")}: ${summary.negative}`),
+              ]),
             ]),
-            el("div", { class: "sentiment-bar" }, [
-              el("span", { class: "badge positive" }, `${sentimentLabel("positive")}: ${summary.positive}`),
-              el("span", { class: "badge negative" }, `${sentimentLabel("negative")}: ${summary.negative}`),
-            ]),
-          ]),
-          reviews.length
-            ? el(
-                "ul",
-                { style: "margin:10px 0 0;padding-left:18px;font-size:13px;" },
-                reviews.slice(0, 5).map((r) =>
-                  el("li", {}, `[${sentimentLabel(r.sentiment)}] ${r.name} (${r.rating}★): ${r.comment}`),
+            reviews.length
+              ? el(
+                  "ul",
+                  { style: "margin:10px 0 0;padding-left:18px;font-size:13px;" },
+                  reviews.slice(0, 5).map((r) =>
+                    el("li", {}, `[${sentimentLabel(r.sentiment)}] ${r.name} (${r.rating}★): ${r.comment}`),
+                  ),
+                )
+              : el(
+                  "p",
+                  { class: "muted", style: "margin:8px 0 0;" },
+                  "Belum ada ulasan positif atau negatif untuk ditampilkan.",
                 ),
-              )
-            : el(
-                "p",
-                { class: "muted", style: "margin:8px 0 0;" },
-                "Belum ada ulasan positif atau negatif untuk ditampilkan.",
-              ),
-        ]),
+          ]),
+        ),
       ),
     );
   } catch (err) {
     msg(err.message);
   }
+}
+
+async function initAdminSentimentDetail() {
+  const productId = document.body.dataset.productId;
+  const productEl = $("#sentiment-product");
+  const ratingChart = $("#rating-chart");
+  const sentimentChart = $("#sentiment-chart");
+  const totalEl = $("#review-total");
+  const summaryEl = $("#sentiment-summary");
+  const searchInput = $("#review-search");
+  const sentimentFilter = $("#sentiment-filter");
+  const tableBody = $("#reviews-table-body");
+  const previousBtn = $("#reviews-previous");
+  const nextBtn = $("#reviews-next");
+  const pageLabel = $("#reviews-page-label");
+  const sortButton = $("#review-date-sort");
+  const dateHeading = $("#review-date-heading");
+  let page = 1;
+  let sort = "newest";
+  let searchTimer;
+  let requestNumber = 0;
+
+  function dominantSentiment(counts) {
+    if (!Object.values(counts).some((count) => count > 0)) return "neutral";
+    return ["positive", "neutral", "negative"].reduce((dominant, current) =>
+      counts[current] > counts[dominant] ? current : dominant,
+    "positive");
+  }
+
+  function renderCharts(detail) {
+    const ratings = Object.entries(detail.ratings);
+    const maximumRatingCount = Math.max(0, ...ratings.map(([, count]) => count));
+    ratingChart.replaceChildren(
+      ...ratings.map(([rating, count]) => {
+        const height = maximumRatingCount ? (count / maximumRatingCount) * 100 : 0;
+        return el("div", { class: "rating-chart-column", "aria-label": `Rating ${rating}: ${count} ulasan` }, [
+          el("span", { class: "rating-chart-count" }, String(count)),
+          el("div", { class: "rating-chart-track" }, [
+            el("div", { class: "rating-chart-bar", style: `height:${height}%` }),
+          ]),
+          el("span", { class: "rating-chart-label" }, `${rating} ★`),
+        ]);
+      }),
+    );
+
+    const colors = {
+      positive: "#22c55e",
+      neutral: "#94a3b8",
+      negative: "#ef4444",
+    };
+    const total = Object.values(detail.sentiment).reduce((sum, count) => sum + count, 0);
+    let position = 0;
+    const stops = ["positive", "neutral", "negative"].map((key) => {
+      const start = position;
+      position += total ? (detail.sentiment[key] / total) * 100 : 0;
+      return `${colors[key]} ${start}% ${position}%`;
+    });
+    const pie = el("div", {
+      class: "sentiment-pie",
+      role: "img",
+      "aria-label": `Grafik sentimen: positif ${detail.sentiment.positive}, netral ${detail.sentiment.neutral}, negatif ${detail.sentiment.negative}`,
+      style: `background:${total ? `conic-gradient(${stops.join(",")})` : "#e2e8f0"}`,
+    });
+    const legend = el(
+      "ul",
+      { class: "sentiment-chart-legend" },
+      ["positive", "neutral", "negative"].map((key) => {
+        const count = detail.sentiment[key];
+        const percentage = total ? (count / total) * 100 : 0;
+        return el("li", {}, [
+          el("span", { class: `sentiment-legend-dot ${key}`, "aria-hidden": "true" }),
+          el("span", {}, sentimentLabel(key)),
+          el("strong", {}, `${percentage.toFixed(1)}%`),
+        ]);
+      }),
+    );
+    sentimentChart.replaceChildren(pie, legend);
+  }
+
+  function formatReviewDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "-";
+    return new Intl.DateTimeFormat("id-ID", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      timeZone: "Asia/Jakarta",
+    }).format(date);
+  }
+
+  function renderReviews(data) {
+    pageLabel.textContent = `Halaman ${data.page} dari ${data.pages}`;
+    previousBtn.disabled = data.page <= 1;
+    nextBtn.disabled = data.page >= data.pages;
+    if (!data.reviews.length) {
+      tableBody.replaceChildren(
+        el("tr", {}, el("td", { colspan: "5", class: "review-empty" }, "Tidak ada ulasan yang cocok")),
+      );
+      return;
+    }
+    tableBody.replaceChildren(
+      ...data.reviews.map((review) =>
+        el("tr", {}, [
+          el("td", {}, formatReviewDate(review.created_at)),
+          el("td", {}, review.name),
+          el("td", { class: "review-rating" }, [
+            el("span", { "aria-label": `Rating ${review.rating} dari 5` }, "★".repeat(review.rating)),
+            el("span", {}, ` ${review.rating}/5`),
+          ]),
+          el("td", { class: "review-comment" }, review.comment),
+          el("td", {}, el("span", { class: `badge ${review.sentiment}` }, sentimentLabel(review.sentiment))),
+        ]),
+      ),
+    );
+  }
+
+  async function loadReviews() {
+    const currentRequest = ++requestNumber;
+    const params = new URLSearchParams({ page: String(page), sort });
+    const q = searchInput.value.trim();
+    if (q) params.set("q", q);
+    if (sentimentFilter.value) params.set("sentiment", sentimentFilter.value);
+    try {
+      const data = await api(`/api/products/${encodeURIComponent(productId)}/reviews/admin?${params}`);
+      if (currentRequest === requestNumber) renderReviews(data);
+    } catch (err) {
+      if (currentRequest === requestNumber) msg(err.message);
+    }
+  }
+
+  try {
+    const detail = await api(`/api/products/${encodeURIComponent(productId)}/sentiment/detail`);
+    const dominant = dominantSentiment(detail.sentiment);
+    const dominantLabels = {
+      positive: "+ Sentimen Positif",
+      neutral: "Sentimen Netral",
+      negative: "- Sentimen Negatif",
+    };
+    const image = detail.product.image_url
+      ? el("img", {
+          class: "sentiment-product-image",
+          src: detail.product.image_url,
+          alt: `Foto ${detail.product.name}`,
+          onerror: (event) => event.currentTarget.remove(),
+        })
+      : null;
+    productEl.replaceChildren(
+      el("section", { class: "panel sentiment-product-header" }, [
+        image,
+        el("div", { class: "sentiment-product-info" }, [
+          el("p", { class: "eyebrow" }, productCategoryLabel(detail.product.category)),
+          el("h1", {}, detail.product.name),
+          el("span", { class: `badge ${dominant}` }, dominantLabels[dominant]),
+        ]),
+        el("a", { class: "btn btn-secondary sentiment-back-link", href: "/admin/sentiment" }, "Kembali"),
+      ]),
+    );
+    renderCharts(detail);
+    totalEl.textContent = `Total Ulasan: ${detail.total}`;
+    summaryEl.replaceChildren(
+      ...["positive", "neutral", "negative"].map((key) =>
+        el("span", { class: `badge ${key}` }, `${sentimentLabel(key)}: ${detail.sentiment[key]}`),
+      ),
+    );
+    await loadReviews();
+  } catch (err) {
+    msg(err.message);
+    return;
+  }
+
+  searchInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      page = 1;
+      loadReviews();
+    }, 300);
+  });
+  sentimentFilter.addEventListener("change", () => {
+    page = 1;
+    loadReviews();
+  });
+  previousBtn.addEventListener("click", () => {
+    if (page > 1) {
+      page -= 1;
+      loadReviews();
+    }
+  });
+  nextBtn.addEventListener("click", () => {
+    page += 1;
+    loadReviews();
+  });
+  sortButton.addEventListener("click", () => {
+    sort = sort === "newest" ? "oldest" : "newest";
+    const arrow = sort === "newest" ? "↓" : "↑";
+    sortButton.replaceChildren("Waktu ", el("span", { "aria-hidden": "true" }, arrow));
+    dateHeading.setAttribute("aria-sort", sort === "newest" ? "descending" : "ascending");
+    page = 1;
+    loadReviews();
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -498,4 +704,5 @@ document.addEventListener("DOMContentLoaded", () => {
   else if (page === "admin-reports") initAdminReports();
   else if (page === "admin-customers") initAdminCustomers();
   else if (page === "admin-sentiment") initAdminSentiment();
+  else if (page === "admin-sentiment-detail") initAdminSentimentDetail();
 });

@@ -57,5 +57,6 @@ def product_sentiment_summary(db: Session, product_id: int):
     counts = dict(sentiment_counts)
     return {
         "positive": counts.get("positive", 0),
+        "neutral": counts.get("neutral", 0),
         "negative": counts.get("negative", 0),
     }

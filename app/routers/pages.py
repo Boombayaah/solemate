@@ -1,5 +1,5 @@
 from pathlib import Path
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Path as PathParam, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from app.models.user import User
@@ -265,3 +265,24 @@ def admin_sentiment_page(
     if not isinstance(guard, User):
         return guard
     return _render(request, "admin/sentiment.html", user=guard, active_nav="sentiment")
+
+
+@router.get("/admin/sentiment/{product_id}", response_class=HTMLResponse)
+def admin_sentiment_detail_page(
+    request: Request,
+    product_id: int = PathParam(ge=1),
+    db: Session = Depends(get_db),
+    user: User | None = Depends(get_optional_user),
+):
+    guard = _require_admin_page(request, user)
+    if not isinstance(guard, User):
+        return guard
+    if not db.get(Product, product_id):
+        raise HTTPException(404, "Produk tidak ditemukan")
+    return _render(
+        request,
+        "admin/sentiment-detail.html",
+        user=guard,
+        active_nav="sentiment",
+        product_id=product_id,
+    )

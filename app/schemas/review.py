@@ -44,4 +44,25 @@ class AdminReviewPage(BaseModel):
 
 class ReviewSentimentSummary(BaseModel):
     positive: int
+    neutral: int
     negative: int
+
+
+class SentimentProduct(BaseModel):
+    id: int
+    name: str
+    category: str
+    image_url: str
+
+
+class SentimentCounts(BaseModel):
+    positive: int
+    neutral: int
+    negative: int
+
+
+class SentimentDetail(BaseModel):
+    product: SentimentProduct
+    total: int
+    sentiment: SentimentCounts
+    ratings: dict[str, int]
