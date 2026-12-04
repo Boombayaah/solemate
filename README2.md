@@ -143,7 +143,7 @@ uv run python -m nltk.downloader punkt_tab stopwords wordnet omw-1.4
 Training tidak dijalankan otomatis saat startup. Untuk membuat dataset profil pelanggan berukuran lebih kecil dan melatih clustering serta klasifikasi kategori:
 
 ```bash
-uv run python -m ai_model.training.generate_datasets --customers 50000
+uv run python -m ai_model.training.generate_datasets --customers 1000000 --reviews 12000
 uv run python -m ai_model.training.train_cluster_classif
 ```
 
