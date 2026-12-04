@@ -1,14 +1,21 @@
-from typing import Literal
-from pydantic import BaseModel, EmailStr, Field, ConfigDict
+from typing import Literal, Self
+from pydantic import BaseModel, EmailStr, Field, ConfigDict, model_validator
 
 
 class RegisterIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     email: EmailStr
     password: str = Field(min_length=10, max_length=128)
+    confirm_password: str = Field(min_length=10, max_length=128)
     age: int = Field(ge=15, le=100)
     gender: Literal["woman", "man"]
     city: str = Field(default="Jakarta", min_length=2, max_length=40)
+
+    @model_validator(mode="after")
+    def passwords_match(self) -> Self:
+        if self.password != self.confirm_password:
+            raise ValueError("Kata sandi dan konfirmasi kata sandi tidak sama")
+        return self
 
 
 class LoginIn(BaseModel):

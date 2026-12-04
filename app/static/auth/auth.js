@@ -24,6 +24,11 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const payload = formData(signupForm);
       payload.age = Number(payload.age);
+      if (payload.password !== payload.confirm_password) {
+        msg("Kata sandi dan konfirmasi kata sandi tidak sama.");
+        $("#signup-confirm-password").focus();
+        return;
+      }
       try {
         await api("/api/auth/register", {
           method: "POST",
