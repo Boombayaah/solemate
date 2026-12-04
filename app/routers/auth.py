@@ -1,6 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
-from app.schemas.auth import RegisterIn, LoginIn, ProfileUpdateIn, TokenOut, UserOut
+from app.schemas.auth import (
+    LoginIn,
+    PasswordChangeIn,
+    ProfileUpdateIn,
+    RegisterIn,
+    TokenOut,
+    UserOut,
+)
 from app.models.user import User
 from authorization.auth import (
     COOKIE_NAME,
@@ -84,3 +91,14 @@ def update_me(
     db.commit()
     db.refresh(user)
     return user
+
+
+@router.patch("/me/password")
+def change_password(
+    data: PasswordChangeIn,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    user.password_hash = hash_password(data.password)
+    db.commit()
+    return {"message": "Kata sandi berhasil diubah"}

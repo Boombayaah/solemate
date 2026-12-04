@@ -537,6 +537,25 @@ async function initProfilePage() {
       msg(err.message);
     }
   });
+
+  const passwordForm = $("#password-form");
+  passwordForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = formData(passwordForm);
+    if (body.password !== body.confirm_password) {
+      msg("Kata sandi dan konfirmasi kata sandi tidak sama.");
+      $("#profile-confirm-password").focus();
+      return;
+    }
+
+    try {
+      await api("/api/auth/me/password", { method: "PATCH", body });
+      passwordForm.reset();
+      msg("Kata sandi berhasil diubah.");
+    } catch (err) {
+      msg(err.message);
+    }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

@@ -2,6 +2,11 @@ from typing import Literal, Self
 from pydantic import BaseModel, EmailStr, Field, ConfigDict, model_validator
 
 
+def _validate_password_confirmation(password: str, confirmation: str) -> None:
+    if password != confirmation:
+        raise ValueError("Kata sandi dan konfirmasi kata sandi tidak sama")
+
+
 class RegisterIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     email: EmailStr
@@ -13,8 +18,17 @@ class RegisterIn(BaseModel):
 
     @model_validator(mode="after")
     def passwords_match(self) -> Self:
-        if self.password != self.confirm_password:
-            raise ValueError("Kata sandi dan konfirmasi kata sandi tidak sama")
+        _validate_password_confirmation(self.password, self.confirm_password)
+        return self
+
+
+class PasswordChangeIn(BaseModel):
+    password: str = Field(min_length=10, max_length=128)
+    confirm_password: str = Field(min_length=10, max_length=128)
+
+    @model_validator(mode="after")
+    def passwords_match(self) -> Self:
+        _validate_password_confirmation(self.password, self.confirm_password)
         return self
 
 

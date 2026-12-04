@@ -61,10 +61,22 @@
         </form>
       </section>
 
+      <section class="panel" style="max-width: 600px; margin-top: 20px;">
+        <h2>Ganti Kata Sandi</h2>
+        <p class="muted">Masukkan kata sandi baru dua kali untuk mengonfirmasi perubahan.</p>
+        <form id="password-form">
+          <label for="profile-password">Kata Sandi Baru (minimal 10 karakter)</label>
+          <input id="profile-password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required />
+          <label for="profile-confirm-password">Ulangi Kata Sandi Baru</label>
+          <input id="profile-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required />
+          <button type="submit" style="margin-top: 8px;">Ganti Kata Sandi</button>
+        </form>
+      </section>
+
       <div id="message" role="status"></div>
     </main>
     {% include "partials/footer.html" %}
     <script src="/static/shared/api.js?v=2"></script>
-    <script src="/static/user/user.js?v=7"></script>
+    <script src="/static/user/user.js?v=8"></script>
   </body>
 </html>
