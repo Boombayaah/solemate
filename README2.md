@@ -162,7 +162,7 @@ Skrip tersebut menghasilkan `scripts/artifacts/recommendation_model.joblib`. Wor
 Registrasi publik membuat akun dengan role pelanggan. Buat admin secara eksplisit:
 
 ```bash
-uv run python scripts/create_admin.py --email admin@example.com --password "GantiDenganPasswordKuat"
+uv run python scripts/create_admin.py --email admin@solemate.id --password "GantiDenganPasswordKuat"
 ```
 
 Jangan memakai password di atas sebagai kredensial sungguhan.
