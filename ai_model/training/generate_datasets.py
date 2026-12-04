@@ -6,7 +6,6 @@ from datetime import datetime, timedelta
 OUT = Path(__file__).resolve().parent
 CITIES = ["Jakarta", "Bandung", "Surabaya", "Medan", "Yogyakarta", "Semarang"]
 
-
 def generate_customers(n=1000000, seed=42):
     rng = np.random.default_rng(seed)
     age = rng.integers(15, 60, n)
@@ -55,69 +54,14 @@ def generate_customers(n=1000000, seed=42):
     df.to_csv(OUT / "customer_profil.csv", index=False)
     return df
 
-
-def generate_reviews(n=12000, seed=42):
-    rng = np.random.default_rng(seed)
-    positive = [
-        "Sepatu nyaman dipakai seharian",
-        "Kualitas bahan bagus dan kuat",
-        "Pengiriman cepat, produk sesuai foto",
-        "Sol empuk dan nyaman untuk berjalan",
-        "Model keren dan ukurannya pas",
-        "Harga sesuai kualitas, sangat puas",
-        "Jahitan rapi dan tidak mengecewakan",
-        "Ringan dipakai untuk aktivitas harian",
-    ]
-    negative = [
-        "Ukuran tidak sesuai dan terasa sempit",
-        "Bahan kurang bagus dan mudah rusak",
-        "Pengiriman sangat lambat",
-        "Sol keras dan tidak nyaman",
-        "Warna berbeda dari foto produk",
-        "Harga terlalu mahal untuk kualitas ini",
-        "Jahitan kurang rapi",
-        "Sepatu terasa berat saat digunakan",
-    ]
-    neutral = [
-        "Produk sudah diterima sesuai pesanan",
-        "Warna hitam dengan ukuran empat puluh",
-        "Sepatu digunakan untuk kegiatan sehari-hari",
-        "Barang datang dalam kemasan standar",
-    ]
-    rows = []
-    for i in range(n):
-        label = rng.choice(["positive", "negative", "neutral"], p=[0.55, 0.3, 0.15])
-        pool = {"positive": positive, "negative": negative, "neutral": neutral}[label]
-        rating = {
-            "positive": rng.choice([4, 5]),
-            "negative": rng.choice([1, 2]),
-            "neutral": 3,
-        }[label]
-        rows.append(
-            {
-                "review_id": i + 1,
-                "product_id": int(rng.integers(1, 31)),
-                "rating": rating,
-                "comment": rng.choice(pool),
-                "sentiment": label,
-            }
-        )
-    df = pd.DataFrame(rows)
-    df.to_csv(OUT / "customer_comments.csv", index=False)
-    return df
-
-
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--customers", type=int, default=1000000)
     p.add_argument("--reviews", type=int, default=12000)
     a = p.parse_args()
     generate_customers(a.customers)
-    generate_reviews(a.reviews)
     print(
         "Dataset dummy berhasil dibuat:",
         a.customers,
-        "transaksi dan",
-        a.reviews,
-        "ulasan",
+        "transaksi",
     )
