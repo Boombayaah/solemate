@@ -63,7 +63,10 @@ def train_classification(df):
     pred = model.predict(Xte)
     print("Classification accuracy:", accuracy_score(yte, pred))
     print(classification_report(yte, pred))
-    joblib.dump({"model": model, "features": features}, ART / "classification.joblib")
+    joblib.dump(
+        {"model": model, "features": features}, 
+        ART / "classification.joblib",
+    )
 
 if __name__ == "__main__":
     cp = HERE / "customer_profil.csv"
