@@ -245,6 +245,30 @@ header.topbar.admin-topbar {
   padding: 18px;
 }
 
+.cluster-profile {
+  margin: 12px 0 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+.cluster-profile h4 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.cluster-profile p {
+  margin: 4px 0 0;
+}
+
+.cluster-centroid {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .sentiment-bar {
   display: flex;
   gap: 10px;

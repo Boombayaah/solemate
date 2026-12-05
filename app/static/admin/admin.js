@@ -399,8 +399,18 @@ async function initAdminCustomers() {
     gridEl.replaceChildren(
       ...d.clusters.map((c) =>
         el("article", { class: "cluster-card" }, [
-          el("p", { class: "eyebrow" }, `KELOMPOK ${c.cluster}`),
+          el("p", { class: "eyebrow" }, `KELOMPOK ${c.display_cluster ?? c.cluster + 1}`),
           el("h3", {}, `${c.customer_count} Pelanggan`),
+          c.profile
+            ? el("div", { class: "cluster-profile" }, [
+                el("h4", {}, c.profile.label),
+                el(
+                  "p",
+                  { class: "cluster-centroid" },
+                  `Centroid: umur ${c.profile.age.toFixed ? c.profile.age.toFixed(1) : c.profile.age} tahun · ${formatIDR(c.profile.price_per_unit)} · ${c.profile.units_sold.toFixed ? c.profile.units_sold.toFixed(1) : c.profile.units_sold} unit`,
+                ),
+              ])
+            : null,
           c.customers.length
             ? el(
                 "ul",
@@ -409,7 +419,7 @@ async function initAdminCustomers() {
                   el(
                     "li",
                     {},
-                    `Pelanggan #${cust.user_id} · ${cust.units_sold} unit · harga rata-rata ${formatIDR(cust.price_per_unit)}`,
+                    `${cust.name || `Pelanggan #${cust.user_id}`} · ${cust.age ?? "-"} tahun · ${cust.units_sold} unit · harga rata-rata ${formatIDR(cust.price_per_unit)}`,
                   ),
                 ),
               )
