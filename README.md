@@ -56,7 +56,7 @@ flowchart TD
 | Sentimen ulasan | Mengklasifikasikan ulasan menjadi `positive`, `negative`, atau `neutral`. Rating 1 otomatis negatif dan rating 5 otomatis positif; rating 2–4 memakai model teks bila tersedia. | `ai_model/artifacts/sentiment_pipeline.joblib`. Tanpa artefak, ulasan rating 2–4 diklasifikasikan netral. Model teks yang ada menggunakan preprocessing Indonesia, TF-IDF, dan artefak model yang dibuat melalui workflow training/notebook. |
 | Prediksi ukuran dan kategori | Prediksi dari umur, jenis kelamin, panjang kaki, aktivitas, dan anggaran. Ini workflow terpisah dari rekomendasi kategori katalog. | `scripts/artifacts/recommendation_model.joblib`. Tanpa artefak, endpoint menggunakan aturan fallback sederhana. |
 
-Artefak model tidak diperlukan untuk menjalankan aplikasi. Dataset sintetis dan skor evaluasinya hanya untuk pengembangan, bukan bukti performa pada pelanggan atau ulasan nyata. Jangan memuat berkas `.joblib` dari sumber yang tidak dipercaya.
+Artefak model tidak diperlukan untuk menjalankan aplikasi. Dataset sintetis dan skor evaluasinya hanya untuk pengembangan, bukan bukti performa pada pelanggan atau ulasan nyata. Jangan memuat berkas `.joblib` ke dalam apliksi yang Anda buat sendiri, hanya dapat dijalankan untuk aplikasi Solemate [for education purpose only].
 
 ## Persyaratan
 
