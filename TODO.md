@@ -1,4 +1,0 @@
-- Tambahkan rating average untuk masing-masing produk
-- Hasil prediksi sentimen pengguna gak bisa dilihat dari user page
-- Hasil prediksi sentimen pengguna cuman bisa dilihat di admin page
-- Hasil prediksi sentimen ditambahkan persentase kepastian positif/negatif
