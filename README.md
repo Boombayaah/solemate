@@ -149,6 +149,14 @@ uv run python -m ai_model.training.train_cluster_classif
 
 Hasilnya disimpan di `ai_model/artifacts/`. Jika dataset CSV belum dibuat, modul training dapat membangkitkan dataset default berukuran besar secara langsung; karena itu contoh di atas membuat dataset yang lebih kecil terlebih dahulu.
 
+Untuk mengevaluasi artefak classification dan clustering yang sudah tersimpan:
+
+```bash
+uv run python -m ai_model.training.evaluate_models
+```
+
+Skrip akan menampilkan akurasi, classification report, confusion matrix, silhouette score, Davies-Bouldin score, Calinski-Harabasz score, jumlah anggota setiap cluster, serta centroid dalam satuan asal. Gunakan data sintetis hanya sebagai evaluasi pengembangan, bukan sebagai bukti performa pada pelanggan nyata.
+
 Model prediksi ukuran/kategori yang terpisah dapat dilatih secara opsional:
 
 ```bash
