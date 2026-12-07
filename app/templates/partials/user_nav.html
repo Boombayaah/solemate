@@ -1,15 +1,42 @@
 <header class="topbar">
   <a class="brand" href="/">SOLE<span>MATE</span></a>
   <nav class="nav-links">
-    <a class="{{ 'active' if active_nav == 'home' else '' }}" href="/">Beranda</a>
-    <a class="{{ 'active' if active_nav in ['catalog', 'products'] else '' }}" href="/katalog">Katalog</a>
-    <a class="{{ 'active' if active_nav == 'prediction' else '' }}" href="/prediksi">Prediksi AI</a>
-    <a class="{{ 'active' if active_nav == 'contact' else '' }}" href="/contact-us">Hubungi Kami</a>
+    <a class="{{ 'active' if active_nav == 'home' else '' }}" href="/"
+      >Beranda</a
+    >
+    <a
+      class="{{ 'active' if active_nav in ['catalog', 'products'] else '' }}"
+      href="/katalog"
+      >Katalog</a
+    >
+    <a
+      class="{{ 'active' if active_nav == 'prediction' else '' }}"
+      href="/prediksi"
+      >Prediksi AI</a
+    >
+    <a
+      class="{{ 'active' if active_nav == 'contact' else '' }}"
+      href="/contact-us"
+      >Hubungi Kami</a
+    >
     <div class="nav-dropdown">
-      <button type="button" class="nav-dropdown-trigger {{ 'active' if active_nav in ['cart', 'orders'] else '' }}" aria-haspopup="true" aria-controls="user-transactions-menu">Transaksi</button>
+      <button
+        type="button"
+        class="nav-dropdown-trigger {{ 'active' if active_nav in ['cart', 'orders'] else '' }}"
+        aria-haspopup="true"
+        aria-controls="user-transactions-menu"
+      >
+        Transaksi
+      </button>
       <div class="nav-dropdown-menu" id="user-transactions-menu">
-        <a class="{{ 'active' if active_nav == 'cart' else '' }}" href="/cart">Keranjang <span id="cart-count"></span></a>
-        <a class="{{ 'active' if active_nav == 'orders' else '' }}" href="/orders">Pesanan</a>
+        <a class="{{ 'active' if active_nav == 'cart' else '' }}" href="/cart"
+          >Keranjang <span id="cart-count"></span
+        ></a>
+        <a
+          class="{{ 'active' if active_nav == 'orders' else '' }}"
+          href="/orders"
+          >Pesanan</a
+        >
       </div>
     </div>
     {% if user and user.role == 'admin' %}
@@ -17,7 +44,13 @@
     {% endif %}
   </nav>
   <div class="nav-user">
-    <a class="nav-user-name {{ 'active' if active_nav == 'profile' else '' }}" href="/profile">{{ user.name if user else '' }}</a>
-    <button id="logout-btn" type="button" class="secondary btn-sm">Keluar</button>
+    <a
+      class="nav-user-name {{ 'active' if active_nav == 'profile' else '' }}"
+      href="/profile"
+      >{{ user.name if user else '' }}</a
+    >
+    <button id="logout-btn" type="button" class="secondary btn-sm">
+      Keluar
+    </button>
   </div>
 </header>

@@ -1,43 +1,72 @@
-{% extends "base.html" %}
-{% block title %}Beranda — {{ app_name }}{% endblock %}
-{% block data_page %}public-home{% endblock %}
-{% block content %}
+{% extends "base.html" %} {% block title %}Beranda — {{ app_name }}{% endblock
+%} {% block data_page %}public-home{% endblock %} {% block content %}
 <section class="hero">
   <div>
     <p class="eyebrow">Solusi Langkah Cerdas</p>
-    <h1>Temukan sepatu yang pas untuk setiap perjalanan Anda.</h1>
-    <p>SoleMate menggabungkan katalog sepatu, simulasi keranjang, dan rekomendasi kecerdasan buatan untuk membantu pelanggan memilih ukuran dan jenis sepatu yang sesuai.</p>
+    <h1>Temukan sepatu yang pas untuk setiap perjalanan.</h1>
+    <p>
+      SoleMate menyediakan katalog sepatu, pemesanan, dan prediksi ukuran serta
+      kategori berdasarkan profil yang dimasukkan.
+    </p>
     <div class="hero-actions">
       <a class="btn" href="/katalog">Lihat Katalog</a>
       <a class="btn btn-secondary" href="/prediksi">Coba Prediksi AI</a>
     </div>
   </div>
-  <div class="hero-visual"><span>SM</span><strong>MOVE<br/>BETTER</strong></div>
+  <div class="hero-visual">
+    <span>SM</span><strong>MOVE<br />BETTER</strong>
+  </div>
 </section>
 
 <section class="section-block">
-  <div class="section-heading"><div><p class="eyebrow">Pilihan Unggulan</p><h2>Katalog Terpilih</h2></div></div>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Pilihan Unggulan</p>
+      <h2>Katalog Terpilih</h2>
+    </div>
+  </div>
   <div class="product-grid">
     {% for p in products %}
     <article class="product-card">
-      {% set product_images = {
-        'AeroRun Pro': '/static/images/products/aerorun%20pro.jpg',
-        'CourtFlex One': '/static/images/products/court%20flex%20one.jpg',
-        'TrailMotion': '/static/images/products/trail%20motion.jpg',
-        'Daily Canvas': '/static/images/products/daily%20canvas.jpg',
-        'Urban Low': '/static/images/products/urban%20low.jpg',
-        'Street Classic': '/static/images/products/street%20classic.jpg'
-      } %}
-      {% set fallback_image = product_images.get(p.name, '/static/images/products/aerorun%20pro.jpg' if p.category == 'sport' else '/static/images/products/daily%20canvas.jpg') %}
-      {% set old_image_paths = ['/static/images/products/pelari.jpg', '/static/images/products/sepatu-olahraga.jpg', '/static/images/products/sepatu-kasual.jpg', '/static/images/products/court%20flex%20one.webp', '/static/images/products/aerorun%20pro.png', '/static/images/products/court%20flex%20one.png', '/static/images/products/trail%20motion.png', '/static/images/products/daily%20canvas.png', '/static/images/products/urban%20low.png', '/static/images/products/street%20classic.png'] %}
-      {% set image_source = p.image_url if p.image_url and p.image_url not in old_image_paths else fallback_image %}
+      {% set product_images = { 'AeroRun Pro':
+      '/static/images/products/aerorun%20pro.jpg', 'CourtFlex One':
+      '/static/images/products/court%20flex%20one.jpg', 'TrailMotion':
+      '/static/images/products/trail%20motion.jpg', 'Daily Canvas':
+      '/static/images/products/daily%20canvas.jpg', 'Urban Low':
+      '/static/images/products/urban%20low.jpg', 'Street Classic':
+      '/static/images/products/street%20classic.jpg' } %} {% set fallback_image
+      = product_images.get(p.name, '/static/images/products/aerorun%20pro.jpg'
+      if p.category == 'sport' else
+      '/static/images/products/daily%20canvas.jpg') %} {% set old_image_paths =
+      ['/static/images/products/pelari.jpg',
+      '/static/images/products/sepatu-olahraga.jpg',
+      '/static/images/products/sepatu-kasual.jpg',
+      '/static/images/products/court%20flex%20one.webp',
+      '/static/images/products/aerorun%20pro.png',
+      '/static/images/products/court%20flex%20one.png',
+      '/static/images/products/trail%20motion.png',
+      '/static/images/products/daily%20canvas.png',
+      '/static/images/products/urban%20low.png',
+      '/static/images/products/street%20classic.png'] %} {% set image_source =
+      p.image_url if p.image_url and p.image_url not in old_image_paths else
+      fallback_image %}
       <div class="product-visual">
-        <img class="product-image" src="{{ image_source }}" data-fallback="{{ fallback_image }}" alt="Ilustrasi produk {{ p.name }}" loading="lazy" />
+        <img
+          class="product-image"
+          src="{{ image_source }}"
+          data-fallback="{{ fallback_image }}"
+          alt="Ilustrasi produk {{ p.name }}"
+          loading="lazy"
+        />
       </div>
-      <p class="eyebrow">{{ 'Olahraga' if p.category == 'sport' else 'Kasual' }}</p>
+      <p class="eyebrow">
+        {{ 'Olahraga' if p.category == 'sport' else 'Kasual' }}
+      </p>
       <h3>{{ p.name }}</h3>
       <p class="muted">{{ p.description }}</p>
-      <strong class="price">Rp {{ "{:,}".format(p.price).replace(",", ".") }}</strong>
+      <strong class="price"
+        >Rp {{ "{:,}".format(p.price).replace(",", ".") }}</strong
+      >
     </article>
     {% endfor %}
   </div>
@@ -47,35 +76,124 @@
   <article class="info-card">
     <p class="eyebrow">Tujuan Platform</p>
     <h2>Toko sepatu berbasis data</h2>
-    <p>Platform ini mendukung pencarian produk, pemesanan, pengelolaan riwayat transaksi, serta rekomendasi ukuran dan kategori sepatu secara interaktif bagi pelanggan dan pengelola toko.</p>
+    <p>
+      Platform ini mendukung pencarian produk, pemesanan, pengelolaan transaksi,
+      rekomendasi kategori untuk katalog, dan analisis data pelanggan serta
+      ulasan bagi administrator.
+    </p>
   </article>
   <article class="info-card">
     <p class="eyebrow">Pendekatan AI</p>
-    <h2>Rekomendasi yang dapat diuji</h2>
-    <p>Model memproses umur, jenis kelamin, panjang kaki, aktivitas, dan anggaran. Keluaran mencakup prediksi ukuran, kategori sepatu, serta tingkat keyakinan model.</p>
+    <h2>Prediksi yang bisa dicoba</h2>
+    <p>
+      Halaman Prediksi AI menerima umur, jenis kelamin, panjang kaki, aktivitas,
+      dan anggaran. Dua Random Forest terpisah menghasilkan perkiraan ukuran
+      (36–46) dan kategori (olahraga atau kasual). Hasilnya dapat dicoba
+      langsung melalui tombol “Coba Prediksi AI”. Angka probabilitas bukan
+      jaminan kecocokan ukuran.
+    </p>
   </article>
 </section>
 
 <section class="section-block" id="informasi-dataset-ai">
   <p class="eyebrow">Informasi Data</p>
   <h2>Dataset dan Tahapan Pemrosesan</h2>
+  <h3>Prediksi Ukuran dan Kategori</h3>
   <div class="data-grid">
-    <div><strong>7.000+</strong><span>Data sintetis pelatihan</span></div>
-    <div><strong>5</strong><span>Fitur input pelanggan</span></div>
-    <div><strong>2</strong><span>Model klasifikasi</span></div>
+    <div>
+      <strong>Dataset</strong>
+      <span>7.000 baris sintetis dibuat dengan seed 42 dan bukan riwayat pelanggan.</span>
+    </div>
+    <div>
+      <strong>Fitur</strong>
+      <span>Lima masukan model ialah umur, jenis kelamin, panjang kaki, aktivitas, dan anggaran.</span>
+    </div>
+    <div>
+      <strong>Pemrosesan</strong>
+      <span>Jenis kelamin dan aktivitas diubah dengan One-Hot Encoding sebelum pelatihan.</span>
+    </div>
+    <div>
+      <strong>Evaluasi</strong>
+      <span>Data dibagi 80% untuk pelatihan dan 20% untuk pengujian dengan metrik accuracy dan weighted F1-score.</span>
+    </div>
+    <div>
+      <strong>Model</strong>
+      <span>Dua Random Forest terpisah memprediksi ukuran dan kategori, lalu disimpan sebagai artefak .joblib untuk API.</span>
+    </div>
   </div>
-  <p>Data sintetis dibuat secara deterministik untuk mempelajari hubungan panjang kaki dan ukuran, disertai profil aktivitas serta anggaran. Tahapan meliputi validasi rentang, pengkodean variabel kategori, pembagian data latih–uji, pelatihan Random Forest, pengujian, penyimpanan paket model `.joblib`, dan pemanggilan pada API.</p>
+  <h3>Rekomendasi Kategori Katalog</h3>
+  <div class="data-grid">
+    <div>
+      <strong>Dataset</strong>
+      <span>customer_profil.csv berisi profil transaksi sintetis untuk pelatihan model rekomendasi.</span>
+    </div>
+    <div>
+      <strong>Fitur</strong>
+      <span>Model menggunakan umur, jenis kelamin, kota, harga per unit, dan jumlah unit terjual.</span>
+    </div>
+    <div>
+      <strong>Hasil</strong>
+      <span>Random Forest memprioritaskan kategori prediksi di katalog, sementara produk aktif lain tetap ditampilkan.</span>
+    </div>
+  </div>
+  <h3>Dataset Analisis Sentimen</h3>
+  <div class="data-grid">
+    <div>
+      <strong>Sumber</strong>
+      <span>59.318 ulasan Tokopedia dan Shopee digabung dari dataset Kaggle oleh silviamargareta, taqiyyaghazi, farhan999, dan musabiam.</span>
+    </div>
+    <div>
+      <strong>Pemrosesan</strong>
+      <span>Ulasan kosong dan duplikat dihapus, lalu data diberi label positif, netral, atau negatif dari skor rating (40%) dan leksikon teks (60%), bukan anotasi manual.</span>
+    </div>
+    <div>
+      <strong>Distribusi</strong>
+      <span>Label terdiri atas 43.141 positif, 10.233 negatif, dan 5.944 netral sehingga kelasnya tidak seimbang.</span>
+    </div>
+    <div>
+      <strong>Batas Data</strong>
+      <span>Ulasan mencakup beragam produk dan tidak khusus sepatu, jadi prediksi sentimen bukan ukuran performa teruji untuk ulasan sepatu SoleMate.</span>
+    </div>
+  </div>
 </section>
 
 <section class="section-block">
   <p class="eyebrow">Informasi Model AI</p>
-  <h2>Random Forest untuk rekomendasi ganda</h2>
+  <h2>Model yang digunakan di SoleMate</h2>
   <div class="model-grid">
-    <article><h3>Ukuran Sepatu</h3><p>Model Random Forest (Hutan Acak) mengelompokkan profil pelanggan ke ukuran 36–46. Data dibagi 80% untuk pelatihan dan 20% untuk pengujian.</p></article>
-    <article><h3>Kategori Sepatu</h3><p>Model Random Forest memprediksi kategori Olahraga atau Kasual. Variabel kategori diubah ke format numerik agar dapat diproses model.</p></article>
-    <article><h3>Metrik Evaluasi</h3><p>Hasil pelatihan dilaporkan melalui akurasi dan skor F1 tertimbang. Nilai aktual dapat ditinjau melalui keluaran skrip pelatihan.</p></article>
+    <article>
+      <h3>Random Forest</h3>
+      <p>
+        Dipakai untuk dua prediksi terpisah pada halaman Prediksi AI—ukuran dan
+        kategori—serta klasifikasi kategori rekomendasi katalog dari profil
+        transaksi.
+      </p>
+    </article>
+    <article>
+      <h3>K-Means</h3>
+      <p>
+        Segmentasi administrator mengelompokkan pelanggan yang memiliki
+        transaksi berdasarkan umur, harga per unit, dan jumlah unit terjual.
+        StandardScaler menormalkan fitur sebelum K-Means membentuk tiga cluster.
+      </p>
+    </article>
+    <article>
+      <h3>Random Forest</h3>
+      <p>
+        Analisis ulasan memakai fitur TF-IDF dan model Random Forest untuk label
+        positif, negatif, atau netral. Rating 1 langsung dianggap negatif dan
+        rating 5 positif, sedangkan rating 2–4 diproses oleh model teks jika
+        artefaknya tersedia.
+      </p>
+    </article>
   </div>
-  <p class="muted">Catatan: data sintetis merupakan simulasi pengembangan, bukan bukti performa pada pelanggan nyata. Evaluasi ulang diperlukan sebelum penggunaan keputusan bisnis yang berdampak tinggi.</p>
+  <p class="muted">
+    Skor uji dari data sintetis hanya menggambarkan hasil pada data simulasi,
+    bukan akurasi pada pelanggan atau ulasan nyata. Segmentasi memakai agregat
+    transaksi. Dalam model ini, pengguna terdaftar tanpa riwayat transaksi tidak
+    termasuk ke dalam tahap inference.
+  </p>
 </section>
+{% endblock %} {% block scripts %}
+<script src="/static/public/public.js?v=3"></script>
 {% endblock %}
-{% block scripts %}<script src="/static/public/public.js?v=3"></script>{% endblock %}

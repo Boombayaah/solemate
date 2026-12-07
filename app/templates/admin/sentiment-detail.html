@@ -18,11 +18,17 @@
           </div>
         </div>
         <div class="sentiment-charts">
-          <section class="panel chart-panel" aria-labelledby="rating-chart-title">
+          <section
+            class="panel chart-panel"
+            aria-labelledby="rating-chart-title"
+          >
             <h2 id="rating-chart-title">Rating Pengguna</h2>
             <div id="rating-chart" class="rating-chart"></div>
           </section>
-          <section class="panel chart-panel" aria-labelledby="sentiment-chart-title">
+          <section
+            class="panel chart-panel"
+            aria-labelledby="sentiment-chart-title"
+          >
             <h2 id="sentiment-chart-title">Sentimen Ulasan</h2>
             <div id="sentiment-chart" class="sentiment-chart"></div>
           </section>
@@ -47,7 +53,9 @@
               placeholder="Cari berdasarkan nama atau ulasan"
               autocomplete="off"
             />
-            <label class="sr-only" for="sentiment-filter">Filter sentimen</label>
+            <label class="sr-only" for="sentiment-filter"
+              >Filter sentimen</label
+            >
             <select id="sentiment-filter">
               <option value="">Semua Kategori</option>
               <option value="positive">Positif</option>
@@ -61,7 +69,12 @@
             <thead>
               <tr>
                 <th id="review-date-heading" scope="col" aria-sort="descending">
-                  <button id="review-date-sort" class="table-sort" type="button" aria-label="Urutkan berdasarkan waktu">
+                  <button
+                    id="review-date-sort"
+                    class="table-sort"
+                    type="button"
+                    aria-label="Urutkan berdasarkan waktu"
+                  >
                     Waktu <span aria-hidden="true">↓</span>
                   </button>
                 </th>
@@ -75,9 +88,15 @@
           </table>
         </div>
         <nav class="review-pagination" aria-label="Paginasi ulasan">
-          <button id="reviews-previous" class="secondary" type="button">Sebelumnya</button>
-          <span id="reviews-page-label" aria-live="polite">Halaman 1 dari 1</span>
-          <button id="reviews-next" class="secondary" type="button">Berikutnya</button>
+          <button id="reviews-previous" class="secondary" type="button">
+            Sebelumnya
+          </button>
+          <span id="reviews-page-label" aria-live="polite"
+            >Halaman 1 dari 1</span
+          >
+          <button id="reviews-next" class="secondary" type="button">
+            Berikutnya
+          </button>
         </nav>
       </section>
       <div id="message" role="status"></div>

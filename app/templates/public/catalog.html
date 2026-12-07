@@ -1,12 +1,19 @@
-{% extends "base.html" %}
-{% block title %}Katalog Sepatu — {{ app_name }}{% endblock %}
-{% block data_page %}public-catalog{% endblock %}
-{% block content %}
+{% extends "base.html" %} {% block title %}Katalog Sepatu — {{ app_name }}{%
+endblock %} {% block data_page %}public-catalog{% endblock %} {% block content
+%}
 <div class="page-head">
-  <div><p class="eyebrow">Katalog Lengkap</p><h1>Sepatu untuk setiap aktivitas</h1></div>
+  <div>
+    <p class="eyebrow">Katalog Lengkap</p>
+    <h1>Sepatu untuk setiap aktivitas</h1>
+  </div>
 </div>
 <div class="filter-bar">
-  <input id="catalog-search" type="search" placeholder="Cari nama atau deskripsi sepatu" aria-label="Cari sepatu" />
+  <input
+    id="catalog-search"
+    type="search"
+    placeholder="Cari nama atau deskripsi sepatu"
+    aria-label="Cari sepatu"
+  />
   <select id="catalog-category" aria-label="Filter kategori">
     <option value="all">Semua kategori</option>
     <option value="sport">Olahraga</option>
@@ -22,31 +29,73 @@
 </div>
 <div id="catalog-grid" class="product-grid">
   {% for p in products %}
-  <article class="product-card" data-category="{{ p.category }}" data-price="{{ p.price }}" data-search="{{ (p.name ~ ' ' ~ p.description)|lower }}">
-    {% set product_images = {
-      'AeroRun Pro': '/static/images/products/aerorun%20pro.jpg',
-      'CourtFlex One': '/static/images/products/court%20flex%20one.jpg',
-      'TrailMotion': '/static/images/products/trail%20motion.jpg',
-      'Daily Canvas': '/static/images/products/daily%20canvas.jpg',
-      'Urban Low': '/static/images/products/urban%20low.jpg',
-      'Street Classic': '/static/images/products/street%20classic.jpg'
-    } %}
-    {% set fallback_image = product_images.get(p.name, '/static/images/products/aerorun%20pro.jpg' if p.category == 'sport' else '/static/images/products/daily%20canvas.jpg') %}
-    {% set old_image_paths = ['/static/images/products/pelari.jpg', '/static/images/products/sepatu-olahraga.jpg', '/static/images/products/sepatu-kasual.jpg', '/static/images/products/court%20flex%20one.webp', '/static/images/products/aerorun%20pro.png', '/static/images/products/court%20flex%20one.png', '/static/images/products/trail%20motion.png', '/static/images/products/daily%20canvas.png', '/static/images/products/urban%20low.png', '/static/images/products/street%20classic.png'] %}
-    {% set image_source = p.image_url if p.image_url and p.image_url not in old_image_paths else fallback_image %}
+  <article
+    class="product-card"
+    data-category="{{ p.category }}"
+    data-price="{{ p.price }}"
+    data-search="{{ (p.name ~ ' ' ~ p.description)|lower }}"
+  >
+    {% set product_images = { 'AeroRun Pro':
+    '/static/images/products/aerorun%20pro.jpg', 'CourtFlex One':
+    '/static/images/products/court%20flex%20one.jpg', 'TrailMotion':
+    '/static/images/products/trail%20motion.jpg', 'Daily Canvas':
+    '/static/images/products/daily%20canvas.jpg', 'Urban Low':
+    '/static/images/products/urban%20low.jpg', 'Street Classic':
+    '/static/images/products/street%20classic.jpg' } %} {% set fallback_image =
+    product_images.get(p.name, '/static/images/products/aerorun%20pro.jpg' if
+    p.category == 'sport' else '/static/images/products/daily%20canvas.jpg') %}
+    {% set old_image_paths = ['/static/images/products/pelari.jpg',
+    '/static/images/products/sepatu-olahraga.jpg',
+    '/static/images/products/sepatu-kasual.jpg',
+    '/static/images/products/court%20flex%20one.webp',
+    '/static/images/products/aerorun%20pro.png',
+    '/static/images/products/court%20flex%20one.png',
+    '/static/images/products/trail%20motion.png',
+    '/static/images/products/daily%20canvas.png',
+    '/static/images/products/urban%20low.png',
+    '/static/images/products/street%20classic.png'] %} {% set image_source =
+    p.image_url if p.image_url and p.image_url not in old_image_paths else
+    fallback_image %}
     <div class="product-visual">
-      <img class="product-image" src="{{ image_source }}" data-fallback="{{ fallback_image }}" alt="Ilustrasi produk {{ p.name }}" loading="lazy" />
+      <img
+        class="product-image"
+        src="{{ image_source }}"
+        data-fallback="{{ fallback_image }}"
+        alt="Ilustrasi produk {{ p.name }}"
+        loading="lazy"
+      />
     </div>
-    <p class="eyebrow">{{ 'Olahraga' if p.category == 'sport' else 'Kasual' }}</p>
+    <p class="eyebrow">
+      {{ 'Olahraga' if p.category == 'sport' else 'Kasual' }}
+    </p>
     <h3>{{ p.name }}</h3>
     <p class="muted">{{ p.description }}</p>
-    <div class="spec-row"><a href="/contact-us">Tanyakan bahan dan ukuran</a><span>Stok: {{ p.stock }}</span></div>
-    <strong class="price">Rp {{ "{:,}".format(p.price).replace(",", ".") }}</strong>
-    <button type="button" class="add-cart" data-id="{{ p.id }}" data-name="{{ p.name }}" data-price="{{ p.price }}">Tambah ke Keranjang</button>
+    <div class="spec-row">
+      <a href="/contact-us">Tanyakan bahan dan ukuran</a
+      ><span>Stok: {{ p.stock }}</span>
+    </div>
+    <strong class="price"
+      >Rp {{ "{:,}".format(p.price).replace(",", ".") }}</strong
+    >
+    <button
+      type="button"
+      class="add-cart"
+      data-id="{{ p.id }}"
+      data-name="{{ p.name }}"
+      data-price="{{ p.price }}"
+    >
+      Tambah ke Keranjang
+    </button>
   </article>
   {% endfor %}
 </div>
-<p id="catalog-empty-state" class="muted hidden" role="status">Tidak ada produk yang sesuai dengan kategori atau rentang harga yang dipilih.</p>
-<aside id="mini-cart" class="mini-cart"><strong>Keranjang</strong><span id="mini-cart-count">0 produk</span><a href="/cart">Lihat Keranjang</a></aside>
+<p id="catalog-empty-state" class="muted hidden" role="status">
+  Tidak ada produk yang sesuai dengan kategori atau rentang harga yang dipilih.
+</p>
+<aside id="mini-cart" class="mini-cart">
+  <strong>Keranjang</strong><span id="mini-cart-count">0 produk</span
+  ><a href="/cart">Lihat Keranjang</a>
+</aside>
+{% endblock %} {% block scripts %}
+<script src="/static/public/public.js?v=3"></script>
 {% endblock %}
-{% block scripts %}<script src="/static/public/public.js?v=3"></script>{% endblock %}

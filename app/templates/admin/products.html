@@ -23,7 +23,13 @@
           <div class="grid-2">
             <div>
               <label for="prod-name">Nama Produk</label>
-              <input id="prod-name" name="name" minlength="2" maxlength="160" required />
+              <input
+                id="prod-name"
+                name="name"
+                minlength="2"
+                maxlength="160"
+                required
+              />
             </div>
             <div>
               <label for="prod-cat">Kategori</label>
@@ -36,15 +42,31 @@
           <div class="grid-2">
             <div>
               <label for="prod-price">Harga (rupiah)</label>
-              <input id="prod-price" name="price" type="number" min="1" required />
+              <input
+                id="prod-price"
+                name="price"
+                type="number"
+                min="1"
+                required
+              />
             </div>
             <div>
               <label for="prod-stock">Stok</label>
-              <input id="prod-stock" name="stock" type="number" min="0" required />
+              <input
+                id="prod-stock"
+                name="stock"
+                type="number"
+                min="0"
+                required
+              />
             </div>
           </div>
           <label for="prod-desc">Deskripsi</label>
-          <textarea id="prod-desc" name="description" placeholder="Deskripsi singkat produk..."></textarea>
+          <textarea
+            id="prod-desc"
+            name="description"
+            placeholder="Deskripsi singkat produk..."
+          ></textarea>
           <label for="prod-image">Foto Produk</label>
           <input
             id="prod-image"
@@ -59,9 +81,11 @@
             alt="Pratinjau foto produk"
             hidden
           />
-          <div style="display: flex; gap: 10px;">
+          <div style="display: flex; gap: 10px">
             <button type="submit">Simpan Produk</button>
-            <button id="cancel-edit" type="button" class="secondary hidden">Batal Edit</button>
+            <button id="cancel-edit" type="button" class="secondary hidden">
+              Batal Edit
+            </button>
           </div>
         </form>
       </section>
